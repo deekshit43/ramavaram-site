@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ramavaram site | రామవరం సైట్</title>
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (window.tailwind) {
@@ -21,6 +22,7 @@
     }
   </script>
 
+  <!-- Google Fonts: Inter & Noto Sans Telugu -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -51,41 +53,70 @@
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid #e2e8f0;
     }
-    .app-container { width: 100%; max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
-    .card-panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    .app-container {
+      width: 100%; max-width: 72rem;
+      margin-left: auto; margin-right: auto;
+      padding-left: 1rem; padding-right: 1rem;
+    }
+    .card-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
     .field-input {
       width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem;
       padding: 0.65rem 0.875rem; font-size: 0.95rem; color: #0f172a; background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .field-input:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
-    .field-input-error { border-color: #f43f5e !important; box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important; }
+    .field-input:focus {
+      outline: none; border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .field-input-error {
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important;
+    }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
       background: #4f46e5; color: #ffffff; font-weight: 600; border: none;
       border-radius: 0.75rem; padding: 0.7rem 1.25rem; cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
     }
-    .btn-primary:hover { background: #4338ca; }
+    .btn-primary:hover:not(:disabled) { background: #4338ca; }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
       background: #ffffff; color: #334155; font-weight: 600; border: 1px solid #cbd5e1;
       border-radius: 0.75rem; padding: 0.65rem 1.1rem; cursor: pointer;
+      transition: background-color 0.15s ease;
     }
+    .btn-secondary:hover { background: #f8fafc; }
     .btn-whatsapp {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       background: #059669; color: #ffffff; font-weight: 600; border: none;
       border-radius: 0.75rem; padding: 0.65rem 1.1rem; cursor: pointer;
+      transition: background-color 0.15s ease;
     }
+    .btn-whatsapp:hover { background: #047857; }
     .tab-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
       padding: 0.55rem 0.95rem; border-radius: 0.65rem; font-size: 0.875rem; font-weight: 600;
       border: none; cursor: pointer; background: transparent; color: #475569;
+      transition: all 0.15s ease;
     }
-    .tab-pill-active { background: #ffffff; color: #4f46e5; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+    .tab-pill-active {
+      background: #ffffff; color: #4f46e5;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
     .dropzone-box {
       border: 2px dashed #cbd5e1; border-radius: 0.875rem; background: #f8fafc;
-      padding: 1.25rem; text-align: center; cursor: pointer;
+      padding: 1.35rem; text-align: center; cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .dropzone-box:hover, .dropzone-box.drag-over { border-color: #4f46e5; background: #eef2ff; }
+    .dropzone-box:hover, .dropzone-box.drag-over {
+      border-color: #4f46e5; background: #eef2ff;
+    }
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center;
@@ -109,6 +140,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
   <div class="app-shell min-h-screen flex flex-col">
+    <!-- Sticky Header -->
     <header class="app-header no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
       <div class="app-container max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div class="flex items-center gap-3 min-w-0">
@@ -128,93 +160,199 @@
         </div>
 
         <nav aria-label="Primary Navigation" class="grid grid-cols-2 sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 w-full sm:w-auto shrink-0">
-          <button id="tabSubmitBtn" type="button" onclick="switchTab('submit')" class="tab-pill tab-pill-active w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-xs cursor-pointer">
+          <button
+            id="tabSubmitBtn"
+            type="button"
+            onclick="switchTab('submit')"
+            class="tab-pill tab-pill-active w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+          >
             <span>Submit Entry</span>
           </button>
-          <button id="tabAdminBtn" type="button" onclick="switchTab('admin')" class="tab-pill w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+          <button
+            id="tabAdminBtn"
+            type="button"
+            onclick="switchTab('admin')"
+            class="tab-pill w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+          >
             <span>Admin Dashboard</span>
           </button>
         </nav>
       </div>
     </header>
 
+    <!-- Main Content -->
     <main class="app-container max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1 min-w-0">
+      <!-- Submit View -->
       <section id="submitView" aria-labelledby="formHeading" class="space-y-6">
-        <div id="submissionThankYouCard" role="status" aria-live="polite" class="hidden card-panel bg-gradient-to-br from-emerald-50 via-white to-indigo-50/50 rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden">
+        <!-- Thank You Banner (Shown after submission) -->
+        <div
+          id="submissionThankYouCard"
+          role="status"
+          aria-live="polite"
+          class="hidden card-panel bg-gradient-to-br from-emerald-50 via-white to-indigo-50/50 rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden"
+        >
           <div class="p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2 flex-wrap">
                 <h3 id="thankYouEnHeading" class="text-base sm:text-lg font-extrabold text-emerald-950">Thank you!</h3>
                 <span id="thankYouReceiptBadge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200">—</span>
               </div>
-              <p id="thankYouEnMessage" class="text-xs sm:text-sm font-semibold text-slate-800">Thank you for sharing your Aadhaar details to the Union Office.</p>
+              <p id="thankYouEnMessage" class="text-xs sm:text-sm font-semibold text-slate-800">
+                Thank you for sharing your Aadhaar details to the Union Office.
+              </p>
               <p id="thankYouTeHeading" class="telugu text-sm sm:text-base font-bold text-emerald-900">ధన్యవాదాలు!</p>
-              <p id="thankYouTeMessage" class="telugu text-xs sm:text-sm font-semibold text-slate-700">యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.</p>
+              <p id="thankYouTeMessage" class="telugu text-xs sm:text-sm font-semibold text-slate-700">
+                యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.
+              </p>
               <p id="thankYouMetaLine" class="text-[11px] sm:text-xs text-slate-500 pt-0.5"></p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" onclick="shareLatestThankYouReceipt()" class="btn-whatsapp rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Share Receipt on WhatsApp</button>
-              <button type="button" onclick="downloadLatestThankYouPng()" class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Download Receipt PNG</button>
-              <button type="button" onclick="dismissThankYouCard()" class="rounded-xl border border-slate-200 bg-white/80 hover:bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-xs sm:text-sm cursor-pointer">Dismiss</button>
+              <button
+                type="button"
+                onclick="shareLatestThankYouReceipt()"
+                class="btn-whatsapp rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer"
+              >
+                Share Receipt on WhatsApp
+              </button>
+              <button
+                type="button"
+                onclick="downloadLatestThankYouPng()"
+                class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer"
+              >
+                Download Receipt PNG
+              </button>
+              <button
+                type="button"
+                onclick="dismissThankYouCard()"
+                class="rounded-xl border border-slate-200 bg-white/80 hover:bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-xs sm:text-sm cursor-pointer"
+              >
+                Dismiss
+              </button>
             </div>
           </div>
         </div>
 
+        <!-- Aadhaar Submission Form Card -->
         <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/40">
-            <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">Aadhaar Submission for RAMAVARM SITE Registration</h2>
+            <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">
+              Aadhaar Submission for RAMAVARM SITE Registration
+            </h2>
             <p class="telugu text-sm text-slate-600 mt-0.5">రామవరం సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ</p>
           </div>
 
           <form id="shopSubmissionForm" onsubmit="handleFormSubmit(event)" novalidate class="p-4 sm:p-6 space-y-5">
+            <!-- Shop No -->
             <div>
               <label for="shopNumber" class="block text-sm font-semibold text-slate-800">
                 Shop No <span class="text-rose-600">*</span>
                 <span class="telugu font-normal text-slate-500 ml-1">(ప్రస్తుత షాప్ నెంబర్)</span>
               </label>
-              <input id="shopNumber" name="shopNumber" type="text" required placeholder="e.g., SH-104 or 12-B" class="field-input mt-1.5" />
+              <input
+                id="shopNumber"
+                name="shopNumber"
+                type="text"
+                required
+                placeholder="e.g., SH-104 or 12-B"
+                class="field-input mt-1.5"
+              />
               <p id="shopNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
+            <!-- Name -->
             <div>
               <label for="personName" class="block text-sm font-semibold text-slate-800">
                 Name <span class="text-rose-600">*</span>
                 <span class="telugu font-normal text-slate-500 ml-1">(రిజిస్ట్రేషన్ చేయాలి అనుకుంటున్నా వారి పేరు)</span>
               </label>
-              <input id="personName" name="personName" type="text" required placeholder="Enter full name / పూర్తి పేరు నమోదు చేయండి" class="field-input mt-1.5" />
+              <input
+                id="personName"
+                name="personName"
+                type="text"
+                required
+                placeholder="Enter full name / పూర్తి పేరు నమోదు చేయండి"
+                class="field-input mt-1.5"
+              />
               <p id="personNameError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
+            <!-- Phone -->
             <div>
               <label for="phoneNumber" class="block text-sm font-semibold text-slate-800">
                 Phone <span class="text-rose-600">*</span>
                 <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కు లింకు అయిన ఫోన్ నెంబర్)</span>
               </label>
-              <input id="phoneNumber" name="phoneNumber" type="tel" required inputmode="numeric" placeholder="10-digit mobile number (e.g., 9876543210)" class="field-input mt-1.5" />
+              <input
+                id="phoneNumber"
+                name="phoneNumber"
+                type="tel"
+                required
+                inputmode="numeric"
+                placeholder="10-digit mobile number (e.g., 9876543210)"
+                class="field-input mt-1.5"
+              />
               <p id="phoneNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
+            <!-- Aadhaar Card Upload -->
             <div>
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <label for="aadhaarFile" class="block text-sm font-semibold text-slate-800">
                   Aadhaar Card Upload <span class="text-rose-600">*</span>
                   <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కార్డ్ అప్‌లోడ్)</span>
                 </label>
-                <span class="text-[11px] font-medium text-slate-500">JPG, PNG, WEBP, PDF • Max 5 MB/file</span>
+                <span class="text-[11px] font-medium text-slate-500">JPG, PNG, WEBP, PDF • Max 5 MB/file • 12 MB total</span>
               </div>
 
-              <div id="dropZone" onclick="triggerFilePicker()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)" class="dropzone-box mt-1.5">
-                <input id="aadhaarFile" name="aadhaarFile" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" onchange="handleFileInputChange(event)" class="sr-only" />
-                <div id="uploadPrompt" class="space-y-1.5">
-                  <p class="text-sm font-semibold text-slate-700"><span class="text-indigo-600 underline">Click to choose files</span> or drag and drop multiple files</p>
+              <div
+                id="dropZone"
+                onclick="triggerFilePicker()"
+                ondragover="handleDragOver(event)"
+                ondragleave="handleDragLeave(event)"
+                ondrop="handleFileDrop(event)"
+                class="dropzone-box mt-1.5"
+              >
+                <!-- Note: 'required' omitted intentionally because custom validation checks selectedAadhaarFiles -->
+                <input
+                  id="aadhaarFile"
+                  name="aadhaarFile"
+                  type="file"
+                  multiple
+                  accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+                  onchange="handleFileInputChange(event)"
+                  class="sr-only"
+                />
+
+                <div id="uploadPrompt" class="space-y-1.5 py-2">
+                  <div class="mx-auto w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mb-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-700">
+                    <span class="text-indigo-600 underline">Click to choose files</span> or drag and drop multiple files
+                  </p>
                   <p class="telugu text-xs text-slate-500">ఒకటి లేదా అంతకంటే ఎక్కువ ఫైళ్లను ఎంచుకోండి లేదా లాగండి</p>
                 </div>
+
                 <div id="selectedFilesContainer" onclick="event.stopPropagation()" class="hidden text-left space-y-2.5">
                   <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-slate-200/80">
                     <span id="selectedFilesSummary" class="text-xs font-semibold text-slate-700"></span>
                     <div class="flex items-center gap-2">
-                      <button type="button" onclick="triggerFilePicker()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">+ Add More</button>
-                      <button type="button" onclick="clearSelectedFiles()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 border border-rose-200 cursor-pointer">Clear All</button>
+                      <button
+                        type="button"
+                        onclick="triggerFilePicker()"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 cursor-pointer"
+                      >
+                        + Add More
+                      </button>
+                      <button
+                        type="button"
+                        onclick="clearSelectedFiles()"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 cursor-pointer"
+                      >
+                        Clear All
+                      </button>
                     </div>
                   </div>
                   <ul id="selectedFilesList" class="space-y-2 max-h-56 overflow-y-auto pr-0.5"></ul>
@@ -223,6 +361,7 @@
               <p id="aadhaarFileError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
+            <!-- Action Buttons -->
             <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button type="submit" id="submitBtn" class="btn-primary flex-1 cursor-pointer">
                 <span>Save to Google Drive & Share</span>
@@ -234,22 +373,33 @@
           </form>
         </div>
 
+        <!-- Submitted Person Details Till Now -->
         <div id="submittedTillNowSection" class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <div class="flex items-center gap-2.5 flex-wrap">
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">Submitted Person Details Till Now</h3>
-                <span id="submittedTillNowCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">0 Entries</span>
+                <span id="submittedTillNowCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">
+                  0 Entries
+                </span>
               </div>
               <p class="telugu text-xs sm:text-sm text-slate-500 mt-0.5">ఇప్పటివరకు సమర్పించిన వ్యక్తుల వివరాలు</p>
             </div>
-            <input id="submittedTillNowSearch" type="search" oninput="renderSubmittedTillNowList()" placeholder="Search shop, name, phone..." class="field-input sm:w-72" />
+            <input
+              id="submittedTillNowSearch"
+              type="search"
+              oninput="renderSubmittedTillNowList()"
+              placeholder="Search shop, name, phone..."
+              class="field-input sm:w-72"
+            />
           </div>
           <div id="submittedTillNowBody" class="p-4 sm:p-6"></div>
         </div>
       </section>
 
+      <!-- Admin View -->
       <section id="adminView" aria-labelledby="adminHeading" class="hidden space-y-6">
+        <!-- Admin Lock Screen -->
         <div id="adminLockScreen" class="max-w-md mx-auto card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-5 sm:px-6 py-5 bg-gradient-to-r from-slate-900 to-indigo-950 text-white">
             <h2 id="adminHeading" class="text-lg sm:text-xl font-bold">Admin Dashboard Access</h2>
@@ -259,15 +409,25 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <label for="adminPasscodeInput" class="block text-sm font-semibold text-slate-800">Admin Passcode *</label>
-                <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-semibold text-indigo-600 underline cursor-pointer">Forgot Passcode?</button>
+                <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-semibold text-indigo-600 underline cursor-pointer">
+                  Forgot Passcode?
+                </button>
               </div>
-              <input id="adminPasscodeInput" type="password" required autocomplete="new-password" placeholder="Enter admin passcode" class="field-input mt-1.5" />
+              <input
+                id="adminPasscodeInput"
+                type="password"
+                required
+                autocomplete="new-password"
+                placeholder="Enter admin passcode"
+                class="field-input mt-1.5"
+              />
               <p id="adminPasscodeError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
             <button type="submit" class="btn-primary w-full cursor-pointer">Unlock Dashboard</button>
           </form>
         </div>
 
+        <!-- Admin Dashboard Content -->
         <div id="adminDashboardContent" class="hidden space-y-6">
           <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
@@ -284,6 +444,7 @@
             </div>
           </div>
 
+          <!-- Stats Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="card-panel bg-white rounded-2xl p-4 sm:p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Submissions</p>
@@ -299,18 +460,32 @@
             </div>
           </div>
 
+          <!-- Search & Filter Bar -->
           <div class="no-print card-panel bg-white rounded-2xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
-              <input id="adminSearchInput" type="search" oninput="renderAdminTable()" placeholder="Search by shop number, name, phone, or file..." class="field-input flex-1" />
+              <input
+                id="adminSearchInput"
+                type="search"
+                oninput="renderAdminTable()"
+                placeholder="Search by shop number, name, phone, or file..."
+                class="field-input flex-1"
+              />
               <select id="adminFileFilter" onchange="renderAdminTable()" class="field-input sm:w-48">
                 <option value="all">All Submissions</option>
                 <option value="with-file">With Aadhaar File</option>
                 <option value="no-file">Without Aadhaar File</option>
               </select>
             </div>
-            <button type="button" onclick="openClearAllModal()" class="btn-secondary text-rose-700 border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm cursor-pointer">Clear Local Cache</button>
+            <button
+              type="button"
+              onclick="openClearAllModal()"
+              class="btn-secondary text-rose-700 border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm cursor-pointer"
+            >
+              Clear Local Cache
+            </button>
           </div>
 
+          <!-- Admin Table -->
           <div class="card-panel print-only-card bg-white rounded-2xl overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -335,6 +510,7 @@
       </section>
     </main>
 
+    <!-- Footer -->
     <footer class="no-print border-t border-slate-200 bg-white mt-auto">
       <div class="app-container max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p class="font-medium text-slate-600">ramavaram site <span class="telugu ml-1">• రామవరం సైట్</span></p>
@@ -349,20 +525,20 @@
     <div class="modal-panel max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-bold text-slate-900">Reset Admin Passcode</h3>
-        <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-500 hover:text-slate-800 cursor-pointer">✕</button>
+        <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-500 hover:text-slate-800 p-1 cursor-pointer">✕</button>
       </div>
       <form id="resetPasscodeForm" onsubmit="handleResetPasscodeSubmit(event)" class="space-y-3.5">
         <div>
           <label for="securityAnswerInput" class="block text-sm font-semibold text-slate-800">Security Answer *</label>
-          <input id="securityAnswerInput" type="text" required class="field-input mt-1" />
+          <input id="securityAnswerInput" type="text" required placeholder="Enter security answer" class="field-input mt-1" />
         </div>
         <div>
           <label for="newPasscodeInput" class="block text-sm font-semibold text-slate-800">New Admin Passcode *</label>
-          <input id="newPasscodeInput" type="password" required minlength="6" class="field-input mt-1" />
+          <input id="newPasscodeInput" type="password" required minlength="6" placeholder="Minimum 6 characters" class="field-input mt-1" />
         </div>
         <div>
           <label for="confirmNewPasscodeInput" class="block text-sm font-semibold text-slate-800">Confirm New Passcode *</label>
-          <input id="confirmNewPasscodeInput" type="password" required minlength="6" class="field-input mt-1" />
+          <input id="confirmNewPasscodeInput" type="password" required minlength="6" placeholder="Re-enter new passcode" class="field-input mt-1" />
         </div>
         <p id="resetPasscodeError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
         <div class="flex justify-end gap-2 pt-2">
@@ -378,20 +554,22 @@
     <div class="modal-panel max-w-lg p-5 space-y-4 overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-bold text-slate-900">Share Receipt on WhatsApp</h3>
-        <button type="button" onclick="closeShareModal()" class="text-slate-500 hover:text-slate-800 cursor-pointer">✕</button>
+        <button type="button" onclick="closeShareModal()" class="text-slate-500 hover:text-slate-800 p-1 cursor-pointer">✕</button>
       </div>
       <img id="shareModalReceiptPreview" alt="Receipt preview" class="w-full h-auto rounded-lg border border-slate-200 bg-white" />
       <div>
         <label for="whatsappTargetPhone" class="block text-xs font-semibold text-slate-700">Recipient WhatsApp Number</label>
-        <input id="whatsappTargetPhone" type="tel" class="field-input mt-1" />
+        <input id="whatsappTargetPhone" type="tel" oninput="updateWhatsAppFallbackLink()" class="field-input mt-1" />
       </div>
       <div>
         <label for="whatsappMessageText" class="block text-xs font-semibold text-slate-700">Message Preview</label>
-        <textarea id="whatsappMessageText" rows="7" class="field-input mt-1 text-xs sm:text-sm"></textarea>
+        <textarea id="whatsappMessageText" rows="6" oninput="updateWhatsAppFallbackLink()" class="field-input mt-1 text-xs sm:text-sm"></textarea>
       </div>
       <div id="whatsappDirectLinkBox" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
         <span>Open WhatsApp directly:</span>
-        <a id="whatsappFallbackAnchor" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline">Open WhatsApp Link</a>
+        <a id="whatsappFallbackAnchor" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline">
+          Open WhatsApp Link
+        </a>
       </div>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="downloadShareModalPng()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Download PNG</button>
@@ -431,9 +609,10 @@
     </div>
   </div>
 
+  <!-- Toast Container, Print Overlay & Hidden Canvas -->
   <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-md w-[calc(100vw-2rem)] sm:w-auto pointer-events-none"></div>
   <div id="aadhaarPrintOverlay" aria-hidden="true"></div>
-  <canvas id="receiptCanvas" width="960" height="760" class="hidden"></canvas>
+  <canvas id="receiptCanvas" width="960" height="520" class="hidden"></canvas>
 
   <script>
     const SERVER_API_URL = 'https://script.google.com/macros/s/AKfycbzI_azPnAOtv0YbXxHVKgBi46bbksb2xCrF5C1C_s83dgMW-JZ0_M-kbGjdOnRgqnrgPQ/exec';
@@ -593,16 +772,34 @@
       });
     }
 
-    function triggerFilePicker() { document.getElementById('aadhaarFile').click(); }
-    function handleDragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
-    function handleDragLeave(e) { e.preventDefault(); document.getElementById('dropZone').classList.remove('drag-over'); }
+    /* File Picker & Drag/Drop Handlers */
+    function triggerFilePicker() {
+      const input = document.getElementById('aadhaarFile');
+      if (input) input.click();
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.remove('drag-over');
+    }
+
     async function handleFileDrop(e) {
       e.preventDefault();
       document.getElementById('dropZone').classList.remove('drag-over');
-      if (e.dataTransfer && e.dataTransfer.files.length) await processSelectedAadhaarFiles(Array.from(e.dataTransfer.files));
+      if (e.dataTransfer && e.dataTransfer.files.length) {
+        await processSelectedAadhaarFiles(Array.from(e.dataTransfer.files));
+      }
     }
+
     async function handleFileInputChange(e) {
-      if (e.target && e.target.files.length) await processSelectedAadhaarFiles(Array.from(e.target.files));
+      if (e.target && e.target.files.length) {
+        await processSelectedAadhaarFiles(Array.from(e.target.files));
+      }
       if (e.target) e.target.value = '';
     }
 
@@ -620,9 +817,18 @@
       let total = selectedAadhaarFiles.reduce((s, f) => s + (Number(f.size) || 0), 0);
       for (const file of fileList) {
         const okType = ALLOWED_MIME_TYPES.includes(file.type) || /\.(jpe?g|png|webp|pdf)$/i.test(file.name || '');
-        if (!okType) { showFieldError('aadhaarFile', 'aadhaarFileError', `Unsupported file: ${file.name}`); continue; }
-        if (file.size > MAX_FILE_BYTES) { showFieldError('aadhaarFile', 'aadhaarFileError', `${file.name} exceeds 5 MB.`); continue; }
-        if (total + file.size > MAX_TOTAL_FILES_BYTES) { showFieldError('aadhaarFile', 'aadhaarFileError', 'Total upload exceeds 12 MB.'); break; }
+        if (!okType) {
+          showFieldError('aadhaarFile', 'aadhaarFileError', `Unsupported file: ${file.name}`);
+          continue;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          showFieldError('aadhaarFile', 'aadhaarFileError', `${file.name} exceeds 5 MB.`);
+          continue;
+        }
+        if (total + file.size > MAX_TOTAL_FILES_BYTES) {
+          showFieldError('aadhaarFile', 'aadhaarFileError', 'Total upload exceeds 12 MB.');
+          break;
+        }
         selectedAadhaarFiles.push({
           name: file.name,
           type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
@@ -661,13 +867,26 @@
       const total = selectedAadhaarFiles.reduce((a, f) => a + (Number(f.size) || 0), 0);
       sumEl.textContent = `${selectedAadhaarFiles.length} file(s) selected (${formatFileSize(total)})`;
       listEl.innerHTML = selectedAadhaarFiles.map((f, i) => `
-        <li class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2">
-          <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(f.name)} (${formatFileSize(f.size)})</span>
-          <button type="button" onclick="removeSelectedFile(${i})" class="px-2 py-1 rounded text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer">Remove</button>
+        <li class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 shrink-0">
+              ${(f.type || '').includes('pdf') ? 'PDF' : 'IMG'}
+            </span>
+            <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(f.name)}</span>
+            <span class="text-[11px] text-slate-400 shrink-0">(${formatFileSize(f.size)})</span>
+          </div>
+          <button
+            type="button"
+            onclick="removeSelectedFile(${i})"
+            class="px-2 py-1 rounded text-xs font-semibold text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer"
+          >
+            Remove
+          </button>
         </li>
       `).join('');
     }
 
+    /* Navigation Tabs */
     async function switchTab(tab) {
       const isAdmin = tab === 'admin';
       if (!isAdmin && isAdminUnlockedInMemory) {
@@ -696,6 +915,7 @@
       document.getElementById('adminDashboardContent').classList.toggle('hidden', !isAdminUnlockedInMemory);
     }
 
+    /* Form Submission */
     async function handleFormSubmit(event) {
       event.preventDefault();
       const submitBtn = document.getElementById('submitBtn');
@@ -709,10 +929,22 @@
       clearFieldError('aadhaarFile', 'aadhaarFileError');
 
       let valid = true;
-      if (!shopNumber) { showFieldError('shopNumber', 'shopNumberError', 'Shop Number is required.'); valid = false; }
-      if (!personName) { showFieldError('personName', 'personNameError', 'Person Name is required.'); valid = false; }
-      if (digitsOnlyPhone.length < 10 || digitsOnlyPhone.length > 15) { showFieldError('phoneNumber', 'phoneNumberError', 'Enter a valid 10–15 digit phone number.'); valid = false; }
-      if (!selectedAadhaarFiles.length) { showFieldError('aadhaarFile', 'aadhaarFileError', 'Please upload at least one Aadhaar file.'); valid = false; }
+      if (!shopNumber) {
+        showFieldError('shopNumber', 'shopNumberError', 'Shop Number is required.');
+        valid = false;
+      }
+      if (!personName) {
+        showFieldError('personName', 'personNameError', 'Person Name is required.');
+        valid = false;
+      }
+      if (digitsOnlyPhone.length < 10 || digitsOnlyPhone.length > 15) {
+        showFieldError('phoneNumber', 'phoneNumberError', 'Enter a valid 10–15 digit phone number.');
+        valid = false;
+      }
+      if (!selectedAadhaarFiles.length) {
+        showFieldError('aadhaarFile', 'aadhaarFileError', 'Please upload at least one Aadhaar file.');
+        valid = false;
+      }
       if (!valid) return;
 
       const now = new Date();
@@ -729,6 +961,9 @@
       };
 
       submitBtn.disabled = true;
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span>Saving to Google Drive...</span>';
+
       try {
         const serverResult = await saveSubmissionToServer(newSubmission);
         if (!serverResult.ok && REQUIRE_SERVER_SAVE) {
@@ -765,6 +1000,7 @@
         showToast(`Failed to save: ${err.message}`, 'error');
       } finally {
         submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
       }
     }
 
@@ -804,32 +1040,55 @@
       document.getElementById('submissionThankYouCard').classList.remove('hidden');
     }
 
-    function dismissThankYouCard() { document.getElementById('submissionThankYouCard').classList.add('hidden'); }
-    async function shareLatestThankYouReceipt() { if (latestReceiptSubmission) await openShareModalForSubmission(latestReceiptSubmission); }
-    function downloadLatestThankYouPng() { if (latestReceiptPngDataUrl) triggerDataUrlDownload(latestReceiptPngDataUrl, `${latestReceiptSubmission?.receiptId || 'receipt'}.png`); }
+    function dismissThankYouCard() {
+      document.getElementById('submissionThankYouCard').classList.add('hidden');
+    }
 
+    async function shareLatestThankYouReceipt() {
+      if (latestReceiptSubmission) await openShareModalForSubmission(latestReceiptSubmission);
+    }
+
+    function downloadLatestThankYouPng() {
+      if (latestReceiptPngDataUrl) {
+        triggerDataUrlDownload(latestReceiptPngDataUrl, `${latestReceiptSubmission?.receiptId || 'receipt'}.png`);
+      }
+    }
+
+    /* Receipt PNG Generation */
     async function generateReceiptPng(submission) {
       const canvas = document.getElementById('receiptCanvas');
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header Banner
       ctx.fillStyle = '#312e81';
       ctx.fillRect(36, 36, canvas.width - 72, 100);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 26px Inter, sans-serif';
-      ctx.fillText('ramavaram site • రామవరం సైట్', 64, 94);
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillText('ramavaram site • రామవరం సైట్', 64, 96);
+
+      // Receipt Details
       ctx.fillStyle = '#0f172a';
-      ctx.font = '600 20px Inter, sans-serif';
-      [
+      ctx.font = '600 22px Inter, sans-serif';
+      const lines = [
         `Receipt ID: ${submission.receiptId}`,
         `Shop No: ${submission.shopNumber}`,
         `Name: ${submission.personName}`,
         `Phone: ${submission.phoneNumber}`,
         `Submitted: ${formatDateTime(submission.submittedAt)}`,
-      ].forEach((line, idx) => ctx.fillText(line, 64, 190 + idx * 44));
+      ];
+      lines.forEach((line, idx) => ctx.fillText(line, 64, 195 + idx * 46));
+
+      // Footer Note
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 16px Inter, sans-serif';
+      ctx.fillText('designed by HARI HARA TRADERS SHOP NO 10', 64, 465);
+
       return canvas.toDataURL('image/png');
     }
 
+    /* WhatsApp Share Modal */
     async function openShareModalForSubmission(submission) {
       activeShareSubmission = submission;
       activeSharePngDataUrl = await generateReceiptPng(submission);
@@ -847,12 +1106,24 @@
         driveLinks.length ? `Drive Files: ${driveLinks.join(', ')}` : '',
       ].filter(Boolean).join('\n');
       document.getElementById('shareReceiptModal').classList.remove('hidden');
-      document.getElementById('whatsappFallbackAnchor').href = buildWhatsAppShareUrl();
+      updateWhatsAppFallbackLink();
       document.getElementById('whatsappDirectLinkBox').classList.remove('hidden');
     }
 
-    function closeShareModal() { document.getElementById('shareReceiptModal').classList.add('hidden'); }
-    function downloadShareModalPng() { if (activeSharePngDataUrl) triggerDataUrlDownload(activeSharePngDataUrl, `${activeShareSubmission?.receiptId || 'receipt'}.png`); }
+    function updateWhatsAppFallbackLink() {
+      const anchor = document.getElementById('whatsappFallbackAnchor');
+      if (anchor) anchor.href = buildWhatsAppShareUrl();
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareReceiptModal').classList.add('hidden');
+    }
+
+    function downloadShareModalPng() {
+      if (activeSharePngDataUrl) {
+        triggerDataUrlDownload(activeSharePngDataUrl, `${activeShareSubmission?.receiptId || 'receipt'}.png`);
+      }
+    }
 
     function buildWhatsAppShareUrl() {
       let digits = (document.getElementById('whatsappTargetPhone').value || '').replace(/\D/g, '');
@@ -868,9 +1139,14 @@
     function resetForm(clearReceipt) {
       document.getElementById('shopSubmissionForm').reset();
       clearSelectedFiles();
+      clearFieldError('shopNumber', 'shopNumberError');
+      clearFieldError('personName', 'personNameError');
+      clearFieldError('phoneNumber', 'phoneNumberError');
+      clearFieldError('aadhaarFile', 'aadhaarFileError');
       if (clearReceipt) dismissThankYouCard();
     }
 
+    /* Admin Authentication & Management */
     async function handleAdminUnlock(event) {
       event.preventDefault();
       const input = document.getElementById('adminPasscodeInput');
@@ -888,9 +1164,19 @@
       }
     }
 
-    function lockAdminSession() { setAdminUnlockedUI(false); }
-    function openForgotPasswordModal() { document.getElementById('forgotPasswordModal').classList.remove('hidden'); }
-    function closeForgotPasswordModal() { document.getElementById('forgotPasswordModal').classList.add('hidden'); }
+    function lockAdminSession() {
+      setAdminUnlockedUI(false);
+    }
+
+    function openForgotPasswordModal() {
+      document.getElementById('resetPasscodeError').classList.add('hidden');
+      document.getElementById('resetPasscodeForm').reset();
+      document.getElementById('forgotPasswordModal').classList.remove('hidden');
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgotPasswordModal').classList.add('hidden');
+    }
 
     async function handleResetPasscodeSubmit(e) {
       e.preventDefault();
@@ -898,8 +1184,16 @@
       const p1 = document.getElementById('newPasscodeInput').value;
       const p2 = document.getElementById('confirmNewPasscodeInput').value;
       const err = document.getElementById('resetPasscodeError');
-      if (ans !== SECURITY_ANSWER_EXPECTED) { err.textContent = 'Incorrect security answer.'; err.classList.remove('hidden'); return; }
-      if (p1.length < 6 || p1 !== p2) { err.textContent = 'Passcodes must match (min 6 chars).'; err.classList.remove('hidden'); return; }
+      if (ans !== SECURITY_ANSWER_EXPECTED) {
+        err.textContent = 'Incorrect security answer.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (p1.length < 6 || p1 !== p2) {
+        err.textContent = 'Passcodes must match (min 6 chars).';
+        err.classList.remove('hidden');
+        return;
+      }
       localStorage.setItem(ADMIN_PASSCODE_HASH_KEY, await hashPasscode(p1));
       closeForgotPasswordModal();
       showToast('Passcode updated.', 'success');
@@ -944,13 +1238,13 @@
             <td class="py-3.5 px-4">${files.map((file, i) => {
               const viewUrl = getFileViewUrl(file);
               if (/^https?:\/\//i.test(viewUrl)) {
-                return `<a href="${escapeAttr(viewUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 underline mr-1">${escapeHtml(file.name)}</a>`;
+                return `<a href="${escapeAttr(viewUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 underline mr-1 mb-1">${escapeHtml(file.name)}</a>`;
               }
-              return `<button type="button" onclick="openFilePreviewModal('${escapeAttr(item.id)}', ${i})" class="px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 mr-1 cursor-pointer">${escapeHtml(file.name)}</button>`;
+              return `<button type="button" onclick="openFilePreviewModal('${escapeAttr(item.id)}', ${i})" class="px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 mr-1 mb-1 cursor-pointer">${escapeHtml(file.name)}</button>`;
             }).join('') || 'No file'}</td>
             <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(formatDateTime(item.submittedAt))}</td>
             <td class="py-3.5 px-4 text-right no-print">
-              <button type="button" onclick="confirmDeleteSubmission('${escapeAttr(item.id)}', '${escapeAttr(item.shopNumber)}')" class="px-2.5 py-1 rounded text-xs font-semibold bg-rose-50 text-rose-700 cursor-pointer">Delete</button>
+              <button type="button" onclick="confirmDeleteSubmission('${escapeAttr(item.id)}', '${escapeAttr(item.shopNumber)}')" class="px-2.5 py-1 rounded text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer">Delete</button>
             </td>
           </tr>
         `;
@@ -981,6 +1275,7 @@
         saveSubmissions([]);
         renderSubmittedTillNowList();
         renderAdminDashboard();
+        showToast('Local cache cleared.', 'info');
       });
     }
 
@@ -1002,6 +1297,7 @@
       if (typeof fn === 'function') await fn();
     });
 
+    /* File Preview Modal */
     function openFilePreviewModal(submissionId, idx = 0) {
       const rec = getSubmissions().find((s) => s.id === submissionId);
       const files = normalizeAadhaarFiles(rec);
@@ -1020,18 +1316,26 @@
 
     function downloadPreviewedFile() {
       const files = normalizeAadhaarFiles(activePreviewSubmission);
-      if (files[activePreviewFileIndex]) triggerDataUrlDownload(getFileViewUrl(files[activePreviewFileIndex]), files[activePreviewFileIndex].name);
+      if (files[activePreviewFileIndex]) {
+        triggerDataUrlDownload(getFileViewUrl(files[activePreviewFileIndex]), files[activePreviewFileIndex].name);
+      }
     }
 
     function printPreviewedFile() { window.print(); }
     function closeFilePreviewModal() { document.getElementById('filePreviewModal').classList.add('hidden'); }
 
+    /* Exports */
     function exportAsCSV() {
       const rows = getFilteredAdminSubmissions();
-      const lines = [['Receipt ID', 'Shop No', 'Name', 'Phone', 'Drive Links', 'Submitted At'].join(','), ...rows.map((r) => {
-        const links = normalizeAadhaarFiles(r).map(getFileViewUrl).join('; ');
-        return [r.receiptId, r.shopNumber, r.personName, r.phoneNumber, links, formatDateTime(r.submittedAt)].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
-      })];
+      const lines = [
+        ['Receipt ID', 'Shop No', 'Name', 'Phone', 'Drive Links', 'Submitted At'].join(','),
+        ...rows.map((r) => {
+          const links = normalizeAadhaarFiles(r).map(getFileViewUrl).join('; ');
+          return [r.receiptId, r.shopNumber, r.personName, r.phoneNumber, links, formatDateTime(r.submittedAt)]
+            .map((v) => `"${String(v || '').replace(/"/g, '""')}"`)
+            .join(',');
+        }),
+      ];
       const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv' }));
       triggerDataUrlDownload(url, `ramavaram-submissions-${new Date().toISOString().slice(0, 10)}.csv`);
       setTimeout(() => URL.revokeObjectURL(url), 1500);
@@ -1040,6 +1344,7 @@
     function exportAsExcel() { exportAsCSV(); }
     function exportAsPDF() { window.print(); }
 
+    /* Helpers */
     function triggerDataUrlDownload(url, filename) {
       const a = document.createElement('a');
       a.href = url;
@@ -1066,7 +1371,9 @@
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toastContainer');
       const div = document.createElement('div');
-      div.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-lg ${type === 'error' ? 'bg-rose-900' : type === 'success' ? 'bg-emerald-900' : 'bg-slate-900'}`;
+      div.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-lg ${
+        type === 'error' ? 'bg-rose-900' : type === 'success' ? 'bg-emerald-900' : 'bg-slate-900'
+      }`;
       div.textContent = msg;
       container.appendChild(div);
       setTimeout(() => div.remove(), 3200);
@@ -1084,10 +1391,17 @@
     }
 
     function escapeHtml(s) {
-      return String(s ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function escapeAttr(s) { return escapeHtml(s); }
+    function escapeAttr(s) {
+      return escapeHtml(s);
+    }
   </script>
 </body>
 </html>
