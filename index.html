@@ -406,13 +406,78 @@
     <main class="app-container max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1 min-w-0">
       <!-- ==================== VIEW 1: PUBLIC SUBMISSION FORM ==================== -->
       <section id="submitView" aria-labelledby="formHeading" class="space-y-6">
+        <!-- Bilingual On-Screen Thank You Banner After Submission -->
+        <div
+          id="submissionThankYouCard"
+          role="status"
+          aria-live="polite"
+          class="hidden card-panel bg-gradient-to-br from-emerald-50 via-white to-indigo-50/50 rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden"
+        >
+          <div class="p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs mt-0.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 id="thankYouEnHeading" class="text-base sm:text-lg font-extrabold text-emerald-950 break-words">
+                    Thank you!
+                  </h3>
+                  <span
+                    id="thankYouReceiptBadge"
+                    class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200"
+                  >
+                    —
+                  </span>
+                </div>
+                <p id="thankYouEnMessage" class="text-xs sm:text-sm font-semibold text-slate-800 whitespace-normal break-words leading-relaxed">
+                  Thank you for sharing your Aadhaar details to the Union Office.
+                </p>
+                <p id="thankYouTeHeading" class="telugu text-sm sm:text-base font-bold text-emerald-900 break-words">
+                  ధన్యవాదాలు!
+                </p>
+                <p id="thankYouTeMessage" class="telugu text-xs sm:text-sm font-semibold text-slate-700 whitespace-normal break-words leading-relaxed">
+                  యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.
+                </p>
+                <p id="thankYouMetaLine" class="text-[11px] sm:text-xs text-slate-500 pt-0.5 whitespace-normal break-words"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="shareLatestThankYouReceipt()"
+                class="btn-whatsapp rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 text-xs sm:text-sm shadow-xs transition cursor-pointer"
+              >
+                <span>Share Receipt on WhatsApp</span>
+              </button>
+              <button
+                type="button"
+                onclick="downloadLatestThankYouPng()"
+                class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2 text-xs sm:text-sm transition cursor-pointer"
+              >
+                <span>Download Receipt PNG</span>
+              </button>
+              <button
+                type="button"
+                onclick="dismissThankYouCard()"
+                class="rounded-xl border border-slate-200 bg-white/80 hover:bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-xs sm:text-sm transition cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left / Main Form Column -->
           <div class="lg:col-span-12 min-w-0">
             <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
               <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/40">
-                <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">Aadhaar Submission for Registration</h2>
-                <p class="telugu text-sm text-slate-600 mt-0.5">రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ</p>
+                <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">Aadhaar Submission for RAMAVARM SITE Registration</h2>
+                <p class="telugu text-sm text-slate-600 mt-0.5">రామవరం సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ</p>
               </div>
 
               <form id="shopSubmissionForm" onsubmit="handleFormSubmit(event)" novalidate class="p-4 sm:p-6 space-y-5">
@@ -836,7 +901,7 @@
           ramavaram site <span class="telugu ml-1">• రామవరం సైట్</span>
         </p>
         <p class="font-semibold text-slate-700 tracking-wide">
-          designed by DEEKSHIT SHOP NO 10
+          designed by HARI HARA TRADERS SHOP NO 10
         </p>
         <p>Stored locally in your browser (localStorage)</p>
       </div>
@@ -958,8 +1023,8 @@
           <label for="whatsappMessageText" class="block text-xs font-semibold text-slate-700">Message Preview</label>
           <textarea
             id="whatsappMessageText"
-            rows="5"
-            class="field-input mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
+            rows="8"
+            class="field-input mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap break-words leading-relaxed focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
           ></textarea>
         </div>
 
@@ -1064,13 +1129,13 @@
   </div>
 
   <!-- Toast Notification Container -->
-  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] sm:w-auto pointer-events-none"></div>
+  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-md w-[calc(100vw-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- Dedicated Print Target for Submitted Aadhaar Files -->
   <div id="aadhaarPrintOverlay" aria-hidden="true"></div>
 
   <!-- Hidden Canvas for Generating Clean PNG Receipts -->
-  <canvas id="receiptCanvas" width="900" height="580" class="hidden"></canvas>
+  <canvas id="receiptCanvas" width="960" height="760" class="hidden"></canvas>
 
   <script>
     /**
@@ -1423,14 +1488,81 @@
     }
 
     /**
-     * Admin session is strictly in-memory; never persisted across reloads or page leaves
+     * Render the "Submitted Person Details Till Now" directory list on the submission view
      */
-    function restoreAdminSessionIfActive() {
-      isAdminUnlockedInMemory = false;
-      try {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      } catch (_) {}
-      setAdminUnlockedUI(false);
+    function renderSubmittedTillNowList() {
+      const countBadge = document.getElementById('submittedTillNowCountBadge');
+      const searchInput = document.getElementById('submittedTillNowSearch');
+      const bodyEl = document.getElementById('submittedTillNowBody');
+      if (!bodyEl) return;
+
+      const allSubmissions = getSubmissions();
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+      if (countBadge) {
+        countBadge.textContent = `${allSubmissions.length} ${allSubmissions.length === 1 ? 'Entry' : 'Entries'}`;
+      }
+
+      const filtered = query
+        ? allSubmissions.filter((item) => {
+            const filesText = normalizeAadhaarFiles(item)
+              .map((f) => String(f.name || '').toLowerCase())
+              .join(' ');
+            return (
+              String(item.shopNumber || '').toLowerCase().includes(query) ||
+              String(item.personName || '').toLowerCase().includes(query) ||
+              String(item.phoneNumber || '').toLowerCase().includes(query) ||
+              String(item.receiptId || '').toLowerCase().includes(query) ||
+              filesText.includes(query)
+            );
+          })
+        : allSubmissions;
+
+      if (!allSubmissions.length) {
+        bodyEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 space-y-1">
+            <p class="text-sm font-semibold text-slate-700">No entries submitted yet</p>
+            <p class="telugu text-xs text-slate-500">ఇప్పటివరకు ఎటువంటి వివరాలు సమర్పించబడలేదు</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!filtered.length) {
+        bodyEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 space-y-1">
+            <p class="text-sm font-semibold text-slate-700">No matching records found</p>
+            <p class="text-xs text-slate-500">Try a different search keyword for shop number, name, or phone.</p>
+          </div>
+        `;
+        return;
+      }
+
+      bodyEl.innerHTML = `
+        <div class="divide-y divide-slate-200/80 rounded-xl border border-slate-200 bg-white overflow-hidden">
+          ${filtered
+            .map((item, idx) => {
+              return `
+                <div class="px-4 py-3 hover:bg-slate-50/90 transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-wrap">
+                    <span class="text-xs font-mono text-slate-400 shrink-0">#${idx + 1}</span>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 shrink-0">
+                      Shop: ${escapeHtml(item.shopNumber)}
+                    </span>
+                    <span class="text-sm font-bold text-slate-900 truncate">${escapeHtml(item.personName)}</span>
+                    <span class="text-xs text-slate-600 whitespace-nowrap">• ${escapeHtml(item.phoneNumber)}</span>
+                    <span class="text-[11px] font-mono text-slate-500 whitespace-nowrap">• ${escapeHtml(item.receiptId || '—')}</span>
+                  </div>
+
+                  <div class="flex items-center justify-end text-xs text-slate-500 shrink-0">
+                    <span class="whitespace-nowrap text-[11px] text-slate-400">${escapeHtml(formatDateTime(item.submittedAt))}</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
     }
 
     /**
@@ -1607,91 +1739,101 @@
         triggerDataUrlDownload(pngDataUrl, `${receiptId}.png`);
       }
 
+      renderThankYouBanner(newSubmission);
       showToast(`Entry ${receiptId} saved & receipt image ready! Sharing to WhatsApp...`, 'success');
       await openShareModalForSubmission(newSubmission);
       await launchWhatsAppShare();
     }
 
     /**
-     * Render the "Submitted Person Details Till Now" directory list on the submission view
+     * Render and manage the bilingual (English + Telugu) Thank You card after submission
      */
-    function renderSubmittedTillNowList() {
-      const countBadge = document.getElementById('submittedTillNowCountBadge');
-      const searchInput = document.getElementById('submittedTillNowSearch');
-      const bodyEl = document.getElementById('submittedTillNowBody');
-      if (!bodyEl) return;
+    function renderThankYouBanner(submission) {
+      const card = document.getElementById('submissionThankYouCard');
+      if (!card || !submission) return;
 
-      const allSubmissions = getSubmissions();
-      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const userName = String(submission.personName || '').trim() || 'Valued Member';
+      const enHeading = document.getElementById('thankYouEnHeading');
+      const enMessage = document.getElementById('thankYouEnMessage');
+      const teHeading = document.getElementById('thankYouTeHeading');
+      const teMessage = document.getElementById('thankYouTeMessage');
+      const badge = document.getElementById('thankYouReceiptBadge');
+      const metaLine = document.getElementById('thankYouMetaLine');
 
-      if (countBadge) {
-        countBadge.textContent = `${allSubmissions.length} ${allSubmissions.length === 1 ? 'Entry' : 'Entries'}`;
+      if (enHeading) {
+        enHeading.textContent = `Thank you, ${userName}!`;
+      }
+      if (enMessage) {
+        enMessage.textContent = 'Thank you for sharing your Aadhaar details to the Union Office.';
+      }
+      if (teHeading) {
+        teHeading.textContent = `ధన్యవాదాలు, ${userName}!`;
+      }
+      if (teMessage) {
+        teMessage.textContent = 'యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.';
+      }
+      if (badge) {
+        badge.textContent = submission.receiptId || 'Saved';
+      }
+      if (metaLine) {
+        const hasAadhaarFile = normalizeAadhaarFiles(submission).length > 0;
+        const aadhaarStatus = hasAadhaarFile ? 'Uploaded' : 'Not Uploaded';
+        metaLine.textContent = `Shop No: ${submission.shopNumber} • Phone: ${submission.phoneNumber} • Aadhaar: ${aadhaarStatus}`;
       }
 
-      const filtered = query
-        ? allSubmissions.filter((item) => {
-            const filesText = normalizeAadhaarFiles(item)
-              .map((f) => String(f.name || '').toLowerCase())
-              .join(' ');
-            return (
-              String(item.shopNumber || '').toLowerCase().includes(query) ||
-              String(item.personName || '').toLowerCase().includes(query) ||
-              String(item.phoneNumber || '').toLowerCase().includes(query) ||
-              String(item.receiptId || '').toLowerCase().includes(query) ||
-              filesText.includes(query)
-            );
-          })
-        : allSubmissions;
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-      if (!allSubmissions.length) {
-        bodyEl.innerHTML = `
-          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 space-y-1">
-            <p class="text-sm font-semibold text-slate-700">No entries submitted yet</p>
-            <p class="telugu text-xs text-slate-500">ఇప్పటివరకు ఎటువంటి వివరాలు సమర్పించబడలేదు</p>
-          </div>
-        `;
+    function dismissThankYouCard() {
+      const card = document.getElementById('submissionThankYouCard');
+      if (card) card.classList.add('hidden');
+    }
+
+    async function shareLatestThankYouReceipt() {
+      if (!latestReceiptSubmission) {
+        showToast('No recent submission receipt available.', 'info');
         return;
       }
+      await openShareModalForSubmission(latestReceiptSubmission);
+    }
 
-      if (!filtered.length) {
-        bodyEl.innerHTML = `
-          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 space-y-1">
-            <p class="text-sm font-semibold text-slate-700">No matching records found</p>
-            <p class="text-xs text-slate-500">Try a different search keyword for shop number, name, or phone.</p>
-          </div>
-        `;
+    function downloadLatestThankYouPng() {
+      if (!latestReceiptPngDataUrl) {
+        showToast('Receipt PNG is not available yet.', 'info');
         return;
       }
-
-      bodyEl.innerHTML = `
-        <div class="divide-y divide-slate-200/80 rounded-xl border border-slate-200 bg-white overflow-hidden">
-          ${filtered
-            .map((item, idx) => {
-              return `
-                <div class="px-4 py-3 hover:bg-slate-50/90 transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
-                  <div class="flex items-center gap-2.5 min-w-0 flex-wrap">
-                    <span class="text-xs font-mono text-slate-400 shrink-0">#${idx + 1}</span>
-                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 shrink-0">
-                      Shop: ${escapeHtml(item.shopNumber)}
-                    </span>
-                    <span class="text-sm font-bold text-slate-900 truncate">${escapeHtml(item.personName)}</span>
-                    <span class="text-xs text-slate-600 whitespace-nowrap">• ${escapeHtml(item.phoneNumber)}</span>
-                    <span class="text-[11px] font-mono text-slate-500 whitespace-nowrap">• ${escapeHtml(item.receiptId || '—')}</span>
-                  </div>
-
-                  <div class="flex items-center justify-end text-xs text-slate-500 shrink-0">
-                    <span class="whitespace-nowrap text-[11px] text-slate-400">${escapeHtml(formatDateTime(item.submittedAt))}</span>
-                  </div>
-                </div>
-              `;
-            })
-            .join('')}
-        </div>
-      `;
+      const filePrefix = latestReceiptSubmission && latestReceiptSubmission.receiptId
+        ? latestReceiptSubmission.receiptId
+        : 'ramavaram-receipt';
+      triggerDataUrlDownload(latestReceiptPngDataUrl, `${filePrefix}.png`);
+      showToast('Receipt PNG downloaded.', 'success');
     }
 
     /**
-     * Generate a clean PNG receipt image on the hidden canvas
+     * Helper to wrap long text cleanly onto multiple lines on a 2D canvas without truncation
+     */
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      if (!words.length) return [''];
+      const lines = [];
+      let current = words[0];
+
+      for (let i = 1; i < words.length; i++) {
+        const candidate = `${current} ${words[i]}`;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          current = candidate;
+        } else {
+          lines.push(current);
+          current = words[i];
+        }
+      }
+      lines.push(current);
+      return lines;
+    }
+
+    /**
+     * Generate a clean PNG receipt image on the hidden canvas without truncating text
      */
     async function generateReceiptPng(submission) {
       const canvas = document.getElementById('receiptCanvas');
@@ -1703,6 +1845,7 @@
       const width = canvas.width;
       const height = canvas.height;
       const files = normalizeAadhaarFiles(submission);
+      const userName = String(submission.personName || '').trim() || 'Valued Member';
 
       ctx.clearRect(0, 0, width, height);
 
@@ -1719,57 +1862,112 @@
 
       // Top header banner
       ctx.fillStyle = '#312e81';
-      ctx.fillRect(36, 36, width - 72, 108);
+      ctx.fillRect(36, 36, width - 72, 112);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 30px Inter, sans-serif';
-      ctx.fillText('ramavaram site', 66, 84);
+      ctx.font = 'bold 28px Inter, "Noto Sans Telugu", sans-serif';
+      ctx.fillText('ramavaram site • రామవరం సైట్', 66, 80);
 
       ctx.fillStyle = '#c7d2fe';
-      ctx.font = '16px Inter, sans-serif';
-      ctx.fillText('Shop Registration Receipt', 66, 116);
+      ctx.font = 'bold 17px "Noto Sans Telugu", Inter, sans-serif';
+      ctx.fillText('సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ', 66, 116);
 
       ctx.fillStyle = '#e0e7ff';
       ctx.font = 'bold 16px monospace';
       ctx.textAlign = 'right';
-      ctx.fillText(String(submission.receiptId || ''), width - 66, 92);
+      ctx.fillText(String(submission.receiptId || ''), width - 66, 94);
       ctx.textAlign = 'left';
 
-      // Receipt details rows
+      // Receipt details rows with clean wrapping
+      const hasAadhaarFile = files.length > 0;
+      const aadhaarStatusText = hasAadhaarFile ? 'Uploaded' : 'Not Uploaded';
       const rows = [
         ['Shop No', String(submission.shopNumber || '')],
-        ['Person Name', String(submission.personName || '')],
+        ['Person Name', userName],
         ['Phone Number', String(submission.phoneNumber || '')],
-        ['Aadhaar Files', files.length ? files.map((f) => f.name).join(', ') : 'None'],
+        ['Aadhaar', aadhaarStatusText],
         ['Submitted At', formatDateTime(submission.submittedAt)],
       ];
 
-      let y = 195;
+      let y = 186;
+      const valueMaxWidth = width - 310;
       rows.forEach(([label, value], index) => {
         ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.font = 'bold 14px Inter, "Noto Sans Telugu", sans-serif';
         ctx.fillText(label.toUpperCase(), 66, y);
 
         ctx.fillStyle = '#0f172a';
-        ctx.font = '600 20px Inter, sans-serif';
-        const displayVal = value.length > 54 ? `${value.slice(0, 51)}...` : value;
-        ctx.fillText(displayVal, 260, y);
+        ctx.font = '600 18px Inter, "Noto Sans Telugu", sans-serif';
+        const wrappedVal = wrapCanvasLines(ctx, value, valueMaxWidth);
+        wrappedVal.forEach((line, lineIdx) => {
+          ctx.fillText(line, 246, y + lineIdx * 24);
+        });
 
+        const rowHeight = Math.max(46, wrappedVal.length * 24 + 18);
         if (index < rows.length - 1) {
           ctx.strokeStyle = '#e2e8f0';
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.moveTo(66, y + 24);
-          ctx.lineTo(width - 66, y + 24);
+          ctx.moveTo(66, y + rowHeight - 10);
+          ctx.lineTo(width - 66, y + rowHeight - 10);
           ctx.stroke();
         }
-        y += 64;
+        y += rowHeight;
+      });
+
+      // Full bilingual Thank You box on receipt
+      const boxX = 66;
+      const boxY = y + 10;
+      const boxW = width - 132;
+      const textMaxW = boxW - 40;
+
+      ctx.font = 'bold 18px Inter, "Noto Sans Telugu", sans-serif';
+      const enHeadingLines = wrapCanvasLines(ctx, `Thank you, ${userName}!`, textMaxW);
+
+      ctx.font = '600 17px Inter, "Noto Sans Telugu", sans-serif';
+      const enBodyLines = wrapCanvasLines(
+        ctx,
+        'Thank you for sharing your Aadhaar details to the Union Office.',
+        textMaxW
+      );
+
+      ctx.font = 'bold 18px "Noto Sans Telugu", Inter, sans-serif';
+      const teHeadingLines = wrapCanvasLines(ctx, `ధన్యవాదాలు, ${userName}!`, textMaxW);
+
+      ctx.font = '600 17px "Noto Sans Telugu", Inter, sans-serif';
+      const teBodyLines = wrapCanvasLines(
+        ctx,
+        'యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.',
+        textMaxW
+      );
+
+      const allThankYouLines = [
+        ...enHeadingLines.map((t) => ({ text: t, font: 'bold 18px Inter, "Noto Sans Telugu", sans-serif', color: '#065f46', step: 26 })),
+        ...enBodyLines.map((t) => ({ text: t, font: '600 17px Inter, "Noto Sans Telugu", sans-serif', color: '#064e3b', step: 25 })),
+        ...teHeadingLines.map((t) => ({ text: t, font: 'bold 18px "Noto Sans Telugu", Inter, sans-serif', color: '#047857', step: 28 })),
+        ...teBodyLines.map((t) => ({ text: t, font: '600 17px "Noto Sans Telugu", Inter, sans-serif', color: '#064e3b', step: 26 })),
+      ];
+
+      const boxH = allThankYouLines.reduce((acc, item) => acc + item.step, 26);
+
+      ctx.fillStyle = '#ecfdf5';
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = '#6ee7b7';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      let ty = boxY + 28;
+      allThankYouLines.forEach((lineObj) => {
+        ctx.fillStyle = lineObj.color;
+        ctx.font = lineObj.font;
+        ctx.fillText(lineObj.text, boxX + 20, ty);
+        ty += lineObj.step;
       });
 
       // Footer note
       ctx.fillStyle = '#64748b';
-      ctx.font = '14px Inter, sans-serif';
-      ctx.fillText('Generated by ramavaram site • Local Browser Record', 66, height - 62);
+      ctx.font = '13px Inter, sans-serif';
+      ctx.fillText('Generated by ramavaram site • designed by HARI HARA TRADERS SHOP NO 10', 66, height - 50);
 
       try {
         return canvas.toDataURL('image/png');
@@ -1797,18 +1995,6 @@
       if (previewImg && pngDataUrl) {
         previewImg.src = pngDataUrl;
       }
-    }
-
-    /**
-     * Open the WhatsApp share modal for a specific submission ID
-     */
-    async function openReceiptForSubmissionId(submissionId) {
-      const record = getSubmissions().find((s) => s.id === submissionId);
-      if (!record) {
-        showToast('Submission record not found.', 'error');
-        return;
-      }
-      await openShareModalForSubmission(record);
     }
 
     async function openShareModalForSubmission(submission) {
@@ -1840,14 +2026,22 @@
 
       if (msgTextarea) {
         const files = normalizeAadhaarFiles(submission);
+        const aadhaarStatusText = files.length > 0 ? 'Uploaded' : 'Not Uploaded';
+        const userName = String(submission.personName || '').trim() || 'Valued Member';
         msgTextarea.value = [
-          'ramavaram site — Shop Registration Receipt',
+          'ramavaram site • రామవరం సైట్',
+          'సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ',
           `Receipt ID: ${submission.receiptId || '—'}`,
           `Shop No: ${submission.shopNumber || '—'}`,
-          `Name: ${submission.personName || '—'}`,
+          `Name: ${userName}`,
           `Phone: ${submission.phoneNumber || '—'}`,
-          `Aadhaar Files: ${files.length ? files.map((f) => f.name).join(', ') : 'None'}`,
+          `Aadhaar: ${aadhaarStatusText}`,
           `Submitted: ${formatDateTime(submission.submittedAt)}`,
+          '',
+          `Thank you, ${userName}!`,
+          'Thank you for sharing your Aadhaar details to the Union Office.',
+          `ధన్యవాదాలు, ${userName}!`,
+          'యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.',
         ].join('\n');
       }
 
@@ -1927,6 +2121,10 @@
           ? `${activeShareSubmission.receiptId}.png`
           : 'receipt.png';
 
+      const isIOS =
+        /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints || 0) > 1);
+
       // Attempt native image file share when supported by the browser/device
       if (activeSharePngDataUrl && typeof navigator.share === 'function') {
         try {
@@ -1946,6 +2144,28 @@
           }
           // Fall back to WhatsApp URL redirect below if file sharing isn't permitted
         }
+      }
+
+      // iOS Safari & iOS webviews block async window.open after await and handle universal/custom links best via location or direct user tap
+      if (isIOS) {
+        try {
+          window.location.assign(url);
+        } catch (_) {
+          try {
+            const tempLink = document.createElement('a');
+            tempLink.href = url;
+            tempLink.rel = 'noopener noreferrer';
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink);
+          } catch (iosErr) {
+            console.warn('iOS WhatsApp navigation fallback:', iosErr);
+            showToast('Tap "Open WhatsApp Link" in the share window to open WhatsApp.', 'info');
+            return;
+          }
+        }
+        showToast('Opening WhatsApp with your receipt details...', 'success');
+        return;
       }
 
       let openedWindow = null;
@@ -2006,6 +2226,7 @@
       if (clearReceiptCard) {
         latestReceiptSubmission = null;
         latestReceiptPngDataUrl = null;
+        dismissThankYouCard();
         const placeholder = document.getElementById('receiptPlaceholder');
         const result = document.getElementById('receiptResult');
         const statusBadge = document.getElementById('receiptStatusBadge');
@@ -2736,7 +2957,7 @@
       };
 
       const toast = document.createElement('div');
-      toast.className = `toast-enter pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg ${styleMap[type] || styleMap.info}`;
+      toast.className = `toast-enter pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium whitespace-normal break-words leading-relaxed shadow-lg ${styleMap[type] || styleMap.info}`;
       toast.setAttribute('role', 'status');
       toast.textContent = message;
 
