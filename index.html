@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ramavaram site | రామవరం సైట్</title>
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (window.tailwind) {
@@ -22,7 +21,6 @@
     }
   </script>
 
-  <!-- Google Fonts: Inter & Noto Sans Telugu -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -31,11 +29,7 @@
   />
 
   <style>
-    /* Base & fallback styling for crisp layout even if CDN is delayed */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
@@ -45,318 +39,78 @@
       overflow-x: hidden;
       min-height: 100vh;
     }
-
-    .telugu {
-      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
+    .telugu { font-family: 'Noto Sans Telugu', 'Inter', sans-serif; }
+    .hidden { display: none !important; }
     .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
-
-    /* Core structural & interactive fallback styles */
-    .app-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid #e2e8f0;
     }
-
-    .app-container {
-      width: 100%;
-      max-width: 72rem;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-
-    .card-panel {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-
+    .app-container { width: 100%; max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+    .card-panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
     .field-input {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.75rem;
-      padding: 0.65rem 0.875rem;
-      font-size: 0.95rem;
-      color: #0f172a;
-      background: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem;
+      padding: 0.65rem 0.875rem; font-size: 0.95rem; color: #0f172a; background: #ffffff;
     }
-
-    .field-input:focus {
-      outline: none;
-      border-color: #4f46e5;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
-    }
-
-    .field-input-error {
-      border-color: #f43f5e !important;
-      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important;
-    }
-
+    .field-input:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .field-input-error { border-color: #f43f5e !important; box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: #4f46e5;
-      color: #ffffff;
-      font-weight: 600;
-      border: none;
-      border-radius: 0.75rem;
-      padding: 0.7rem 1.25rem;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #4f46e5; color: #ffffff; font-weight: 600; border: none;
+      border-radius: 0.75rem; padding: 0.7rem 1.25rem; cursor: pointer;
     }
-
-    .btn-primary:hover {
-      background: #4338ca;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
+    .btn-primary:hover { background: #4338ca; }
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: #ffffff;
-      color: #334155;
-      font-weight: 600;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.75rem;
-      padding: 0.65rem 1.1rem;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #ffffff; color: #334155; font-weight: 600; border: 1px solid #cbd5e1;
+      border-radius: 0.75rem; padding: 0.65rem 1.1rem; cursor: pointer;
     }
-
-    .btn-secondary:hover {
-      background: #f8fafc;
-      border-color: #94a3b8;
-    }
-
     .btn-whatsapp {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      background: #059669;
-      color: #ffffff;
-      font-weight: 600;
-      border: none;
-      border-radius: 0.75rem;
-      padding: 0.65rem 1.1rem;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      background: #059669; color: #ffffff; font-weight: 600; border: none;
+      border-radius: 0.75rem; padding: 0.65rem 1.1rem; cursor: pointer;
     }
-
-    .btn-whatsapp:hover {
-      background: #047857;
-    }
-
     .tab-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 0.65rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      background: transparent;
-      color: #475569;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.55rem 0.95rem; border-radius: 0.65rem; font-size: 0.875rem; font-weight: 600;
+      border: none; cursor: pointer; background: transparent; color: #475569;
     }
-
-    .tab-pill-active {
-      background: #ffffff;
-      color: #4f46e5;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-
+    .tab-pill-active { background: #ffffff; color: #4f46e5; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
     .dropzone-box {
-      border: 2px dashed #cbd5e1;
-      border-radius: 0.875rem;
-      background: #f8fafc;
-      padding: 1.25rem;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      border: 2px dashed #cbd5e1; border-radius: 0.875rem; background: #f8fafc;
+      padding: 1.25rem; text-align: center; cursor: pointer;
     }
-
-    .dropzone-box:hover,
-    .dropzone-box.drag-over {
-      border-color: #4f46e5;
-      background: #eef2ff;
-    }
-
+    .dropzone-box:hover, .dropzone-box.drag-over { border-color: #4f46e5; background: #eef2ff; }
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(3px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center;
+      padding: 1rem; overflow-y: auto;
     }
-
     .modal-panel {
-      width: 100%;
-      background: #ffffff;
-      border-radius: 1rem;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
-      overflow: hidden;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
+      width: 100%; background: #ffffff; border-radius: 1rem; border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2); overflow: hidden; max-height: 90vh;
+      display: flex; flex-direction: column;
     }
-
-    /* Toast Notification Animation */
-    @keyframes toastSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .toast-enter {
-      animation: toastSlideIn 0.2s ease-out forwards;
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    @media (max-width: 639px) {
-      .modal-backdrop {
-        align-items: flex-end;
-        padding: 0;
-      }
-
-      .modal-panel {
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
-        max-height: 92dvh;
-      }
-    }
-
-    @media (max-height: 520px) and (orientation: landscape) {
-      .app-header {
-        position: static;
-      }
-
-      .modal-backdrop {
-        align-items: center;
-        padding: 0.5rem;
-      }
-
-      .modal-panel {
-        border-radius: 0.875rem;
-        max-height: 94dvh;
-      }
-    }
-
-    /* Print styling for receipt & admin view */
     @media print {
-      .no-print {
-        display: none !important;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-
-      .print-only-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-
+      .no-print { display: none !important; }
       body.printing-aadhaar-file .app-shell,
       body.printing-aadhaar-file .modal-backdrop,
       body.printing-aadhaar-file #toastContainer,
-      body.printing-aadhaar-file #receiptCanvas {
-        display: none !important;
-      }
-
-      body.printing-aadhaar-file #aadhaarPrintOverlay {
-        display: block !important;
-        position: static !important;
-        inset: auto !important;
-        width: 100% !important;
-        min-height: auto !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        z-index: auto !important;
-      }
+      body.printing-aadhaar-file #receiptCanvas { display: none !important; }
+      body.printing-aadhaar-file #aadhaarPrintOverlay { display: block !important; }
     }
-
-    #aadhaarPrintOverlay {
-      display: none;
-    }
+    #aadhaarPrintOverlay { display: none; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
   <div class="app-shell min-h-screen flex flex-col">
-    <!-- Top Navigation Header -->
     <header class="app-header no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
       <div class="app-container max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <!-- Brand Identity -->
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -373,500 +127,191 @@
           </div>
         </div>
 
-        <!-- Mode Switcher Tabs -->
         <nav aria-label="Primary Navigation" class="grid grid-cols-2 sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 w-full sm:w-auto shrink-0">
-          <button
-            id="tabSubmitBtn"
-            type="button"
-            onclick="switchTab('submit')"
-            class="tab-pill tab-pill-active w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-xs cursor-pointer"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
+          <button id="tabSubmitBtn" type="button" onclick="switchTab('submit')" class="tab-pill tab-pill-active w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-xs cursor-pointer">
             <span>Submit Entry</span>
           </button>
-
-          <button
-            id="tabAdminBtn"
-            type="button"
-            onclick="switchTab('admin')"
-            class="tab-pill w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer"
-          >
-            <svg id="adminLockIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
+          <button id="tabAdminBtn" type="button" onclick="switchTab('admin')" class="tab-pill w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
             <span>Admin Dashboard</span>
           </button>
         </nav>
       </div>
     </header>
 
-    <!-- Main Content Area -->
     <main class="app-container max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1 min-w-0">
-      <!-- ==================== VIEW 1: PUBLIC SUBMISSION FORM ==================== -->
       <section id="submitView" aria-labelledby="formHeading" class="space-y-6">
-        <!-- Bilingual On-Screen Thank You Banner After Submission -->
-        <div
-          id="submissionThankYouCard"
-          role="status"
-          aria-live="polite"
-          class="hidden card-panel bg-gradient-to-br from-emerald-50 via-white to-indigo-50/50 rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden"
-        >
+        <div id="submissionThankYouCard" role="status" aria-live="polite" class="hidden card-panel bg-gradient-to-br from-emerald-50 via-white to-indigo-50/50 rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden">
           <div class="p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div class="flex items-start gap-3.5 min-w-0">
-              <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs mt-0.5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 id="thankYouEnHeading" class="text-base sm:text-lg font-extrabold text-emerald-950">Thank you!</h3>
+                <span id="thankYouReceiptBadge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200">—</span>
               </div>
-              <div class="min-w-0 space-y-1.5">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h3 id="thankYouEnHeading" class="text-base sm:text-lg font-extrabold text-emerald-950 break-words">
-                    Thank you!
-                  </h3>
-                  <span
-                    id="thankYouReceiptBadge"
-                    class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200"
-                  >
-                    —
-                  </span>
-                </div>
-                <p id="thankYouEnMessage" class="text-xs sm:text-sm font-semibold text-slate-800 whitespace-normal break-words leading-relaxed">
-                  Thank you for sharing your Aadhaar details to the Union Office.
-                </p>
-                <p id="thankYouTeHeading" class="telugu text-sm sm:text-base font-bold text-emerald-900 break-words">
-                  ధన్యవాదాలు!
-                </p>
-                <p id="thankYouTeMessage" class="telugu text-xs sm:text-sm font-semibold text-slate-700 whitespace-normal break-words leading-relaxed">
-                  యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.
-                </p>
-                <p id="thankYouMetaLine" class="text-[11px] sm:text-xs text-slate-500 pt-0.5 whitespace-normal break-words"></p>
-              </div>
+              <p id="thankYouEnMessage" class="text-xs sm:text-sm font-semibold text-slate-800">Thank you for sharing your Aadhaar details to the Union Office.</p>
+              <p id="thankYouTeHeading" class="telugu text-sm sm:text-base font-bold text-emerald-900">ధన్యవాదాలు!</p>
+              <p id="thankYouTeMessage" class="telugu text-xs sm:text-sm font-semibold text-slate-700">యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.</p>
+              <p id="thankYouMetaLine" class="text-[11px] sm:text-xs text-slate-500 pt-0.5"></p>
             </div>
-
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onclick="shareLatestThankYouReceipt()"
-                class="btn-whatsapp rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 text-xs sm:text-sm shadow-xs transition cursor-pointer"
-              >
-                <span>Share Receipt on WhatsApp</span>
-              </button>
-              <button
-                type="button"
-                onclick="downloadLatestThankYouPng()"
-                class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2 text-xs sm:text-sm transition cursor-pointer"
-              >
-                <span>Download Receipt PNG</span>
-              </button>
-              <button
-                type="button"
-                onclick="dismissThankYouCard()"
-                class="rounded-xl border border-slate-200 bg-white/80 hover:bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-xs sm:text-sm transition cursor-pointer"
-              >
-                Dismiss
-              </button>
+              <button type="button" onclick="shareLatestThankYouReceipt()" class="btn-whatsapp rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Share Receipt on WhatsApp</button>
+              <button type="button" onclick="downloadLatestThankYouPng()" class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Download Receipt PNG</button>
+              <button type="button" onclick="dismissThankYouCard()" class="rounded-xl border border-slate-200 bg-white/80 hover:bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-xs sm:text-sm cursor-pointer">Dismiss</button>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Left / Main Form Column -->
-          <div class="lg:col-span-12 min-w-0">
-            <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-              <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/40">
-                <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">Aadhaar Submission for RAMAVARM SITE Registration</h2>
-                <p class="telugu text-sm text-slate-600 mt-0.5">రామవరం సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ</p>
+        <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+          <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/40">
+            <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">Aadhaar Submission for RAMAVARM SITE Registration</h2>
+            <p class="telugu text-sm text-slate-600 mt-0.5">రామవరం సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ</p>
+          </div>
+
+          <form id="shopSubmissionForm" onsubmit="handleFormSubmit(event)" novalidate class="p-4 sm:p-6 space-y-5">
+            <div>
+              <label for="shopNumber" class="block text-sm font-semibold text-slate-800">
+                Shop No <span class="text-rose-600">*</span>
+                <span class="telugu font-normal text-slate-500 ml-1">(ప్రస్తుత షాప్ నెంబర్)</span>
+              </label>
+              <input id="shopNumber" name="shopNumber" type="text" required placeholder="e.g., SH-104 or 12-B" class="field-input mt-1.5" />
+              <p id="shopNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+
+            <div>
+              <label for="personName" class="block text-sm font-semibold text-slate-800">
+                Name <span class="text-rose-600">*</span>
+                <span class="telugu font-normal text-slate-500 ml-1">(రిజిస్ట్రేషన్ చేయాలి అనుకుంటున్నా వారి పేరు)</span>
+              </label>
+              <input id="personName" name="personName" type="text" required placeholder="Enter full name / పూర్తి పేరు నమోదు చేయండి" class="field-input mt-1.5" />
+              <p id="personNameError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+
+            <div>
+              <label for="phoneNumber" class="block text-sm font-semibold text-slate-800">
+                Phone <span class="text-rose-600">*</span>
+                <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కు లింకు అయిన ఫోన్ నెంబర్)</span>
+              </label>
+              <input id="phoneNumber" name="phoneNumber" type="tel" required inputmode="numeric" placeholder="10-digit mobile number (e.g., 9876543210)" class="field-input mt-1.5" />
+              <p id="phoneNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <label for="aadhaarFile" class="block text-sm font-semibold text-slate-800">
+                  Aadhaar Card Upload <span class="text-rose-600">*</span>
+                  <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కార్డ్ అప్‌లోడ్)</span>
+                </label>
+                <span class="text-[11px] font-medium text-slate-500">JPG, PNG, WEBP, PDF • Max 5 MB/file</span>
               </div>
 
-              <form id="shopSubmissionForm" onsubmit="handleFormSubmit(event)" novalidate class="p-4 sm:p-6 space-y-5">
-                <!-- Shop Number -->
-                <div>
-                  <label for="shopNumber" class="block text-sm font-semibold text-slate-800">
-                    Shop No <span class="text-rose-600">*</span>
-                    <span class="telugu font-normal text-slate-500 ml-1">(ప్రస్తుత షాప్ నెంబర్)</span>
-                  </label>
-                  <input
-                    id="shopNumber"
-                    name="shopNumber"
-                    type="text"
-                    required
-                    placeholder="e.g., SH-104 or 12-B"
-                    autocomplete="off"
-                    class="field-input mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                  />
-                  <p id="shopNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+              <div id="dropZone" onclick="triggerFilePicker()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)" class="dropzone-box mt-1.5">
+                <input id="aadhaarFile" name="aadhaarFile" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" onchange="handleFileInputChange(event)" class="sr-only" />
+                <div id="uploadPrompt" class="space-y-1.5">
+                  <p class="text-sm font-semibold text-slate-700"><span class="text-indigo-600 underline">Click to choose files</span> or drag and drop multiple files</p>
+                  <p class="telugu text-xs text-slate-500">ఒకటి లేదా అంతకంటే ఎక్కువ ఫైళ్లను ఎంచుకోండి లేదా లాగండి</p>
                 </div>
-
-                <!-- Person Name -->
-                <div>
-                  <label for="personName" class="block text-sm font-semibold text-slate-800">
-                    Name <span class="text-rose-600">*</span>
-                    <span class="telugu font-normal text-slate-500 ml-1">(రిజిస్ట్రేషన్ చేయాలి అనుకుంటున్నా వారి పేరు)</span>
-                  </label>
-                  <input
-                    id="personName"
-                    name="personName"
-                    type="text"
-                    required
-                    placeholder="Enter full name / పూర్తి పేరు నమోదు చేయండి"
-                    autocomplete="name"
-                    class="field-input mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                  />
-                  <p id="personNameError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
-                </div>
-
-                <!-- Phone Number -->
-                <div>
-                  <label for="phoneNumber" class="block text-sm font-semibold text-slate-800">
-                    Phone <span class="text-rose-600">*</span>
-                    <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కు లింకు అయిన ఫోన్ నెంబర్)</span>
-                  </label>
-                  <input
-                    id="phoneNumber"
-                    name="phoneNumber"
-                    type="tel"
-                    required
-                    inputmode="numeric"
-                    placeholder="10-digit mobile number (e.g., 9876543210)"
-                    autocomplete="tel"
-                    class="field-input mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                  />
-                  <p id="phoneNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
-                </div>
-
-                <!-- Aadhaar Card Upload (Multiple Files Mandatory) -->
-                <div>
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <label for="aadhaarFile" class="block text-sm font-semibold text-slate-800">
-                      Aadhaar Card Upload <span class="text-rose-600">*</span>
-                      <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కార్డ్ అప్‌లోడ్)</span>
-                    </label>
-                    <span class="text-[11px] font-medium text-slate-500">JPG, PNG, WEBP, PDF • Max 5 MB/file</span>
-                  </div>
-
-                  <div
-                    id="dropZone"
-                    onclick="triggerFilePicker()"
-                    ondragover="handleDragOver(event)"
-                    ondragleave="handleDragLeave(event)"
-                    ondrop="handleFileDrop(event)"
-                    class="dropzone-box mt-1.5 relative rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 hover:bg-indigo-50/30 transition p-4 sm:p-5 text-center cursor-pointer"
-                  >
-                    <input
-                      id="aadhaarFile"
-                      name="aadhaarFile"
-                      type="file"
-                      multiple
-                      required
-                      accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
-                      onchange="handleFileInputChange(event)"
-                      class="sr-only"
-                    />
-
-                    <!-- Empty Upload Prompt -->
-                    <div id="uploadPrompt" class="space-y-1.5">
-                      <div class="mx-auto w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                        </svg>
-                      </div>
-                      <p class="text-sm font-semibold text-slate-700">
-                        <span class="text-indigo-600 underline">Click to choose files</span> or drag and drop multiple files
-                      </p>
-                      <p class="telugu text-xs text-slate-500">ఒకటి లేదా అంతకంటే ఎక్కువ ఫైళ్లను ఎంచుకోండి లేదా లాగండి</p>
-                    </div>
-
-                    <!-- Selected Multiple Files List -->
-                    <div id="selectedFilesContainer" onclick="event.stopPropagation()" class="hidden text-left space-y-2.5">
-                      <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-slate-200/80">
-                        <span id="selectedFilesSummary" class="text-xs font-semibold text-slate-700"></span>
-                        <div class="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onclick="triggerFilePicker()"
-                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer"
-                          >
-                            + Add More
-                          </button>
-                          <button
-                            type="button"
-                            onclick="clearSelectedFiles()"
-                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 hover:bg-rose-50 border border-rose-200 transition cursor-pointer"
-                          >
-                            Clear All
-                          </button>
-                        </div>
-                      </div>
-
-                      <ul id="selectedFilesList" class="space-y-2 max-h-56 overflow-y-auto pr-0.5"></ul>
+                <div id="selectedFilesContainer" onclick="event.stopPropagation()" class="hidden text-left space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-slate-200/80">
+                    <span id="selectedFilesSummary" class="text-xs font-semibold text-slate-700"></span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="triggerFilePicker()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">+ Add More</button>
+                      <button type="button" onclick="clearSelectedFiles()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 border border-rose-200 cursor-pointer">Clear All</button>
                     </div>
                   </div>
-                  <p id="aadhaarFileError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+                  <ul id="selectedFilesList" class="space-y-2 max-h-56 overflow-y-auto pr-0.5"></ul>
                 </div>
-
-                <!-- Action Buttons -->
-                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <button
-                    type="submit"
-                    id="submitBtn"
-                    class="btn-primary flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold px-5 py-3 text-sm sm:text-base shadow-sm transition cursor-pointer"
-                  >
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span>Save &amp; Share</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onclick="resetForm(false)"
-                    class="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-4 py-3 text-sm transition cursor-pointer"
-                  >
-                    <span>Clear Form</span>
-                  </button>
-                </div>
-              </form>
+              </div>
+              <p id="aadhaarFileError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
-          </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button type="submit" id="submitBtn" class="btn-primary flex-1 cursor-pointer">
+                <span>Save to Google Drive & Share</span>
+              </button>
+              <button type="button" onclick="resetForm(false)" class="btn-secondary cursor-pointer">
+                <span>Clear Form</span>
+              </button>
+            </div>
+          </form>
         </div>
 
-        <!-- Submitted Person Details Till Now -->
         <div id="submittedTillNowSection" class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="min-w-0">
+            <div>
               <div class="flex items-center gap-2.5 flex-wrap">
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">Submitted Person Details Till Now</h3>
-                <span id="submittedTillNowCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">
-                  0 Entries
-                </span>
+                <span id="submittedTillNowCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">0 Entries</span>
               </div>
               <p class="telugu text-xs sm:text-sm text-slate-500 mt-0.5">ఇప్పటివరకు సమర్పించిన వ్యక్తుల వివరాలు</p>
             </div>
-
-            <div class="relative w-full sm:w-72">
-              <input
-                id="submittedTillNowSearch"
-                type="search"
-                oninput="renderSubmittedTillNowList()"
-                placeholder="Search shop, name, phone..."
-                class="field-input w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-9 pr-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-              />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-              </svg>
-            </div>
+            <input id="submittedTillNowSearch" type="search" oninput="renderSubmittedTillNowList()" placeholder="Search shop, name, phone..." class="field-input sm:w-72" />
           </div>
-
-          <div id="submittedTillNowBody" class="p-4 sm:p-6">
-            <!-- Populated dynamically by JS -->
-          </div>
+          <div id="submittedTillNowBody" class="p-4 sm:p-6"></div>
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: ADMIN DASHBOARD ==================== -->
       <section id="adminView" aria-labelledby="adminHeading" class="hidden space-y-6">
-        <!-- Admin Passcode Lock Screen -->
-        <div id="adminLockScreen" class="max-w-md mx-auto">
-          <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-5 sm:px-6 py-5 bg-gradient-to-r from-slate-900 to-indigo-950 text-white">
-              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-3">
-                <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <h2 id="adminHeading" class="text-lg sm:text-xl font-bold">Admin Dashboard Access</h2>
-              <p class="telugu text-xs sm:text-sm text-indigo-200 mt-0.5">అడ్మిన్ డాష్‌బోర్డ్ ప్రవేశం</p>
-            </div>
-
-            <form id="adminUnlockForm" onsubmit="handleAdminUnlock(event)" class="p-5 sm:p-6 space-y-4">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <label for="adminPasscodeInput" class="block text-sm font-semibold text-slate-800">
-                    Admin Passcode <span class="text-rose-600">*</span>
-                  </label>
-                  <button
-                    type="button"
-                    onclick="openForgotPasswordModal()"
-                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline cursor-pointer"
-                  >
-                    Forgot Passcode?
-                  </button>
-                </div>
-                <div class="relative mt-1.5">
-                  <input
-                    id="adminPasscodeInput"
-                    type="password"
-                    required
-                    autocomplete="new-password"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    placeholder="Enter admin passcode"
-                    class="field-input w-full rounded-xl border border-slate-300 bg-white pr-11 pl-3.5 py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                  />
-                  <button
-                    type="button"
-                    onclick="togglePasscodeVisibility('adminPasscodeInput', 'togglePasscodeEye')"
-                    aria-label="Toggle passcode visibility"
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition cursor-pointer"
-                  >
-                    <svg id="togglePasscodeEye" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                  </button>
-                </div>
-                <p id="adminPasscodeError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
-              </div>
-
-              <button
-                type="submit"
-                class="btn-primary w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 text-sm shadow-sm transition cursor-pointer"
-              >
-                <span>Unlock Dashboard</span>
-              </button>
-            </form>
+        <div id="adminLockScreen" class="max-w-md mx-auto card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+          <div class="px-5 sm:px-6 py-5 bg-gradient-to-r from-slate-900 to-indigo-950 text-white">
+            <h2 id="adminHeading" class="text-lg sm:text-xl font-bold">Admin Dashboard Access</h2>
+            <p class="telugu text-xs sm:text-sm text-indigo-200 mt-0.5">అడ్మిన్ డాష్‌బోర్డ్ ప్రవేశం</p>
           </div>
+          <form id="adminUnlockForm" onsubmit="handleAdminUnlock(event)" class="p-5 sm:p-6 space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="adminPasscodeInput" class="block text-sm font-semibold text-slate-800">Admin Passcode *</label>
+                <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-semibold text-indigo-600 underline cursor-pointer">Forgot Passcode?</button>
+              </div>
+              <input id="adminPasscodeInput" type="password" required autocomplete="new-password" placeholder="Enter admin passcode" class="field-input mt-1.5" />
+              <p id="adminPasscodeError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+            </div>
+            <button type="submit" class="btn-primary w-full cursor-pointer">Unlock Dashboard</button>
+          </form>
         </div>
 
-        <!-- Unlocked Admin Dashboard Content -->
         <div id="adminDashboardContent" class="hidden space-y-6">
-          <!-- Top Admin Toolbar -->
           <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Submissions Management</h2>
-                <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                  Unlocked
-                </span>
-              </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Submissions Management</h2>
               <p class="telugu text-xs sm:text-sm text-slate-500 mt-0.5">సమర్పించిన దుకాణ వివరాల నిర్వహణ మరియు ఎగుమతి</p>
             </div>
-
-            <!-- Export & Security Actions -->
             <div class="no-print flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onclick="exportAsCSV()"
-                class="btn-secondary inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-3 py-2 text-xs sm:text-sm transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                <span>Export CSV</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="exportAsExcel()"
-                class="btn-secondary inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-3 py-2 text-xs sm:text-sm transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 text-green-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span>Export Excel</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="exportAsPDF()"
-                class="btn-secondary inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-3 py-2 text-xs sm:text-sm transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                <span>Export PDF</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="openForgotPasswordModal()"
-                class="btn-secondary inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-3 py-2 text-xs sm:text-sm transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                </svg>
-                <span>Reset Passcode</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="lockAdminSession()"
-                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-3 py-2 text-xs sm:text-sm transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-                <span>Lock</span>
-              </button>
+              <button type="button" onclick="syncFromServerNow()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Sync Sheet</button>
+              <button type="button" onclick="exportAsCSV()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Export CSV</button>
+              <button type="button" onclick="exportAsExcel()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Export Excel</button>
+              <button type="button" onclick="exportAsPDF()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Export PDF</button>
+              <button type="button" onclick="openForgotPasswordModal()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Reset Passcode</button>
+              <button type="button" onclick="lockAdminSession()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Lock</button>
             </div>
           </div>
 
-          <!-- KPI Summary Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="card-panel bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0">
+            <div class="card-panel bg-white rounded-2xl p-4 sm:p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Submissions</p>
               <p id="statTotalSubmissions" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
-              <p class="telugu text-xs text-slate-500 mt-1">మొత్తం సమర్పణలు</p>
             </div>
-
-            <div class="card-panel bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0">
+            <div class="card-panel bg-white rounded-2xl p-4 sm:p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Aadhaar Files Attached</p>
               <p id="statWithAadhaar" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0</p>
-              <p class="telugu text-xs text-slate-500 mt-1">జత చేసిన ఆధార్ ఫైళ్లు</p>
             </div>
-
-            <div class="card-panel bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs min-w-0">
+            <div class="card-panel bg-white rounded-2xl p-4 sm:p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Submitted Today</p>
               <p id="statTodaySubmissions" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
-              <p class="telugu text-xs text-slate-500 mt-1">ఈరోజు సమర్పణలు</p>
             </div>
           </div>
 
-          <!-- Search, Filter & Danger Action Bar -->
-          <div class="no-print card-panel bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 min-w-0">
-              <div class="relative flex-1 min-w-0">
-                <input
-                  id="adminSearchInput"
-                  type="search"
-                  oninput="renderAdminTable()"
-                  placeholder="Search by shop number, name, phone, or file..."
-                  class="field-input w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-9 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                />
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-                </svg>
-              </div>
-
-              <select
-                id="adminFileFilter"
-                onchange="renderAdminTable()"
-                aria-label="Filter by Aadhaar attachment"
-                class="field-input sm:w-48 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3 py-2 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-              >
+          <div class="no-print card-panel bg-white rounded-2xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+              <input id="adminSearchInput" type="search" oninput="renderAdminTable()" placeholder="Search by shop number, name, phone, or file..." class="field-input flex-1" />
+              <select id="adminFileFilter" onchange="renderAdminTable()" class="field-input sm:w-48">
                 <option value="all">All Submissions</option>
                 <option value="with-file">With Aadhaar File</option>
                 <option value="no-file">Without Aadhaar File</option>
               </select>
             </div>
-
-            <button
-              type="button"
-              onclick="openClearAllModal()"
-              class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold px-3.5 py-2 text-xs sm:text-sm transition cursor-pointer shrink-0"
-            >
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
-              <span>Clear All Records</span>
-            </button>
+            <button type="button" onclick="openClearAllModal()" class="btn-secondary text-rose-700 border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm cursor-pointer">Clear Local Cache</button>
           </div>
 
-          <!-- Submissions Data Table -->
-          <div class="card-panel print-only-card bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+          <div class="card-panel print-only-card bg-white rounded-2xl overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -879,282 +324,131 @@
                     <th class="py-3.5 px-4 text-right no-print">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="adminSubmissionsTbody" class="divide-y divide-slate-100 text-sm text-slate-700">
-                  <!-- Populated dynamically -->
-                </tbody>
+                <tbody id="adminSubmissionsTbody" class="divide-y divide-slate-100 text-sm text-slate-700"></tbody>
               </table>
             </div>
-
             <div id="adminEmptyState" class="hidden p-10 text-center space-y-1.5">
               <p class="text-sm font-semibold text-slate-700">No matching shop submissions found</p>
-              <p class="text-xs text-slate-500">Try adjusting your search query or filter, or add a new entry from Submit Entry.</p>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
     <footer class="no-print border-t border-slate-200 bg-white mt-auto">
       <div class="app-container max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-        <p class="font-medium text-slate-600">
-          ramavaram site <span class="telugu ml-1">• రామవరం సైట్</span>
-        </p>
-        <p class="font-semibold text-slate-700 tracking-wide">
-          designed by HARI HARA TRADERS SHOP NO 10
-        </p>
-        <p>Stored locally in your browser (localStorage)</p>
+        <p class="font-medium text-slate-600">ramavaram site <span class="telugu ml-1">• రామవరం సైట్</span></p>
+        <p class="font-semibold text-slate-700 tracking-wide">designed by HARI HARA TRADERS SHOP NO 10</p>
+        <p id="storageModeFooterLabel">Google Sheet & Drive synced</p>
       </div>
     </footer>
   </div>
 
-  <!-- ==================== MODAL 1: FORGOT / RESET ADMIN PASSCODE ==================== -->
-  <div id="forgotPasswordModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
-    <div class="modal-panel bg-white rounded-2xl border border-slate-200 max-w-md w-full shadow-xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
-        <div>
-          <h3 id="forgotModalTitle" class="text-base font-bold text-slate-900">Reset Admin Passcode</h3>
-          <p class="telugu text-xs text-slate-500">సెక్యూరిటీ సమాధానం ద్వారా పాస్‌కోడ్ రీసెట్</p>
-        </div>
-        <button type="button" onclick="closeForgotPasswordModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- Forgot Passcode Modal -->
+  <div id="forgotPasswordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-bold text-slate-900">Reset Admin Passcode</h3>
+        <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-500 hover:text-slate-800 cursor-pointer">✕</button>
       </div>
-
-      <form id="resetPasscodeForm" onsubmit="handleResetPasscodeSubmit(event)" class="p-5 space-y-4 overflow-y-auto">
+      <form id="resetPasscodeForm" onsubmit="handleResetPasscodeSubmit(event)" class="space-y-3.5">
         <div>
-          <label for="securityAnswerInput" class="block text-sm font-semibold text-slate-800">
-            Security Question: Security Answer <span class="text-rose-600">*</span>
-          </label>
-          <input
-            id="securityAnswerInput"
-            type="text"
-            required
-            autocomplete="off"
-            placeholder="Enter security answer"
-            class="field-input mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-          />
+          <label for="securityAnswerInput" class="block text-sm font-semibold text-slate-800">Security Answer *</label>
+          <input id="securityAnswerInput" type="text" required class="field-input mt-1" />
         </div>
-
         <div>
-          <label for="newPasscodeInput" class="block text-sm font-semibold text-slate-800">
-            New Admin Passcode <span class="text-rose-600">*</span>
-          </label>
-          <input
-            id="newPasscodeInput"
-            type="password"
-            required
-            minlength="6"
-            autocomplete="new-password"
-            data-lpignore="true"
-            data-1p-ignore="true"
-            placeholder="Enter new passcode (min 6 chars)"
-            class="field-input mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-          />
+          <label for="newPasscodeInput" class="block text-sm font-semibold text-slate-800">New Admin Passcode *</label>
+          <input id="newPasscodeInput" type="password" required minlength="6" class="field-input mt-1" />
         </div>
-
         <div>
-          <label for="confirmNewPasscodeInput" class="block text-sm font-semibold text-slate-800">
-            Confirm New Passcode <span class="text-rose-600">*</span>
-          </label>
-          <input
-            id="confirmNewPasscodeInput"
-            type="password"
-            required
-            minlength="6"
-            autocomplete="new-password"
-            data-lpignore="true"
-            data-1p-ignore="true"
-            placeholder="Re-enter new passcode"
-            class="field-input mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-          />
+          <label for="confirmNewPasscodeInput" class="block text-sm font-semibold text-slate-800">Confirm New Passcode *</label>
+          <input id="confirmNewPasscodeInput" type="password" required minlength="6" class="field-input mt-1" />
         </div>
-
         <p id="resetPasscodeError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
-
-        <div class="pt-1 flex items-center justify-end gap-2.5">
-          <button type="button" onclick="closeForgotPasswordModal()" class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-4 py-2 text-sm transition cursor-pointer">
-            Cancel
-          </button>
-          <button type="submit" class="btn-primary rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 text-sm shadow-xs transition cursor-pointer">
-            Update Passcode
-          </button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeForgotPasswordModal()" class="btn-secondary cursor-pointer">Cancel</button>
+          <button type="submit" class="btn-primary cursor-pointer">Update Passcode</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: WHATSAPP RECEIPT SHARE ==================== -->
-  <div id="shareReceiptModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
-    <div class="modal-panel bg-white rounded-2xl border border-slate-200 max-w-lg w-full shadow-xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
-        <div>
-          <h3 id="shareModalTitle" class="text-base font-bold text-slate-900">Share Receipt on WhatsApp</h3>
-          <p class="telugu text-xs text-slate-500">వాట్సాప్‌లో రసీదు పంపండి</p>
-        </div>
-        <button type="button" onclick="closeShareModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- WhatsApp Share Modal -->
+  <div id="shareReceiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel max-w-lg p-5 space-y-4 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-bold text-slate-900">Share Receipt on WhatsApp</h3>
+        <button type="button" onclick="closeShareModal()" class="text-slate-500 hover:text-slate-800 cursor-pointer">✕</button>
       </div>
-
-      <div class="p-5 space-y-4 overflow-y-auto">
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
-          <img id="shareModalReceiptPreview" alt="Receipt preview for WhatsApp share" class="w-full h-auto rounded-lg bg-white block" />
-        </div>
-
-        <div>
-          <label for="whatsappTargetPhone" class="block text-xs font-semibold text-slate-700">
-            Recipient WhatsApp Number (any phone number — leave blank to pick contact in WhatsApp)
-          </label>
-          <input
-            id="whatsappTargetPhone"
-            type="tel"
-            inputmode="tel"
-            placeholder="Any mobile/WhatsApp number (e.g., 9876543210 or +14155550199)"
-            class="field-input mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
-          />
-        </div>
-
-        <div>
-          <label for="whatsappMessageText" class="block text-xs font-semibold text-slate-700">Message Preview</label>
-          <textarea
-            id="whatsappMessageText"
-            rows="8"
-            class="field-input mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap break-words leading-relaxed focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
-          ></textarea>
-        </div>
-
-        <p class="text-[11px] text-slate-500 leading-relaxed">
-          Receipt PNG image is generated and downloaded automatically on save. If your browser supports native file sharing, the PNG image is attached automatically; otherwise WhatsApp opens with the receipt details so you can attach the downloaded PNG image.
-        </p>
-
-        <div id="whatsappDirectLinkBox" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <span>If popup was blocked, open WhatsApp directly:</span>
-          <a
-            id="whatsappFallbackAnchor"
-            href="https://wa.me/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-bold text-emerald-700 underline hover:text-emerald-900 break-all"
-          >
-            Open WhatsApp Link
-          </a>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
-          <button
-            type="button"
-            onclick="downloadShareModalPng()"
-            class="btn-secondary inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2.5 text-xs sm:text-sm transition cursor-pointer"
-          >
-            <span>Download PNG</span>
-          </button>
-          <button
-            type="button"
-            onclick="launchWhatsAppShare()"
-            class="btn-whatsapp inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 text-xs sm:text-sm shadow-xs transition cursor-pointer"
-          >
-            <span>Open WhatsApp</span>
-          </button>
-        </div>
+      <img id="shareModalReceiptPreview" alt="Receipt preview" class="w-full h-auto rounded-lg border border-slate-200 bg-white" />
+      <div>
+        <label for="whatsappTargetPhone" class="block text-xs font-semibold text-slate-700">Recipient WhatsApp Number</label>
+        <input id="whatsappTargetPhone" type="tel" class="field-input mt-1" />
+      </div>
+      <div>
+        <label for="whatsappMessageText" class="block text-xs font-semibold text-slate-700">Message Preview</label>
+        <textarea id="whatsappMessageText" rows="7" class="field-input mt-1 text-xs sm:text-sm"></textarea>
+      </div>
+      <div id="whatsappDirectLinkBox" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+        <span>Open WhatsApp directly:</span>
+        <a id="whatsappFallbackAnchor" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline">Open WhatsApp Link</a>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="downloadShareModalPng()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Download PNG</button>
+        <button type="button" onclick="launchWhatsAppShare()" class="btn-whatsapp text-xs sm:text-sm cursor-pointer">Open WhatsApp</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: AADHAAR FILE PREVIEW (MULTI-FILE) ==================== -->
-  <div id="filePreviewModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="filePreviewTitle">
-    <div class="modal-panel bg-white rounded-2xl border border-slate-200 max-w-3xl w-full shadow-2xl overflow-hidden">
+  <!-- File Preview Modal -->
+  <div id="filePreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel max-w-3xl">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h3 id="filePreviewTitle" class="text-base font-bold text-slate-900 truncate">Aadhaar File Preview</h3>
           <p id="filePreviewMeta" class="text-xs text-slate-500 truncate"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onclick="printPreviewedFile()"
-            class="btn-secondary inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3 py-1.5 text-xs transition cursor-pointer"
-          >
-            <span>Print</span>
-          </button>
-          <button
-            type="button"
-            onclick="downloadPreviewedFile()"
-            class="btn-secondary inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3 py-1.5 text-xs transition cursor-pointer"
-          >
-            <span>Download</span>
-          </button>
-          <button type="button" onclick="closeFilePreviewModal()" aria-label="Close preview" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          <button type="button" onclick="printPreviewedFile()" class="btn-secondary text-xs cursor-pointer">Print</button>
+          <button type="button" onclick="downloadPreviewedFile()" class="btn-secondary text-xs cursor-pointer">Download</button>
+          <button type="button" onclick="closeFilePreviewModal()" class="text-slate-500 hover:text-slate-800 px-2 cursor-pointer">✕</button>
         </div>
       </div>
+      <div id="filePreviewSwitcher" class="hidden px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto"></div>
+      <div id="filePreviewBody" class="p-5 bg-slate-100/70 flex items-center justify-center min-h-[260px] max-h-[70vh] overflow-auto"></div>
+    </div>
+  </div>
 
-      <!-- Multi-file selector strip when submission has >1 file -->
-      <div id="filePreviewSwitcher" class="hidden px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex items-center gap-2 overflow-x-auto"></div>
-
-      <div id="filePreviewBody" class="p-5 bg-slate-100/70 flex items-center justify-center min-h-[260px] max-h-[70vh] overflow-auto">
-        <!-- Image or PDF preview rendered here -->
+  <!-- Confirm Modal -->
+  <div id="confirmActionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel max-w-md p-5 space-y-4">
+      <h3 id="confirmModalTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirmModalMessage" class="text-sm text-slate-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="btn-secondary cursor-pointer">Cancel</button>
+        <button type="button" id="confirmModalProceedBtn" class="btn-primary bg-rose-600 hover:bg-rose-700 cursor-pointer">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: CONFIRM DELETE / CLEAR ALL ==================== -->
-  <div id="confirmActionModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
-    <div class="modal-panel bg-white rounded-2xl border border-slate-200 max-w-md w-full shadow-xl overflow-hidden">
-      <div class="p-5 space-y-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-        </div>
-        <h3 id="confirmModalTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
-        <p id="confirmModalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
-      </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5">
-        <button type="button" onclick="closeConfirmModal()" class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-4 py-2 text-sm transition cursor-pointer">
-          Cancel
-        </button>
-        <button type="button" id="confirmModalProceedBtn" class="rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold px-4 py-2 text-sm shadow-xs transition cursor-pointer">
-          Confirm
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Container -->
   <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-md w-[calc(100vw-2rem)] sm:w-auto pointer-events-none"></div>
-
-  <!-- Dedicated Print Target for Submitted Aadhaar Files -->
   <div id="aadhaarPrintOverlay" aria-hidden="true"></div>
-
-  <!-- Hidden Canvas for Generating Clean PNG Receipts -->
   <canvas id="receiptCanvas" width="960" height="760" class="hidden"></canvas>
 
   <script>
-    /**
-     * Storage Keys & App Constants
-     */
+    const SERVER_API_URL = 'https://script.google.com/macros/s/AKfycbzI_azPnAOtv0YbXxHVKgBi46bbksb2xCrF5C1C_s83dgMW-JZ0_M-kbGjdOnRgqnrgPQ/exec';
+    const REQUIRE_SERVER_SAVE = true;
+
     const STORAGE_KEY = 'ramavaram_site_submissions_v1';
     const ADMIN_PASSCODE_HASH_KEY = 'ramavaram_site_admin_hash_v1';
-    const ADMIN_SESSION_KEY = 'ramavaram_site_admin_unlocked_v1';
     const DEFAULT_ADMIN_PASSCODE = 'Deekshit43@';
     const SECURITY_ANSWER_EXPECTED = 'sarvani';
-    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB per file
-    const MAX_TOTAL_FILES_BYTES = 12 * 1024 * 1024; // 12 MB total per submission
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+    const MAX_TOTAL_FILES_BYTES = 12 * 1024 * 1024;
     const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
-    /**
-     * Runtime Application State (admin session kept strictly in memory only)
-     */
     let isAdminUnlockedInMemory = false;
-    let selectedAadhaarFiles = []; // Array of { name, type, size, dataUrl }
+    let selectedAadhaarFiles = [];
     let latestReceiptSubmission = null;
     let latestReceiptPngDataUrl = null;
     let activeShareSubmission = null;
@@ -1163,118 +457,38 @@
     let activePreviewFileIndex = 0;
     let pendingConfirmCallback = null;
 
-    /**
-     * Initialize application on DOM load (always starts locked with clean password fields)
-     */
+    function isServerConfigured() {
+      return Boolean(SERVER_API_URL && SERVER_API_URL.startsWith('https://script.google.com/'));
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
-      try {
-        try {
-          sessionStorage.removeItem(ADMIN_SESSION_KEY);
-        } catch (_) {}
-        clearAllPasswordFields();
-        await ensureDefaultAdminPasscodeInitialized();
-        setAdminUnlockedUI(false);
-        renderSubmittedTillNowList();
-        bindModalBackdropDismiss();
-        bindAutoLogoutOnPageLeave();
-      } catch (err) {
-        console.error('Initialization error:', err);
-        showToast('Some initial settings could not be loaded.', 'error');
-      }
+      await ensureDefaultAdminPasscodeInitialized();
+      setAdminUnlockedUI(false);
+      await loadSubmissionsFromServer();
+      renderSubmittedTillNowList();
+      bindModalBackdropDismiss();
     });
 
-    /**
-     * Clear any sensitive passcode fields in the DOM so browsers never retain them
-     */
-    function clearAllPasswordFields() {
-      ['adminPasscodeInput', 'newPasscodeInput', 'confirmNewPasscodeInput', 'securityAnswerInput'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.value = '';
-          if (id !== 'securityAnswerInput') {
-            el.type = 'password';
-          }
-        }
-      });
-    }
-
-    /**
-     * Automatically log out admin whenever the user leaves, hides, or unloads the page
-     */
-    function bindAutoLogoutOnPageLeave() {
-      const performSilentAutoLogout = () => {
-        isAdminUnlockedInMemory = false;
-        try {
-          sessionStorage.removeItem(ADMIN_SESSION_KEY);
-        } catch (_) {}
-        clearAllPasswordFields();
-        setAdminUnlockedUI(false);
-      };
-
-      window.addEventListener('pagehide', performSilentAutoLogout);
-      window.addEventListener('beforeunload', performSilentAutoLogout);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden' && isAdminUnlockedInMemory) {
-          performSilentAutoLogout();
-        }
-      });
-    }
-
-    /**
-     * Ensure default admin passcode hash exists in localStorage
-     */
     async function ensureDefaultAdminPasscodeInitialized() {
-      try {
-        const existingHash = localStorage.getItem(ADMIN_PASSCODE_HASH_KEY);
-        if (!existingHash) {
-          const defaultHash = await hashPasscode(DEFAULT_ADMIN_PASSCODE);
-          localStorage.setItem(ADMIN_PASSCODE_HASH_KEY, defaultHash);
-        }
-      } catch (err) {
-        console.error('Failed to initialize default admin passcode:', err);
+      if (!localStorage.getItem(ADMIN_PASSCODE_HASH_KEY)) {
+        localStorage.setItem(ADMIN_PASSCODE_HASH_KEY, await hashPasscode(DEFAULT_ADMIN_PASSCODE));
       }
     }
 
-    /**
-     * Hash passcode using SHA-256 (with safe deterministic fallback if subtle crypto is unavailable)
-     */
     async function hashPasscode(passcode) {
       const text = String(passcode || '');
       if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-        try {
-          const encoder = new TextEncoder();
-          const data = encoder.encode(text);
-          const digest = await window.crypto.subtle.digest('SHA-256', data);
-          return Array.from(new Uint8Array(digest))
-            .map((b) => b.toString(16).padStart(2, '0'))
-            .join('');
-        } catch (err) {
-          console.warn('SubtleCrypto fallback used:', err);
-        }
+        const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
       }
-      let h1 = 0xdeadbeef;
-      let h2 = 0x41c6ce57;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text.charCodeAt(i);
-        h1 = Math.imul(h1 ^ ch, 2654435761);
-        h2 = Math.imul(h2 ^ ch, 1597334677);
-      }
-      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      return String(text.length);
     }
 
-    /**
-     * Read and persist submissions in localStorage safely
-     */
     function getSubmissions() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
         return Array.isArray(parsed) ? parsed : [];
-      } catch (err) {
-        console.error('Failed to read submissions:', err);
+      } catch (_) {
         return [];
       }
     }
@@ -1284,427 +498,222 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         return true;
       } catch (err) {
-        console.error('Failed to save submissions:', err);
-        showToast('Storage limit reached! Please delete old records or upload smaller files.', 'error');
+        console.warn('Local cache save warning:', err);
         return false;
       }
     }
 
-    /**
-     * Normalize single or multiple Aadhaar files on a submission record
-     */
+    async function saveSubmissionToServer(submission) {
+      if (!isServerConfigured()) return { ok: false, skipped: true };
+      const res = await fetch(SERVER_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(submission),
+      });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => '');
+        throw new Error(msg || `Server error (${res.status})`);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (data && data.ok === false) {
+        throw new Error(data.error || 'Apps Script rejected submission.');
+      }
+      return { ok: true, data };
+    }
+
+    async function loadSubmissionsFromServer() {
+      if (!isServerConfigured()) return getSubmissions();
+      try {
+        const res = await fetch(`${SERVER_API_URL}?action=submissions`, { method: 'GET' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const records = Array.isArray(data) ? data : Array.isArray(data.submissions) ? data.submissions : [];
+        saveSubmissions(records);
+        return records;
+      } catch (err) {
+        console.warn('Server fetch fallback to local cache:', err);
+        return getSubmissions();
+      }
+    }
+
+    async function deleteSubmissionOnServer(submission) {
+      if (!isServerConfigured()) return;
+      const res = await fetch(SERVER_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'delete',
+          id: submission.id,
+          rowIndex: submission.rowIndex,
+          shopNumber: submission.shopNumber,
+          phoneNumber: submission.phoneNumber,
+        }),
+      });
+      if (!res.ok) {
+        throw new Error(`Server delete failed (${res.status})`);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (data && data.ok === false) {
+        throw new Error(data.error || 'Failed to delete row in Google Sheet.');
+      }
+    }
+
+    async function syncFromServerNow() {
+      if (!isServerConfigured()) {
+        showToast('Set SERVER_API_URL to sync with Google Sheets.', 'info');
+        return;
+      }
+      await loadSubmissionsFromServer();
+      renderSubmittedTillNowList();
+      renderAdminDashboard();
+      showToast('Synced latest submissions from Google Sheet.', 'success');
+    }
+
     function normalizeAadhaarFiles(submission) {
       if (!submission) return [];
-      if (Array.isArray(submission.aadhaarFiles)) {
-        return submission.aadhaarFiles.filter((f) => f && f.dataUrl);
-      }
-      if (submission.aadhaarFile && submission.aadhaarFile.dataUrl) {
-        return [submission.aadhaarFile];
-      }
+      if (Array.isArray(submission.aadhaarFiles)) return submission.aadhaarFiles.filter((f) => f && (f.dataUrl || f.driveUrl));
+      if (submission.aadhaarFile && (submission.aadhaarFile.dataUrl || submission.aadhaarFile.driveUrl)) return [submission.aadhaarFile];
       return [];
     }
 
-    /**
-     * Close modals when clicking outside their dialog panel or pressing Escape
-     */
+    function getFileViewUrl(file) {
+      if (!file) return '';
+      return file.driveUrl || file.dataUrl || '';
+    }
+
     function bindModalBackdropDismiss() {
-      const modalClosers = [
+      [
         ['forgotPasswordModal', closeForgotPasswordModal],
         ['shareReceiptModal', closeShareModal],
         ['filePreviewModal', closeFilePreviewModal],
         ['confirmActionModal', closeConfirmModal],
-      ];
-
-      modalClosers.forEach(([modalId, closeFn]) => {
-        const el = document.getElementById(modalId);
-        if (!el) return;
-        el.addEventListener('click', (e) => {
-          if (e.target === el) {
-            closeFn();
-          }
-        });
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeForgotPasswordModal();
-          closeShareModal();
-          closeFilePreviewModal();
-          closeConfirmModal();
-        }
+      ].forEach(([id, fn]) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', (e) => { if (e.target === el) fn(); });
       });
     }
 
-    /**
-     * File Picker & Drag-and-Drop Handlers for Aadhaar Card Upload
-     */
-    function triggerFilePicker() {
-      const input = document.getElementById('aadhaarFile');
-      if (input) input.click();
+    function triggerFilePicker() { document.getElementById('aadhaarFile').click(); }
+    function handleDragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
+    function handleDragLeave(e) { e.preventDefault(); document.getElementById('dropZone').classList.remove('drag-over'); }
+    async function handleFileDrop(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.remove('drag-over');
+      if (e.dataTransfer && e.dataTransfer.files.length) await processSelectedAadhaarFiles(Array.from(e.dataTransfer.files));
     }
-
-    function handleDragOver(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      const dz = document.getElementById('dropZone');
-      if (dz) dz.classList.add('drag-over');
-    }
-
-    function handleDragLeave(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      const dz = document.getElementById('dropZone');
-      if (dz) dz.classList.remove('drag-over');
-    }
-
-    async function handleFileDrop(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      const dz = document.getElementById('dropZone');
-      if (dz) dz.classList.remove('drag-over');
-
-      const files = event.dataTransfer && event.dataTransfer.files ? Array.from(event.dataTransfer.files) : [];
-      if (files.length) {
-        await processSelectedAadhaarFiles(files);
-      }
-    }
-
-    async function handleFileInputChange(event) {
-      const files = event.target && event.target.files ? Array.from(event.target.files) : [];
-      if (files.length) {
-        await processSelectedAadhaarFiles(files);
-      }
-      if (event.target) {
-        event.target.value = '';
-      }
+    async function handleFileInputChange(e) {
+      if (e.target && e.target.files.length) await processSelectedAadhaarFiles(Array.from(e.target.files));
+      if (e.target) e.target.value = '';
     }
 
     function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error || new Error('File read error'));
-        reader.readAsDataURL(file);
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+        r.readAsDataURL(file);
       });
     }
 
     async function processSelectedAadhaarFiles(fileList) {
       clearFieldError('aadhaarFile', 'aadhaarFileError');
-      let runningTotalBytes = selectedAadhaarFiles.reduce((sum, f) => sum + (Number(f.size) || 0), 0);
-      const errors = [];
-
+      let total = selectedAadhaarFiles.reduce((s, f) => s + (Number(f.size) || 0), 0);
       for (const file of fileList) {
-        const isAllowedType =
-          ALLOWED_MIME_TYPES.includes(file.type) || /\.(jpe?g|png|webp|pdf)$/i.test(file.name || '');
-        if (!isAllowedType) {
-          errors.push(`"${file.name}" is not a supported format (JPG, PNG, WEBP, PDF).`);
-          continue;
-        }
-        if (file.size > MAX_FILE_BYTES) {
-          errors.push(`"${file.name}" exceeds the 5 MB limit.`);
-          continue;
-        }
-        if (runningTotalBytes + file.size > MAX_TOTAL_FILES_BYTES) {
-          errors.push(`Total attachments exceed 12 MB limit.`);
-          break;
-        }
-
-        try {
-          const dataUrl = await readFileAsDataUrl(file);
-          selectedAadhaarFiles.push({
-            name: file.name,
-            type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
-            size: file.size,
-            dataUrl,
-          });
-          runningTotalBytes += file.size;
-        } catch (err) {
-          console.error('Error reading file:', file.name, err);
-          errors.push(`Could not read "${file.name}".`);
-        }
+        const okType = ALLOWED_MIME_TYPES.includes(file.type) || /\.(jpe?g|png|webp|pdf)$/i.test(file.name || '');
+        if (!okType) { showFieldError('aadhaarFile', 'aadhaarFileError', `Unsupported file: ${file.name}`); continue; }
+        if (file.size > MAX_FILE_BYTES) { showFieldError('aadhaarFile', 'aadhaarFileError', `${file.name} exceeds 5 MB.`); continue; }
+        if (total + file.size > MAX_TOTAL_FILES_BYTES) { showFieldError('aadhaarFile', 'aadhaarFileError', 'Total upload exceeds 12 MB.'); break; }
+        selectedAadhaarFiles.push({
+          name: file.name,
+          type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
+          size: file.size,
+          dataUrl: await readFileAsDataUrl(file),
+        });
+        total += file.size;
       }
-
-      if (errors.length) {
-        showFieldError('aadhaarFile', 'aadhaarFileError', errors[0]);
-        showToast(errors[0], 'error');
-      }
-
       renderSelectedFilesUI();
     }
 
-    /**
-     * Navigation Tab Switcher ('submit' | 'admin') — strictly one mode active at a time
-     */
-    function switchTab(tabName) {
-      const submitView = document.getElementById('submitView');
-      const adminView = document.getElementById('adminView');
-      const tabSubmitBtn = document.getElementById('tabSubmitBtn');
-      const tabAdminBtn = document.getElementById('tabAdminBtn');
+    function removeSelectedFile(idx) {
+      selectedAadhaarFiles.splice(idx, 1);
+      renderSelectedFilesUI();
+    }
 
-      if (!submitView || !adminView || !tabSubmitBtn || !tabAdminBtn) return;
+    function clearSelectedFiles() {
+      selectedAadhaarFiles = [];
+      document.getElementById('aadhaarFile').value = '';
+      renderSelectedFilesUI();
+    }
 
-      const isAdmin = tabName === 'admin';
+    function renderSelectedFilesUI() {
+      const promptEl = document.getElementById('uploadPrompt');
+      const boxEl = document.getElementById('selectedFilesContainer');
+      const sumEl = document.getElementById('selectedFilesSummary');
+      const listEl = document.getElementById('selectedFilesList');
+      if (!selectedAadhaarFiles.length) {
+        promptEl.classList.remove('hidden');
+        boxEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+      promptEl.classList.add('hidden');
+      boxEl.classList.remove('hidden');
+      const total = selectedAadhaarFiles.reduce((a, f) => a + (Number(f.size) || 0), 0);
+      sumEl.textContent = `${selectedAadhaarFiles.length} file(s) selected (${formatFileSize(total)})`;
+      listEl.innerHTML = selectedAadhaarFiles.map((f, i) => `
+        <li class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2">
+          <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(f.name)} (${formatFileSize(f.size)})</span>
+          <button type="button" onclick="removeSelectedFile(${i})" class="px-2 py-1 rounded text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer">Remove</button>
+        </li>
+      `).join('');
+    }
 
-      // Switching away from Admin immediately logs out the admin session
+    async function switchTab(tab) {
+      const isAdmin = tab === 'admin';
       if (!isAdmin && isAdminUnlockedInMemory) {
         isAdminUnlockedInMemory = false;
-        try {
-          sessionStorage.removeItem(ADMIN_SESSION_KEY);
-        } catch (_) {}
-        clearAllPasswordFields();
         setAdminUnlockedUI(false);
-        showToast('Logged out of Admin mode.', 'info');
       }
-
-      submitView.classList.toggle('hidden', isAdmin);
-      adminView.classList.toggle('hidden', !isAdmin);
-
-      tabSubmitBtn.classList.toggle('tab-pill-active', !isAdmin);
-      tabSubmitBtn.classList.toggle('bg-white', !isAdmin);
-      tabSubmitBtn.classList.toggle('text-indigo-600', !isAdmin);
-      tabSubmitBtn.classList.toggle('shadow-xs', !isAdmin);
-      tabSubmitBtn.classList.toggle('text-slate-600', isAdmin);
-
-      tabAdminBtn.classList.toggle('tab-pill-active', isAdmin);
-      tabAdminBtn.classList.toggle('bg-white', isAdmin);
-      tabAdminBtn.classList.toggle('text-indigo-600', isAdmin);
-      tabAdminBtn.classList.toggle('shadow-xs', isAdmin);
-      tabAdminBtn.classList.toggle('text-slate-600', !isAdmin);
-
+      document.getElementById('submitView').classList.toggle('hidden', isAdmin);
+      document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
+      document.getElementById('tabSubmitBtn').classList.toggle('tab-pill-active', !isAdmin);
+      document.getElementById('tabAdminBtn').classList.toggle('tab-pill-active', isAdmin);
       if (isAdmin) {
         setAdminUnlockedUI(isAdminUnlockedInMemory);
         if (isAdminUnlockedInMemory) {
+          await loadSubmissionsFromServer();
           renderAdminDashboard();
-        } else {
-          clearAllPasswordFields();
-          setTimeout(() => {
-            const passInput = document.getElementById('adminPasscodeInput');
-            if (passInput) passInput.focus();
-          }, 40);
         }
       } else {
+        await loadSubmissionsFromServer();
         renderSubmittedTillNowList();
       }
     }
 
-    /**
-     * Render the "Submitted Person Details Till Now" directory list on the submission view
-     */
-    function renderSubmittedTillNowList() {
-      const countBadge = document.getElementById('submittedTillNowCountBadge');
-      const searchInput = document.getElementById('submittedTillNowSearch');
-      const bodyEl = document.getElementById('submittedTillNowBody');
-      if (!bodyEl) return;
-
-      const allSubmissions = getSubmissions();
-      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-
-      if (countBadge) {
-        countBadge.textContent = `${allSubmissions.length} ${allSubmissions.length === 1 ? 'Entry' : 'Entries'}`;
-      }
-
-      const filtered = query
-        ? allSubmissions.filter((item) => {
-            const filesText = normalizeAadhaarFiles(item)
-              .map((f) => String(f.name || '').toLowerCase())
-              .join(' ');
-            return (
-              String(item.shopNumber || '').toLowerCase().includes(query) ||
-              String(item.personName || '').toLowerCase().includes(query) ||
-              String(item.phoneNumber || '').toLowerCase().includes(query) ||
-              String(item.receiptId || '').toLowerCase().includes(query) ||
-              filesText.includes(query)
-            );
-          })
-        : allSubmissions;
-
-      if (!allSubmissions.length) {
-        bodyEl.innerHTML = `
-          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 space-y-1">
-            <p class="text-sm font-semibold text-slate-700">No entries submitted yet</p>
-            <p class="telugu text-xs text-slate-500">ఇప్పటివరకు ఎటువంటి వివరాలు సమర్పించబడలేదు</p>
-          </div>
-        `;
-        return;
-      }
-
-      if (!filtered.length) {
-        bodyEl.innerHTML = `
-          <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 space-y-1">
-            <p class="text-sm font-semibold text-slate-700">No matching records found</p>
-            <p class="text-xs text-slate-500">Try a different search keyword for shop number, name, or phone.</p>
-          </div>
-        `;
-        return;
-      }
-
-      bodyEl.innerHTML = `
-        <div class="divide-y divide-slate-200/80 rounded-xl border border-slate-200 bg-white overflow-hidden">
-          ${filtered
-            .map((item, idx) => {
-              return `
-                <div class="px-4 py-3 hover:bg-slate-50/90 transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 min-w-0">
-                  <div class="flex items-center gap-2.5 min-w-0 flex-wrap">
-                    <span class="text-xs font-mono text-slate-400 shrink-0">#${idx + 1}</span>
-                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 shrink-0">
-                      Shop: ${escapeHtml(item.shopNumber)}
-                    </span>
-                    <span class="text-sm font-bold text-slate-900 truncate">${escapeHtml(item.personName)}</span>
-                    <span class="text-xs text-slate-600 whitespace-nowrap">• ${escapeHtml(item.phoneNumber)}</span>
-                    <span class="text-[11px] font-mono text-slate-500 whitespace-nowrap">• ${escapeHtml(item.receiptId || '—')}</span>
-                  </div>
-
-                  <div class="flex items-center justify-end text-xs text-slate-500 shrink-0">
-                    <span class="whitespace-nowrap text-[11px] text-slate-400">${escapeHtml(formatDateTime(item.submittedAt))}</span>
-                  </div>
-                </div>
-              `;
-            })
-            .join('')}
-        </div>
-      `;
+    function setAdminUnlockedUI(unlocked) {
+      isAdminUnlockedInMemory = Boolean(unlocked);
+      document.getElementById('adminLockScreen').classList.toggle('hidden', isAdminUnlockedInMemory);
+      document.getElementById('adminDashboardContent').classList.toggle('hidden', !isAdminUnlockedInMemory);
     }
 
-    /**
-     * Toggle lock screen vs unlocked admin dashboard view and header lock icon
-     */
-    function setAdminUnlockedUI(isUnlocked) {
-      isAdminUnlockedInMemory = Boolean(isUnlocked);
-      const lockScreen = document.getElementById('adminLockScreen');
-      const dashboardContent = document.getElementById('adminDashboardContent');
-      const lockIcon = document.getElementById('adminLockIcon');
-
-      if (lockScreen) lockScreen.classList.toggle('hidden', isAdminUnlockedInMemory);
-      if (dashboardContent) dashboardContent.classList.toggle('hidden', !isAdminUnlockedInMemory);
-
-      if (lockIcon) {
-        lockIcon.innerHTML = isAdminUnlockedInMemory
-          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />'
-          : '<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />';
-      }
-    }
-
-    /**
-     * Remove a single selected file before submission
-     */
-    function removeSelectedFile(index) {
-      if (index < 0 || index >= selectedAadhaarFiles.length) return;
-      selectedAadhaarFiles.splice(index, 1);
-      clearFieldError('aadhaarFile', 'aadhaarFileError');
-      renderSelectedFilesUI();
-    }
-
-    /**
-     * Clear all selected Aadhaar files
-     */
-    function clearSelectedFiles() {
-      selectedAadhaarFiles = [];
-      const input = document.getElementById('aadhaarFile');
-      if (input) input.value = '';
-      renderSelectedFilesUI();
-    }
-
-    /**
-     * Render selected files list inside upload dropzone
-     */
-    function renderSelectedFilesUI() {
-      const promptEl = document.getElementById('uploadPrompt');
-      const containerEl = document.getElementById('selectedFilesContainer');
-      const summaryEl = document.getElementById('selectedFilesSummary');
-      const listEl = document.getElementById('selectedFilesList');
-
-      if (!promptEl || !containerEl || !summaryEl || !listEl) return;
-
-      if (!selectedAadhaarFiles.length) {
-        promptEl.classList.remove('hidden');
-        containerEl.classList.add('hidden');
-        listEl.innerHTML = '';
-        return;
-      }
-
-      promptEl.classList.add('hidden');
-      containerEl.classList.remove('hidden');
-
-      const totalBytes = selectedAadhaarFiles.reduce((acc, f) => acc + (Number(f.size) || 0), 0);
-      summaryEl.textContent = `${selectedAadhaarFiles.length} file(s) selected (${formatFileSize(totalBytes)})`;
-
-      listEl.innerHTML = selectedAadhaarFiles
-        .map((file, idx) => {
-          const isImage = file.type && file.type.startsWith('image/');
-          const isPdf = (file.type && file.type.includes('pdf')) || /\.pdf$/i.test(file.name || '');
-          const thumbHtml = isImage
-            ? `<img src="${escapeAttr(file.dataUrl)}" alt="${escapeAttr(file.name)}" class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-white" />`
-            : `<div class="w-10 h-10 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center text-[10px] font-bold shrink-0">${isPdf ? 'PDF' : 'FILE'}</div>`;
-
-          return `
-            <li class="flex items-center justify-between gap-2.5 bg-white border border-slate-200 rounded-xl p-2 shadow-2xs min-w-0">
-              <div class="flex items-center gap-2.5 min-w-0">
-                ${thumbHtml}
-                <div class="min-w-0">
-                  <p class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(file.name)}</p>
-                  <p class="text-[11px] text-slate-500">${formatFileSize(file.size)} • ${isPdf ? 'PDF Document' : isImage ? 'Image' : 'Attachment'}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onclick="removeSelectedFile(${idx})"
-                aria-label="Remove ${escapeAttr(file.name)}"
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition shrink-0 cursor-pointer"
-              >
-                Remove
-              </button>
-            </li>
-          `;
-        })
-        .join('');
-    }
-
-    /**
-     * Form validation & submission handler
-     */
     async function handleFormSubmit(event) {
       event.preventDefault();
-
-      const shopInput = document.getElementById('shopNumber');
-      const nameInput = document.getElementById('personName');
-      const phoneInput = document.getElementById('phoneNumber');
-
-      const shopNumber = (shopInput.value || '').trim();
-      const personName = (nameInput.value || '').trim();
-      const rawPhone = (phoneInput.value || '').trim();
-      const digitsOnlyPhone = rawPhone.replace(/\D/g, '');
+      const submitBtn = document.getElementById('submitBtn');
+      const shopNumber = document.getElementById('shopNumber').value.trim();
+      const personName = document.getElementById('personName').value.trim();
+      const digitsOnlyPhone = document.getElementById('phoneNumber').value.replace(/\D/g, '');
 
       clearFieldError('shopNumber', 'shopNumberError');
       clearFieldError('personName', 'personNameError');
       clearFieldError('phoneNumber', 'phoneNumberError');
       clearFieldError('aadhaarFile', 'aadhaarFileError');
 
-      let isValid = true;
-
-      if (!shopNumber) {
-        showFieldError('shopNumber', 'shopNumberError', 'Shop Number is required.');
-        isValid = false;
-      }
-
-      if (!personName) {
-        showFieldError('personName', 'personNameError', 'Person Name is required.');
-        isValid = false;
-      }
-
-      if (!digitsOnlyPhone || digitsOnlyPhone.length < 10 || digitsOnlyPhone.length > 15) {
-        showFieldError('phoneNumber', 'phoneNumberError', 'Please enter a valid phone number (10 to 15 digits).');
-        isValid = false;
-      }
-
-      if (!selectedAadhaarFiles.length) {
-        showFieldError('aadhaarFile', 'aadhaarFileError', 'Please upload at least one Aadhaar Card file.');
-        isValid = false;
-      }
-
-      if (!isValid) {
-        showToast('Please fill all mandatory fields and attach Aadhaar file(s).', 'error');
-        return;
-      }
+      let valid = true;
+      if (!shopNumber) { showFieldError('shopNumber', 'shopNumberError', 'Shop Number is required.'); valid = false; }
+      if (!personName) { showFieldError('personName', 'personNameError', 'Person Name is required.'); valid = false; }
+      if (digitsOnlyPhone.length < 10 || digitsOnlyPhone.length > 15) { showFieldError('phoneNumber', 'phoneNumberError', 'Enter a valid 10–15 digit phone number.'); valid = false; }
+      if (!selectedAadhaarFiles.length) { showFieldError('aadhaarFile', 'aadhaarFileError', 'Please upload at least one Aadhaar file.'); valid = false; }
+      if (!valid) return;
 
       const now = new Date();
       const receiptId = `RVM-${now.getFullYear().toString().slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -1719,832 +728,266 @@
         submittedAt: now.toISOString(),
       };
 
-      const submissions = getSubmissions();
-      submissions.unshift(newSubmission);
-
-      if (!saveSubmissions(submissions)) {
-        return;
-      }
-
-      const pngDataUrl = await generateReceiptPng(newSubmission);
-      latestReceiptSubmission = newSubmission;
-      latestReceiptPngDataUrl = pngDataUrl;
-
-      renderReceiptPreview(newSubmission, pngDataUrl);
-      renderSubmittedTillNowList();
-      renderAdminDashboard();
-      resetForm(false);
-
-      if (pngDataUrl) {
-        triggerDataUrlDownload(pngDataUrl, `${receiptId}.png`);
-      }
-
-      renderThankYouBanner(newSubmission);
-      showToast(`Entry ${receiptId} saved & receipt image ready! Sharing to WhatsApp...`, 'success');
-      await openShareModalForSubmission(newSubmission);
-      await launchWhatsAppShare();
-    }
-
-    /**
-     * Render and manage the bilingual (English + Telugu) Thank You card after submission
-     */
-    function renderThankYouBanner(submission) {
-      const card = document.getElementById('submissionThankYouCard');
-      if (!card || !submission) return;
-
-      const userName = String(submission.personName || '').trim() || 'Valued Member';
-      const enHeading = document.getElementById('thankYouEnHeading');
-      const enMessage = document.getElementById('thankYouEnMessage');
-      const teHeading = document.getElementById('thankYouTeHeading');
-      const teMessage = document.getElementById('thankYouTeMessage');
-      const badge = document.getElementById('thankYouReceiptBadge');
-      const metaLine = document.getElementById('thankYouMetaLine');
-
-      if (enHeading) {
-        enHeading.textContent = `Thank you, ${userName}!`;
-      }
-      if (enMessage) {
-        enMessage.textContent = 'Thank you for sharing your Aadhaar details to the Union Office.';
-      }
-      if (teHeading) {
-        teHeading.textContent = `ధన్యవాదాలు, ${userName}!`;
-      }
-      if (teMessage) {
-        teMessage.textContent = 'యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.';
-      }
-      if (badge) {
-        badge.textContent = submission.receiptId || 'Saved';
-      }
-      if (metaLine) {
-        const hasAadhaarFile = normalizeAadhaarFiles(submission).length > 0;
-        const aadhaarStatus = hasAadhaarFile ? 'Uploaded' : 'Not Uploaded';
-        metaLine.textContent = `Shop No: ${submission.shopNumber} • Phone: ${submission.phoneNumber} • Aadhaar: ${aadhaarStatus}`;
-      }
-
-      card.classList.remove('hidden');
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function dismissThankYouCard() {
-      const card = document.getElementById('submissionThankYouCard');
-      if (card) card.classList.add('hidden');
-    }
-
-    async function shareLatestThankYouReceipt() {
-      if (!latestReceiptSubmission) {
-        showToast('No recent submission receipt available.', 'info');
-        return;
-      }
-      await openShareModalForSubmission(latestReceiptSubmission);
-    }
-
-    function downloadLatestThankYouPng() {
-      if (!latestReceiptPngDataUrl) {
-        showToast('Receipt PNG is not available yet.', 'info');
-        return;
-      }
-      const filePrefix = latestReceiptSubmission && latestReceiptSubmission.receiptId
-        ? latestReceiptSubmission.receiptId
-        : 'ramavaram-receipt';
-      triggerDataUrlDownload(latestReceiptPngDataUrl, `${filePrefix}.png`);
-      showToast('Receipt PNG downloaded.', 'success');
-    }
-
-    /**
-     * Helper to wrap long text cleanly onto multiple lines on a 2D canvas without truncation
-     */
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const words = String(text || '').split(/\s+/).filter(Boolean);
-      if (!words.length) return [''];
-      const lines = [];
-      let current = words[0];
-
-      for (let i = 1; i < words.length; i++) {
-        const candidate = `${current} ${words[i]}`;
-        if (ctx.measureText(candidate).width <= maxWidth) {
-          current = candidate;
-        } else {
-          lines.push(current);
-          current = words[i];
+      submitBtn.disabled = true;
+      try {
+        const serverResult = await saveSubmissionToServer(newSubmission);
+        if (!serverResult.ok && REQUIRE_SERVER_SAVE) {
+          throw new Error('Server URL is not configured.');
         }
+
+        const savedRecord = serverResult.ok && serverResult.data && serverResult.data.submission
+          ? serverResult.data.submission
+          : newSubmission;
+
+        await loadSubmissionsFromServer();
+        const currentCache = getSubmissions();
+        if (!currentCache.some((r) => r.receiptId === savedRecord.receiptId || (r.rowIndex && r.rowIndex === savedRecord.rowIndex))) {
+          saveSubmissions([savedRecord, ...currentCache]);
+        }
+
+        const pngDataUrl = await generateReceiptPng(savedRecord);
+        latestReceiptSubmission = savedRecord;
+        latestReceiptPngDataUrl = pngDataUrl;
+
+        renderSubmittedTillNowList();
+        renderAdminDashboard();
+        resetForm(false);
+        renderThankYouBanner(savedRecord);
+
+        if (pngDataUrl) triggerDataUrlDownload(pngDataUrl, `${receiptId}.png`);
+        showToast(
+          serverResult.ok ? `Saved to Google Sheet & Drive (${receiptId})!` : `Saved locally (${receiptId}).`,
+          'success'
+        );
+        await openShareModalForSubmission(savedRecord);
+      } catch (err) {
+        console.error('Submission error:', err);
+        showToast(`Failed to save: ${err.message}`, 'error');
+      } finally {
+        submitBtn.disabled = false;
       }
-      lines.push(current);
-      return lines;
     }
 
-    /**
-     * Generate a clean PNG receipt image on the hidden canvas without truncating text
-     */
+    function renderSubmittedTillNowList() {
+      const badge = document.getElementById('submittedTillNowCountBadge');
+      const query = (document.getElementById('submittedTillNowSearch').value || '').trim().toLowerCase();
+      const all = getSubmissions();
+      badge.textContent = `${all.length} ${all.length === 1 ? 'Entry' : 'Entries'}`;
+      const filtered = query
+        ? all.filter((i) => [i.shopNumber, i.personName, i.phoneNumber, i.receiptId].some((v) => String(v || '').toLowerCase().includes(query)))
+        : all;
+
+      const bodyEl = document.getElementById('submittedTillNowBody');
+      if (!filtered.length) {
+        bodyEl.innerHTML = `<p class="text-center py-6 text-sm text-slate-500">No entries to display yet.</p>`;
+        return;
+      }
+      bodyEl.innerHTML = `<div class="divide-y divide-slate-200/80 rounded-xl border border-slate-200 bg-white overflow-hidden">${filtered.map((item, idx) => `
+        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="text-xs font-mono text-slate-400">#${idx + 1}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">Shop: ${escapeHtml(item.shopNumber)}</span>
+            <span class="text-sm font-bold text-slate-900">${escapeHtml(item.personName)}</span>
+            <span class="text-xs text-slate-600">• ${escapeHtml(item.phoneNumber)}</span>
+            <span class="text-[11px] font-mono text-slate-500">• ${escapeHtml(item.receiptId || '—')}</span>
+          </div>
+          <span class="text-[11px] text-slate-400">${escapeHtml(formatDateTime(item.submittedAt))}</span>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function renderThankYouBanner(submission) {
+      document.getElementById('thankYouEnHeading').textContent = `Thank you, ${submission.personName}!`;
+      document.getElementById('thankYouTeHeading').textContent = `ధన్యవాదాలు, ${submission.personName}!`;
+      document.getElementById('thankYouReceiptBadge').textContent = submission.receiptId || 'Saved';
+      document.getElementById('thankYouMetaLine').textContent = `Shop No: ${submission.shopNumber} • Phone: ${submission.phoneNumber} • Aadhaar: ${normalizeAadhaarFiles(submission).length ? 'Uploaded' : 'Not Uploaded'}`;
+      document.getElementById('submissionThankYouCard').classList.remove('hidden');
+    }
+
+    function dismissThankYouCard() { document.getElementById('submissionThankYouCard').classList.add('hidden'); }
+    async function shareLatestThankYouReceipt() { if (latestReceiptSubmission) await openShareModalForSubmission(latestReceiptSubmission); }
+    function downloadLatestThankYouPng() { if (latestReceiptPngDataUrl) triggerDataUrlDownload(latestReceiptPngDataUrl, `${latestReceiptSubmission?.receiptId || 'receipt'}.png`); }
+
     async function generateReceiptPng(submission) {
       const canvas = document.getElementById('receiptCanvas');
-      if (!canvas || typeof canvas.getContext !== 'function') return null;
-
       const ctx = canvas.getContext('2d');
-      if (!ctx) return null;
-
-      const width = canvas.width;
-      const height = canvas.height;
-      const files = normalizeAadhaarFiles(submission);
-      const userName = String(submission.personName || '').trim() || 'Valued Member';
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Outer background
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(0, 0, width, height);
-
-      // Card container
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(36, 36, width - 72, height - 72);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 36, width - 72, height - 72);
-
-      // Top header banner
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = '#312e81';
-      ctx.fillRect(36, 36, width - 72, 112);
-
+      ctx.fillRect(36, 36, canvas.width - 72, 100);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 28px Inter, "Noto Sans Telugu", sans-serif';
-      ctx.fillText('ramavaram site • రామవరం సైట్', 66, 80);
-
-      ctx.fillStyle = '#c7d2fe';
-      ctx.font = 'bold 17px "Noto Sans Telugu", Inter, sans-serif';
-      ctx.fillText('సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ', 66, 116);
-
-      ctx.fillStyle = '#e0e7ff';
-      ctx.font = 'bold 16px monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(String(submission.receiptId || ''), width - 66, 94);
-      ctx.textAlign = 'left';
-
-      // Receipt details rows with clean wrapping
-      const hasAadhaarFile = files.length > 0;
-      const aadhaarStatusText = hasAadhaarFile ? 'Uploaded' : 'Not Uploaded';
-      const rows = [
-        ['Shop No', String(submission.shopNumber || '')],
-        ['Person Name', userName],
-        ['Phone Number', String(submission.phoneNumber || '')],
-        ['Aadhaar', aadhaarStatusText],
-        ['Submitted At', formatDateTime(submission.submittedAt)],
-      ];
-
-      let y = 186;
-      const valueMaxWidth = width - 310;
-      rows.forEach(([label, value], index) => {
-        ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 14px Inter, "Noto Sans Telugu", sans-serif';
-        ctx.fillText(label.toUpperCase(), 66, y);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '600 18px Inter, "Noto Sans Telugu", sans-serif';
-        const wrappedVal = wrapCanvasLines(ctx, value, valueMaxWidth);
-        wrappedVal.forEach((line, lineIdx) => {
-          ctx.fillText(line, 246, y + lineIdx * 24);
-        });
-
-        const rowHeight = Math.max(46, wrappedVal.length * 24 + 18);
-        if (index < rows.length - 1) {
-          ctx.strokeStyle = '#e2e8f0';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(66, y + rowHeight - 10);
-          ctx.lineTo(width - 66, y + rowHeight - 10);
-          ctx.stroke();
-        }
-        y += rowHeight;
-      });
-
-      // Full bilingual Thank You box on receipt
-      const boxX = 66;
-      const boxY = y + 10;
-      const boxW = width - 132;
-      const textMaxW = boxW - 40;
-
-      ctx.font = 'bold 18px Inter, "Noto Sans Telugu", sans-serif';
-      const enHeadingLines = wrapCanvasLines(ctx, `Thank you, ${userName}!`, textMaxW);
-
-      ctx.font = '600 17px Inter, "Noto Sans Telugu", sans-serif';
-      const enBodyLines = wrapCanvasLines(
-        ctx,
-        'Thank you for sharing your Aadhaar details to the Union Office.',
-        textMaxW
-      );
-
-      ctx.font = 'bold 18px "Noto Sans Telugu", Inter, sans-serif';
-      const teHeadingLines = wrapCanvasLines(ctx, `ధన్యవాదాలు, ${userName}!`, textMaxW);
-
-      ctx.font = '600 17px "Noto Sans Telugu", Inter, sans-serif';
-      const teBodyLines = wrapCanvasLines(
-        ctx,
-        'యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.',
-        textMaxW
-      );
-
-      const allThankYouLines = [
-        ...enHeadingLines.map((t) => ({ text: t, font: 'bold 18px Inter, "Noto Sans Telugu", sans-serif', color: '#065f46', step: 26 })),
-        ...enBodyLines.map((t) => ({ text: t, font: '600 17px Inter, "Noto Sans Telugu", sans-serif', color: '#064e3b', step: 25 })),
-        ...teHeadingLines.map((t) => ({ text: t, font: 'bold 18px "Noto Sans Telugu", Inter, sans-serif', color: '#047857', step: 28 })),
-        ...teBodyLines.map((t) => ({ text: t, font: '600 17px "Noto Sans Telugu", Inter, sans-serif', color: '#064e3b', step: 26 })),
-      ];
-
-      const boxH = allThankYouLines.reduce((acc, item) => acc + item.step, 26);
-
-      ctx.fillStyle = '#ecfdf5';
-      ctx.fillRect(boxX, boxY, boxW, boxH);
-      ctx.strokeStyle = '#6ee7b7';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(boxX, boxY, boxW, boxH);
-
-      let ty = boxY + 28;
-      allThankYouLines.forEach((lineObj) => {
-        ctx.fillStyle = lineObj.color;
-        ctx.font = lineObj.font;
-        ctx.fillText(lineObj.text, boxX + 20, ty);
-        ty += lineObj.step;
-      });
-
-      // Footer note
-      ctx.fillStyle = '#64748b';
-      ctx.font = '13px Inter, sans-serif';
-      ctx.fillText('Generated by ramavaram site • designed by HARI HARA TRADERS SHOP NO 10', 66, height - 50);
-
-      try {
-        return canvas.toDataURL('image/png');
-      } catch (err) {
-        console.error('Receipt PNG export failed:', err);
-        return null;
-      }
-    }
-
-    /**
-     * Update optional receipt card elements if present in the DOM
-     */
-    function renderReceiptPreview(submission, pngDataUrl) {
-      const placeholder = document.getElementById('receiptPlaceholder');
-      const result = document.getElementById('receiptResult');
-      const statusBadge = document.getElementById('receiptStatusBadge');
-      const previewImg = document.getElementById('receiptPreviewImage');
-
-      if (placeholder) placeholder.classList.add('hidden');
-      if (result) result.classList.remove('hidden');
-      if (statusBadge) {
-        statusBadge.textContent = submission.receiptId || 'Generated';
-        statusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-      }
-      if (previewImg && pngDataUrl) {
-        previewImg.src = pngDataUrl;
-      }
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText('ramavaram site • రామవరం సైట్', 64, 94);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '600 20px Inter, sans-serif';
+      [
+        `Receipt ID: ${submission.receiptId}`,
+        `Shop No: ${submission.shopNumber}`,
+        `Name: ${submission.personName}`,
+        `Phone: ${submission.phoneNumber}`,
+        `Submitted: ${formatDateTime(submission.submittedAt)}`,
+      ].forEach((line, idx) => ctx.fillText(line, 64, 190 + idx * 44));
+      return canvas.toDataURL('image/png');
     }
 
     async function openShareModalForSubmission(submission) {
-      const pngDataUrl =
-        latestReceiptSubmission && latestReceiptSubmission.id === submission.id && latestReceiptPngDataUrl
-          ? latestReceiptPngDataUrl
-          : await generateReceiptPng(submission);
-
       activeShareSubmission = submission;
-      activeSharePngDataUrl = pngDataUrl;
-
-      const previewImg = document.getElementById('shareModalReceiptPreview');
-      const phoneInput = document.getElementById('whatsappTargetPhone');
-      const msgTextarea = document.getElementById('whatsappMessageText');
-
-      if (previewImg) {
-        if (pngDataUrl) {
-          previewImg.src = pngDataUrl;
-          previewImg.classList.remove('hidden');
-        } else {
-          previewImg.removeAttribute('src');
-          previewImg.classList.add('hidden');
-        }
-      }
-
-      if (phoneInput) {
-        phoneInput.value = submission.phoneNumber || '';
-      }
-
-      if (msgTextarea) {
-        const files = normalizeAadhaarFiles(submission);
-        const aadhaarStatusText = files.length > 0 ? 'Uploaded' : 'Not Uploaded';
-        const userName = String(submission.personName || '').trim() || 'Valued Member';
-        msgTextarea.value = [
-          'ramavaram site • రామవరం సైట్',
-          'సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ',
-          `Receipt ID: ${submission.receiptId || '—'}`,
-          `Shop No: ${submission.shopNumber || '—'}`,
-          `Name: ${userName}`,
-          `Phone: ${submission.phoneNumber || '—'}`,
-          `Aadhaar: ${aadhaarStatusText}`,
-          `Submitted: ${formatDateTime(submission.submittedAt)}`,
-          '',
-          `Thank you, ${userName}!`,
-          'Thank you for sharing your Aadhaar details to the Union Office.',
-          `ధన్యవాదాలు, ${userName}!`,
-          'యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.',
-        ].join('\n');
-      }
-
-      const modal = document.getElementById('shareReceiptModal');
-      if (modal) modal.classList.remove('hidden');
-      refreshWhatsAppDirectLink();
+      activeSharePngDataUrl = await generateReceiptPng(submission);
+      document.getElementById('shareModalReceiptPreview').src = activeSharePngDataUrl;
+      document.getElementById('whatsappTargetPhone').value = submission.phoneNumber || '';
+      const driveLinks = Array.isArray(submission.driveLinks)
+        ? submission.driveLinks
+        : normalizeAadhaarFiles(submission).map(getFileViewUrl).filter((u) => /^https?:\/\//i.test(u));
+      document.getElementById('whatsappMessageText').value = [
+        'ramavaram site • రామవరం సైట్',
+        `Receipt ID: ${submission.receiptId}`,
+        `Shop No: ${submission.shopNumber}`,
+        `Name: ${submission.personName}`,
+        `Phone: ${submission.phoneNumber}`,
+        driveLinks.length ? `Drive Files: ${driveLinks.join(', ')}` : '',
+      ].filter(Boolean).join('\n');
+      document.getElementById('shareReceiptModal').classList.remove('hidden');
+      document.getElementById('whatsappFallbackAnchor').href = buildWhatsAppShareUrl();
+      document.getElementById('whatsappDirectLinkBox').classList.remove('hidden');
     }
 
-    function closeShareModal() {
-      const modal = document.getElementById('shareReceiptModal');
-      if (modal) modal.classList.add('hidden');
-      const linkBox = document.getElementById('whatsappDirectLinkBox');
-      if (linkBox) linkBox.classList.add('hidden');
-      activeShareSubmission = null;
-      activeSharePngDataUrl = null;
-    }
-
-    function downloadShareModalPng() {
-      if (!activeSharePngDataUrl) {
-        showToast('Receipt PNG is not available for download.', 'error');
-        return;
-      }
-      const idPart = activeShareSubmission && activeShareSubmission.receiptId ? activeShareSubmission.receiptId : 'receipt';
-      triggerDataUrlDownload(activeSharePngDataUrl, `${idPart}.png`);
-      showToast('Receipt PNG downloaded.', 'success');
-    }
+    function closeShareModal() { document.getElementById('shareReceiptModal').classList.add('hidden'); }
+    function downloadShareModalPng() { if (activeSharePngDataUrl) triggerDataUrlDownload(activeSharePngDataUrl, `${activeShareSubmission?.receiptId || 'receipt'}.png`); }
 
     function buildWhatsAppShareUrl() {
-      const phoneInput = document.getElementById('whatsappTargetPhone');
-      const msgTextarea = document.getElementById('whatsappMessageText');
-
-      // Normalize any phone number (supports international country codes or domestic 10-digit numbers)
-      let digits = (phoneInput ? phoneInput.value : '').replace(/\D/g, '');
-      digits = digits.replace(/^00+/, '');
-      if (digits.length === 11 && digits.startsWith('0')) {
-        digits = digits.slice(1);
-      }
-      if (digits.length === 10) {
-        digits = `91${digits}`;
-      }
-
-      const rawText = msgTextarea ? msgTextarea.value : '';
-      const encodedText = encodeURIComponent(rawText);
-
-      // Use api.whatsapp.com/send as it reliably handles multi-line & emoji text across web and mobile
-      if (digits && digits.length >= 7 && digits.length <= 15) {
-        return `https://api.whatsapp.com/send?phone=${digits}&text=${encodedText}`;
-      }
-      return `https://api.whatsapp.com/send?text=${encodedText}`;
-    }
-
-    function refreshWhatsAppDirectLink() {
-      const linkBox = document.getElementById('whatsappDirectLinkBox');
-      const anchor = document.getElementById('whatsappFallbackAnchor');
-      if (!linkBox || !anchor) return;
-      anchor.href = buildWhatsAppShareUrl();
-      linkBox.classList.remove('hidden');
-    }
-
-    async function dataUrlToPngFile(dataUrl, filename) {
-      if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png')) {
-        return null;
-      }
-      const res = await fetch(dataUrl);
-      const blob = await res.blob();
-      return new File([blob], filename, { type: 'image/png' });
+      let digits = (document.getElementById('whatsappTargetPhone').value || '').replace(/\D/g, '');
+      if (digits.length === 10) digits = `91${digits}`;
+      const text = encodeURIComponent(document.getElementById('whatsappMessageText').value || '');
+      return digits ? `https://api.whatsapp.com/send?phone=${digits}&text=${text}` : `https://api.whatsapp.com/send?text=${text}`;
     }
 
     async function launchWhatsAppShare() {
-      const url = buildWhatsAppShareUrl();
-      refreshWhatsAppDirectLink();
-
-      const msgTextarea = document.getElementById('whatsappMessageText');
-      const shareText = msgTextarea ? msgTextarea.value : '';
-      const receiptName =
-        activeShareSubmission && activeShareSubmission.receiptId
-          ? `${activeShareSubmission.receiptId}.png`
-          : 'receipt.png';
-
-      const isIOS =
-        /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
-        (navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints || 0) > 1);
-
-      // Attempt native image file share when supported by the browser/device
-      if (activeSharePngDataUrl && typeof navigator.share === 'function') {
-        try {
-          const pngFile = await dataUrlToPngFile(activeSharePngDataUrl, receiptName);
-          if (pngFile && typeof navigator.canShare === 'function' && navigator.canShare({ files: [pngFile] })) {
-            await navigator.share({
-              title: 'ramavaram site Receipt',
-              text: shareText,
-              files: [pngFile],
-            });
-            showToast('Receipt image shared!', 'success');
-            return;
-          }
-        } catch (shareErr) {
-          if (shareErr && shareErr.name === 'AbortError') {
-            return;
-          }
-          // Fall back to WhatsApp URL redirect below if file sharing isn't permitted
-        }
-      }
-
-      // iOS Safari & iOS webviews block async window.open after await and handle universal/custom links best via location or direct user tap
-      if (isIOS) {
-        try {
-          window.location.assign(url);
-        } catch (_) {
-          try {
-            const tempLink = document.createElement('a');
-            tempLink.href = url;
-            tempLink.rel = 'noopener noreferrer';
-            document.body.appendChild(tempLink);
-            tempLink.click();
-            document.body.removeChild(tempLink);
-          } catch (iosErr) {
-            console.warn('iOS WhatsApp navigation fallback:', iosErr);
-            showToast('Tap "Open WhatsApp Link" in the share window to open WhatsApp.', 'info');
-            return;
-          }
-        }
-        showToast('Opening WhatsApp with your receipt details...', 'success');
-        return;
-      }
-
-      let openedWindow = null;
-      try {
-        openedWindow = window.open(url, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        console.warn('window.open threw an error:', err);
-        openedWindow = null;
-      }
-
-      // If popup is blocked or sandboxed iframe prevents _blank, trigger a direct anchor click / top navigation fallback
-      if (!openedWindow || openedWindow.closed || typeof openedWindow.closed === 'undefined') {
-        try {
-          const tempLink = document.createElement('a');
-          tempLink.href = url;
-          tempLink.target = '_blank';
-          tempLink.rel = 'noopener noreferrer';
-          document.body.appendChild(tempLink);
-          tempLink.click();
-          document.body.removeChild(tempLink);
-        } catch (err) {
-          console.warn('Fallback anchor click failed:', err);
-        }
-
-        // If still inside an iframe where _blank popups are blocked, try navigating the current frame/top
-        if (window.self !== window.top) {
-          try {
-            window.top.location.href = url;
-            return;
-          } catch (_) {
-            try {
-              window.location.href = url;
-              return;
-            } catch (__) {
-              showToast('Popup blocked. Use the direct WhatsApp link shown in the modal.', 'info');
-              return;
-            }
-          }
-        }
-      }
-
-      showToast('Opening WhatsApp with your receipt details...', 'success');
+      window.open(buildWhatsAppShareUrl(), '_blank', 'noopener,noreferrer');
     }
 
-    /**
-     * Reset form fields, errors, and selected files
-     */
-    function resetForm(clearReceiptCard = false) {
-      const form = document.getElementById('shopSubmissionForm');
-      if (form) form.reset();
-
-      clearFieldError('shopNumber', 'shopNumberError');
-      clearFieldError('personName', 'personNameError');
-      clearFieldError('phoneNumber', 'phoneNumberError');
-      clearFieldError('aadhaarFile', 'aadhaarFileError');
+    function resetForm(clearReceipt) {
+      document.getElementById('shopSubmissionForm').reset();
       clearSelectedFiles();
-
-      if (clearReceiptCard) {
-        latestReceiptSubmission = null;
-        latestReceiptPngDataUrl = null;
-        dismissThankYouCard();
-        const placeholder = document.getElementById('receiptPlaceholder');
-        const result = document.getElementById('receiptResult');
-        const statusBadge = document.getElementById('receiptStatusBadge');
-
-        if (placeholder) placeholder.classList.remove('hidden');
-        if (result) result.classList.add('hidden');
-        if (statusBadge) {
-          statusBadge.textContent = 'Awaiting Entry';
-          statusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
-        }
-      }
+      if (clearReceipt) dismissThankYouCard();
     }
 
     async function handleAdminUnlock(event) {
       event.preventDefault();
-      await ensureDefaultAdminPasscodeInitialized();
-
       const input = document.getElementById('adminPasscodeInput');
-      const errorEl = document.getElementById('adminPasscodeError');
-      const entered = input.value || '';
-
-      errorEl.classList.add('hidden');
-      errorEl.textContent = '';
-      input.classList.remove('field-input-error');
-
-      const storedHash = localStorage.getItem(ADMIN_PASSCODE_HASH_KEY);
-      const enteredHash = await hashPasscode(entered);
-
-      // Immediately wipe the raw password from the input field
+      const err = document.getElementById('adminPasscodeError');
+      const hash = await hashPasscode(input.value || '');
       input.value = '';
-      input.type = 'password';
-
-      if (enteredHash === storedHash) {
+      if (hash === localStorage.getItem(ADMIN_PASSCODE_HASH_KEY)) {
+        err.classList.add('hidden');
         setAdminUnlockedUI(true);
+        await loadSubmissionsFromServer();
         renderAdminDashboard();
-        showToast('Admin Dashboard unlocked.', 'success');
       } else {
-        input.classList.add('field-input-error');
-        errorEl.textContent = 'Incorrect passcode. Please try again or use Forgot Passcode.';
-        errorEl.classList.remove('hidden');
+        err.textContent = 'Incorrect passcode.';
+        err.classList.remove('hidden');
       }
     }
 
-    function lockAdminSession() {
-      isAdminUnlockedInMemory = false;
-      try {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      } catch (_) {}
-      clearAllPasswordFields();
-      setAdminUnlockedUI(false);
-      showToast('Admin Dashboard locked.', 'info');
-    }
+    function lockAdminSession() { setAdminUnlockedUI(false); }
+    function openForgotPasswordModal() { document.getElementById('forgotPasswordModal').classList.remove('hidden'); }
+    function closeForgotPasswordModal() { document.getElementById('forgotPasswordModal').classList.add('hidden'); }
 
-    function togglePasscodeVisibility(inputId, iconId) {
-      const input = document.getElementById(inputId);
-      const icon = document.getElementById(iconId);
-      if (!input) return;
-
-      const showing = input.type === 'text';
-      input.type = showing ? 'password' : 'text';
-
-      if (icon) {
-        icon.innerHTML = showing
-          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />'
-          : '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />';
-      }
-    }
-
-    /**
-     * Forgot Passcode Modal Handlers (Security answer: 'sarvani')
-     */
-    function openForgotPasswordModal() {
-      const form = document.getElementById('resetPasscodeForm');
-      if (form) form.reset();
-      const errEl = document.getElementById('resetPasscodeError');
-      if (errEl) {
-        errEl.classList.add('hidden');
-        errEl.textContent = '';
-      }
-      document.getElementById('forgotPasswordModal').classList.remove('hidden');
-      setTimeout(() => {
-        const ans = document.getElementById('securityAnswerInput');
-        if (ans) ans.focus();
-      }, 50);
-    }
-
-    function closeForgotPasswordModal() {
-      document.getElementById('forgotPasswordModal').classList.add('hidden');
-    }
-
-    async function handleResetPasscodeSubmit(event) {
-      event.preventDefault();
-
-      const answerInput = document.getElementById('securityAnswerInput');
-      const newPassInput = document.getElementById('newPasscodeInput');
-      const confirmPassInput = document.getElementById('confirmNewPasscodeInput');
-      const errEl = document.getElementById('resetPasscodeError');
-
-      const answerNormalized = (answerInput.value || '').trim().toLowerCase();
-      const newPass = newPassInput.value || '';
-      const confirmPass = confirmPassInput.value || '';
-
-      errEl.classList.add('hidden');
-      errEl.textContent = '';
-
-      if (answerNormalized !== SECURITY_ANSWER_EXPECTED.toLowerCase()) {
-        errEl.textContent = 'Incorrect security answer. Please check and try again.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      if (newPass.length < 6) {
-        errEl.textContent = 'New passcode must be at least 6 characters long.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      if (newPass !== confirmPass) {
-        errEl.textContent = 'New passcode and confirmation do not match.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const newHash = await hashPasscode(newPass);
-      localStorage.setItem(ADMIN_PASSCODE_HASH_KEY, newHash);
-      clearAllPasswordFields();
+    async function handleResetPasscodeSubmit(e) {
+      e.preventDefault();
+      const ans = document.getElementById('securityAnswerInput').value.trim().toLowerCase();
+      const p1 = document.getElementById('newPasscodeInput').value;
+      const p2 = document.getElementById('confirmNewPasscodeInput').value;
+      const err = document.getElementById('resetPasscodeError');
+      if (ans !== SECURITY_ANSWER_EXPECTED) { err.textContent = 'Incorrect security answer.'; err.classList.remove('hidden'); return; }
+      if (p1.length < 6 || p1 !== p2) { err.textContent = 'Passcodes must match (min 6 chars).'; err.classList.remove('hidden'); return; }
+      localStorage.setItem(ADMIN_PASSCODE_HASH_KEY, await hashPasscode(p1));
       closeForgotPasswordModal();
-      showToast('Admin passcode updated successfully!', 'success');
+      showToast('Passcode updated.', 'success');
     }
 
-    /**
-     * Render Admin KPI Stats and Submissions Table
-     */
     function renderAdminDashboard() {
-      const allSubmissions = getSubmissions();
-      const totalEl = document.getElementById('statTotalSubmissions');
-      const aadhaarEl = document.getElementById('statWithAadhaar');
-      const todayEl = document.getElementById('statTodaySubmissions');
-
-      if (totalEl) totalEl.textContent = String(allSubmissions.length);
-
-      const totalFilesCount = allSubmissions.reduce(
-        (sum, s) => sum + normalizeAadhaarFiles(s).length,
-        0
-      );
-      if (aadhaarEl) aadhaarEl.textContent = String(totalFilesCount);
-
+      const all = getSubmissions();
+      document.getElementById('statTotalSubmissions').textContent = String(all.length);
+      document.getElementById('statWithAadhaar').textContent = String(all.reduce((s, r) => s + normalizeAadhaarFiles(r).length, 0));
       const todayKey = new Date().toISOString().slice(0, 10);
-      const todayCount = allSubmissions.filter(
-        (s) => String(s.submittedAt || '').slice(0, 10) === todayKey
-      ).length;
-      if (todayEl) todayEl.textContent = String(todayCount);
-
+      document.getElementById('statTodaySubmissions').textContent = String(all.filter((r) => {
+        const d = new Date(r.submittedAt);
+        return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === todayKey;
+      }).length);
       renderAdminTable();
     }
 
     function getFilteredAdminSubmissions() {
-      const searchEl = document.getElementById('adminSearchInput');
-      const filterEl = document.getElementById('adminFileFilter');
-      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
-      const fileFilter = filterEl ? filterEl.value : 'all';
-
+      const q = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+      const f = document.getElementById('adminFileFilter').value;
       return getSubmissions().filter((item) => {
         const files = normalizeAadhaarFiles(item);
-        const hasFiles = files.length > 0;
-
-        if (fileFilter === 'with-file' && !hasFiles) return false;
-        if (fileFilter === 'no-file' && hasFiles) return false;
-
-        if (!query) return true;
-
-        const fileNames = files.map((f) => f.name.toLowerCase()).join(' ');
-        return (
-          String(item.shopNumber || '').toLowerCase().includes(query) ||
-          String(item.personName || '').toLowerCase().includes(query) ||
-          String(item.phoneNumber || '').toLowerCase().includes(query) ||
-          String(item.receiptId || '').toLowerCase().includes(query) ||
-          fileNames.includes(query)
-        );
+        if (f === 'with-file' && !files.length) return false;
+        if (f === 'no-file' && files.length) return false;
+        if (!q) return true;
+        return [item.shopNumber, item.personName, item.phoneNumber, item.receiptId, ...files.map((x) => x.name)]
+          .some((v) => String(v || '').toLowerCase().includes(q));
       });
     }
 
     function renderAdminTable() {
       const tbody = document.getElementById('adminSubmissionsTbody');
-      const emptyState = document.getElementById('adminEmptyState');
-      if (!tbody || !emptyState) return;
-
       const rows = getFilteredAdminSubmissions();
-
-      if (rows.length === 0) {
-        tbody.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      tbody.innerHTML = rows
-        .map((item) => {
-          const files = normalizeAadhaarFiles(item);
-          const fileBadgesHtml = files.length
-            ? `<div class="flex flex-wrap gap-1.5 max-w-xs">
-                ${files
-                  .map(
-                    (f, idx) => `
-                  <button
-                    type="button"
-                    onclick="openFilePreviewModal('${escapeAttr(item.id)}', ${idx})"
-                    title="Preview ${escapeAttr(f.name)}"
-                    class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition max-w-[160px] cursor-pointer"
-                  >
-                    <span class="truncate">${escapeHtml(f.name)}</span>
-                  </button>
-                `
-                  )
-                  .join('')}
-              </div>`
-            : `<span class="text-xs text-slate-400">No file</span>`;
-
-          return `
-            <tr class="hover:bg-slate-50/80 transition align-top">
-              <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(item.shopNumber)}</td>
-              <td class="py-3.5 px-4 font-semibold text-slate-800">${escapeHtml(item.personName)}</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-slate-700">${escapeHtml(item.phoneNumber)}</td>
-              <td class="py-3.5 px-4">${fileBadgesHtml}</td>
-              <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-500">${escapeHtml(formatDateTime(item.submittedAt))}</td>
-              <td class="py-3.5 px-4 text-right whitespace-nowrap no-print">
-                <div class="inline-flex items-center gap-1.5">
-                  ${
-                    files.length
-                      ? `<button
-                    type="button"
-                    onclick="printSubmissionFilesById('${escapeAttr(item.id)}')"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer"
-                  >
-                    Print
-                  </button>`
-                      : ''
-                  }
-                  <button
-                    type="button"
-                    onclick="shareSubmissionById('${escapeAttr(item.id)}')"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition cursor-pointer"
-                  >
-                    WhatsApp
-                  </button>
-                  <button
-                    type="button"
-                    onclick="confirmDeleteSubmission('${escapeAttr(item.id)}', '${escapeAttr(item.shopNumber)}')"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer"
-                  >
-                    Delete
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join('');
+      document.getElementById('adminEmptyState').classList.toggle('hidden', rows.length > 0);
+      tbody.innerHTML = rows.map((item) => {
+        const files = normalizeAadhaarFiles(item);
+        return `
+          <tr>
+            <td class="py-3.5 px-4 font-bold">${escapeHtml(item.shopNumber)}</td>
+            <td class="py-3.5 px-4">${escapeHtml(item.personName)}</td>
+            <td class="py-3.5 px-4">${escapeHtml(item.phoneNumber)}</td>
+            <td class="py-3.5 px-4">${files.map((file, i) => {
+              const viewUrl = getFileViewUrl(file);
+              if (/^https?:\/\//i.test(viewUrl)) {
+                return `<a href="${escapeAttr(viewUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 underline mr-1">${escapeHtml(file.name)}</a>`;
+              }
+              return `<button type="button" onclick="openFilePreviewModal('${escapeAttr(item.id)}', ${i})" class="px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 mr-1 cursor-pointer">${escapeHtml(file.name)}</button>`;
+            }).join('') || 'No file'}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(formatDateTime(item.submittedAt))}</td>
+            <td class="py-3.5 px-4 text-right no-print">
+              <button type="button" onclick="confirmDeleteSubmission('${escapeAttr(item.id)}', '${escapeAttr(item.shopNumber)}')" class="px-2.5 py-1 rounded text-xs font-semibold bg-rose-50 text-rose-700 cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    async function shareSubmissionById(submissionId) {
-      const record = getSubmissions().find((s) => s.id === submissionId);
-      if (!record) {
-        showToast('Submission not found.', 'error');
-        return;
-      }
-      await openShareModalForSubmission(record);
-    }
-
-    /**
-     * Delete single submission or clear all records
-     */
-    function confirmDeleteSubmission(submissionId, shopNumber) {
-      openConfirmModal(
-        'Delete Submission?',
-        `Are you sure you want to delete the record for Shop "${shopNumber}"? This action cannot be undone.`,
-        'Delete',
-        () => {
-          const updated = getSubmissions().filter((item) => item.id !== submissionId);
-          if (saveSubmissions(updated)) {
-            if (latestReceiptSubmission && latestReceiptSubmission.id === submissionId) {
-              resetForm(true);
-            }
-            renderSubmittedTillNowList();
-            renderAdminDashboard();
-            showToast(`Deleted entry for Shop ${shopNumber}.`, 'info');
+    function confirmDeleteSubmission(id, shopNo) {
+      openConfirmModal('Delete Submission?', `Delete record for Shop "${shopNo}" from Google Sheet?`, async () => {
+        const current = getSubmissions();
+        const target = current.find((x) => x.id === id);
+        if (target) {
+          try {
+            await deleteSubmissionOnServer(target);
+          } catch (err) {
+            showToast(`Server delete failed: ${err.message}`, 'error');
+            return;
           }
         }
-      );
+        await loadSubmissionsFromServer();
+        renderSubmittedTillNowList();
+        renderAdminDashboard();
+        showToast(`Deleted Shop ${shopNo}.`, 'info');
+      });
     }
 
     function openClearAllModal() {
-      const count = getSubmissions().length;
-      if (count === 0) {
-        showToast('There are no records to clear.', 'info');
-        return;
-      }
-      openConfirmModal(
-        'Clear All Records?',
-        `This will permanently remove all ${count} shop submission(s) from this browser. Consider exporting CSV/Excel first.`,
-        'Clear All',
-        () => {
-          if (saveSubmissions([])) {
-            resetForm(true);
-            renderSubmittedTillNowList();
-            renderAdminDashboard();
-            showToast('All submission records cleared.', 'info');
-          }
-        }
-      );
+      openConfirmModal('Clear Local Cache?', 'Clear cached records in this browser (Google Sheet remains untouched)?', () => {
+        saveSubmissions([]);
+        renderSubmittedTillNowList();
+        renderAdminDashboard();
+      });
     }
 
-    function openConfirmModal(title, message, proceedLabel, onProceed) {
+    function openConfirmModal(title, msg, onProceed) {
       pendingConfirmCallback = onProceed;
       document.getElementById('confirmModalTitle').textContent = title;
-      document.getElementById('confirmModalMessage').textContent = message;
-      document.getElementById('confirmModalProceedBtn').textContent = proceedLabel || 'Confirm';
+      document.getElementById('confirmModalMessage').textContent = msg;
       document.getElementById('confirmActionModal').classList.remove('hidden');
     }
 
@@ -2553,467 +996,98 @@
       document.getElementById('confirmActionModal').classList.add('hidden');
     }
 
-    document.getElementById('confirmModalProceedBtn').addEventListener('click', () => {
+    document.getElementById('confirmModalProceedBtn').addEventListener('click', async () => {
       const fn = pendingConfirmCallback;
       closeConfirmModal();
-      if (typeof fn === 'function') {
-        fn();
-      }
+      if (typeof fn === 'function') await fn();
     });
 
-    /**
-     * Multi-File Aadhaar Preview Modal Handlers
-     */
-    function openFilePreviewModal(submissionId, fileIndex = 0) {
-      const record = getSubmissions().find((s) => s.id === submissionId);
-      if (!record) {
-        showToast('Record not found.', 'error');
-        return;
-      }
-      const files = normalizeAadhaarFiles(record);
-      if (!files.length) {
-        showToast('No Aadhaar files attached to this record.', 'info');
-        return;
-      }
-
-      activePreviewSubmission = record;
-      activePreviewFileIndex = Math.max(0, Math.min(fileIndex, files.length - 1));
-
-      renderPreviewSwitcher(files);
-      renderActivePreviewFile(files[activePreviewFileIndex], record);
+    function openFilePreviewModal(submissionId, idx = 0) {
+      const rec = getSubmissions().find((s) => s.id === submissionId);
+      const files = normalizeAadhaarFiles(rec);
+      if (!rec || !files.length) return;
+      activePreviewSubmission = rec;
+      activePreviewFileIndex = idx;
+      const f = files[idx];
+      const viewUrl = getFileViewUrl(f);
+      document.getElementById('filePreviewTitle').textContent = f.name;
+      document.getElementById('filePreviewMeta').textContent = `Shop ${rec.shopNumber} • ${rec.personName}`;
+      document.getElementById('filePreviewBody').innerHTML = (f.type || '').includes('pdf')
+        ? `<iframe src="${escapeAttr(viewUrl)}" class="w-full h-[60vh] bg-white"></iframe>`
+        : `<img src="${escapeAttr(viewUrl)}" alt="${escapeAttr(f.name)}" class="max-h-[62vh] object-contain" />`;
       document.getElementById('filePreviewModal').classList.remove('hidden');
     }
 
-    function renderPreviewSwitcher(files) {
-      const switcher = document.getElementById('filePreviewSwitcher');
-      if (!switcher) return;
-
-      if (files.length <= 1) {
-        switcher.classList.add('hidden');
-        switcher.innerHTML = '';
-        return;
-      }
-
-      switcher.classList.remove('hidden');
-      switcher.innerHTML = files
-        .map((f, idx) => {
-          const isActive = idx === activePreviewFileIndex;
-          return `
-            <button
-              type="button"
-              onclick="selectPreviewFileIndex(${idx})"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
-                isActive
-                  ? 'bg-indigo-600 text-white shadow-2xs'
-                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-              }"
-            >
-              ${idx + 1}. ${escapeHtml(f.name)}
-            </button>
-          `;
-        })
-        .join('');
-    }
-
-    function selectPreviewFileIndex(idx) {
-      if (!activePreviewSubmission) return;
-      const files = normalizeAadhaarFiles(activePreviewSubmission);
-      if (idx < 0 || idx >= files.length) return;
-      activePreviewFileIndex = idx;
-      renderPreviewSwitcher(files);
-      renderActivePreviewFile(files[idx], activePreviewSubmission);
-    }
-
-    function renderActivePreviewFile(file, record) {
-      const titleEl = document.getElementById('filePreviewTitle');
-      const metaEl = document.getElementById('filePreviewMeta');
-      const bodyEl = document.getElementById('filePreviewBody');
-
-      titleEl.textContent = file.name || 'Aadhaar File';
-      metaEl.textContent = `Shop ${record.shopNumber} • ${record.personName} • ${formatFileSize(file.size)}`;
-
-      const isPdf = (file.type && file.type.includes('pdf')) || /\.pdf$/i.test(file.name || '');
-      if (isPdf) {
-        bodyEl.innerHTML = `
-          <iframe
-            src="${escapeAttr(file.dataUrl)}"
-            title="${escapeAttr(file.name)}"
-            class="w-full h-[60vh] rounded-xl border border-slate-200 bg-white"
-          ></iframe>
-        `;
-      } else {
-        bodyEl.innerHTML = `
-          <img
-            src="${escapeAttr(file.dataUrl)}"
-            alt="${escapeAttr(file.name)}"
-            class="max-w-full max-h-[62vh] w-auto h-auto rounded-xl shadow-sm border border-slate-200 bg-white object-contain"
-          />
-        `;
-      }
-    }
-
     function downloadPreviewedFile() {
-      if (!activePreviewSubmission) return;
       const files = normalizeAadhaarFiles(activePreviewSubmission);
-      const file = files[activePreviewFileIndex];
-      if (!file || !file.dataUrl) return;
-      triggerDataUrlDownload(file.dataUrl, file.name || 'aadhaar-file');
-      showToast(`Downloaded ${file.name}.`, 'success');
+      if (files[activePreviewFileIndex]) triggerDataUrlDownload(getFileViewUrl(files[activePreviewFileIndex]), files[activePreviewFileIndex].name);
     }
 
-    /**
-     * Print a specific Aadhaar file (image or PDF) reliably using a dedicated print frame/window or in-page print view
-     */
-    function printAadhaarFile(file, record = null) {
-      if (!file || !file.dataUrl) {
-        showToast('No file content available to print.', 'error');
-        return;
-      }
+    function printPreviewedFile() { window.print(); }
+    function closeFilePreviewModal() { document.getElementById('filePreviewModal').classList.add('hidden'); }
 
-      const safeTitle = escapeHtml(file.name || 'Submitted File');
-      const safeMeta = record
-        ? escapeHtml(`Shop No: ${record.shopNumber || '—'} • Name: ${record.personName || '—'} • Phone: ${record.phoneNumber || '—'}`)
-        : '';
-      const isPdf = (file.type && file.type.includes('pdf')) || /\.pdf$/i.test(file.name || '');
-
-      const contentHtml = `
-        <div style="padding:12px 16px;border-bottom:1px solid #cbd5e1;margin-bottom:12px;">
-          <div style="font-weight:700;font-size:15px;">${safeTitle}</div>
-          ${safeMeta ? `<div style="font-size:12px;color:#334155;margin-top:4px;">${safeMeta}</div>` : ''}
-        </div>
-        ${
-          isPdf
-            ? `<iframe src="${escapeAttr(file.dataUrl)}" title="${safeTitle}" style="width:100%;height:82vh;border:none;"></iframe>`
-            : `<div style="text-align:center;padding:8px;"><img id="printTargetImg" src="${escapeAttr(file.dataUrl)}" alt="${safeTitle}" style="max-width:100%;max-height:82vh;object-fit:contain;" /></div>`
-        }
-      `;
-
-      // Try a clean popup print window first (avoids sandboxed iframe print quirks when allowed)
-      try {
-        const printWin = window.open('', '_blank', 'width=900,height=700');
-        if (printWin && !printWin.closed) {
-          printWin.document.open();
-          printWin.document.write(`
-            <!DOCTYPE html>
-            <html>
-              <head>
-                <meta charset="UTF-8" />
-                <title>${safeTitle}</title>
-                <style>
-                  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #fff; color: #0f172a; }
-                  @media print { img, iframe { page-break-inside: avoid; } }
-                </style>
-              </head>
-              <body>
-                ${contentHtml}
-                <script>
-                  (function () {
-                    function triggerPrint() {
-                      try { window.focus(); window.print(); } catch (e) {}
-                    }
-                    var img = document.getElementById('printTargetImg');
-                    if (img && !img.complete) {
-                      img.addEventListener('load', function () { setTimeout(triggerPrint, 120); }, { once: true });
-                      img.addEventListener('error', function () { setTimeout(triggerPrint, 120); }, { once: true });
-                    } else {
-                      setTimeout(triggerPrint, 150);
-                    }
-                  })();
-                <\/script>
-              </body>
-            </html>
-          `);
-          printWin.document.close();
-          return;
-        }
-      } catch (popupErr) {
-        console.warn('Popup print window unavailable, using in-page print view:', popupErr);
-      }
-
-      const overlay = document.getElementById('aadhaarPrintOverlay');
-      if (!overlay) {
-        try {
-          window.print();
-        } catch (err) {
-          console.error('Print failed:', err);
-          showToast('Unable to open print dialog in this browser.', 'error');
-        }
-        return;
-      }
-
-      overlay.innerHTML = contentHtml;
-
-      let cleaned = false;
-      let fallbackTimer = null;
-
-      const cleanupOverlay = () => {
-        if (cleaned) return;
-        cleaned = true;
-        if (fallbackTimer) {
-          clearTimeout(fallbackTimer);
-          fallbackTimer = null;
-        }
-        document.body.classList.remove('printing-aadhaar-file');
-        overlay.innerHTML = '';
-        window.removeEventListener('afterprint', cleanupOverlay);
-      };
-
-      window.addEventListener('afterprint', cleanupOverlay);
-      document.body.classList.add('printing-aadhaar-file');
-
-      const invokePrint = () => {
-        try {
-          window.focus();
-          window.print();
-        } catch (err) {
-          console.error('Print failed:', err);
-          cleanupOverlay();
-          showToast('Unable to open print dialog in this browser view.', 'error');
-          return;
-        }
-        fallbackTimer = setTimeout(cleanupOverlay, 5000);
-      };
-
-      const imgEl = document.getElementById('printTargetImg');
-      if (imgEl && !imgEl.complete) {
-        imgEl.addEventListener('load', () => setTimeout(invokePrint, 120), { once: true });
-        imgEl.addEventListener('error', () => setTimeout(invokePrint, 120), { once: true });
-      } else {
-        setTimeout(invokePrint, 150);
-      }
-    }
-
-    function printPreviewedFile() {
-      if (!activePreviewSubmission) return;
-      const files = normalizeAadhaarFiles(activePreviewSubmission);
-      const file = files[activePreviewFileIndex];
-      if (!file) return;
-      printAadhaarFile(file, activePreviewSubmission);
-    }
-
-    function printSubmissionFilesById(submissionId) {
-      const record = getSubmissions().find((s) => s.id === submissionId);
-      if (!record) {
-        showToast('Submission not found.', 'error');
-        return;
-      }
-      const files = normalizeAadhaarFiles(record);
-      if (!files.length) {
-        showToast('No Aadhaar files attached to this submission.', 'info');
-        return;
-      }
-      printAadhaarFile(files[0], record);
-    }
-
-    function closeFilePreviewModal() {
-      document.getElementById('filePreviewModal').classList.add('hidden');
-      document.getElementById('filePreviewBody').innerHTML = '';
-      activePreviewSubmission = null;
-      activePreviewFileIndex = 0;
-    }
-
-    /**
-     * Export Submissions as CSV, Excel (.xls), or Print/PDF
-     */
     function exportAsCSV() {
       const rows = getFilteredAdminSubmissions();
-      if (!rows.length) {
-        showToast('No records to export.', 'info');
-        return;
-      }
-
-      const headers = ['Receipt ID', 'Shop Number', 'Person Name', 'Phone Number', 'Aadhaar Files', 'Submitted At'];
-      const csvLines = [
-        headers.map(escapeCsvCell).join(','),
-        ...rows.map((r) => {
-          const files = normalizeAadhaarFiles(r).map((f) => f.name).join('; ');
-          return [
-            r.receiptId || '',
-            r.shopNumber || '',
-            r.personName || '',
-            r.phoneNumber || '',
-            files,
-            formatDateTime(r.submittedAt),
-          ]
-            .map(escapeCsvCell)
-            .join(',');
-        }),
-      ];
-
-      const blob = new Blob([csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      triggerUrlDownload(url, `ramavaram-site-submissions-${todayStamp()}.csv`);
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-      showToast(`Exported ${rows.length} record(s) as CSV.`, 'success');
+      const lines = [['Receipt ID', 'Shop No', 'Name', 'Phone', 'Drive Links', 'Submitted At'].join(','), ...rows.map((r) => {
+        const links = normalizeAadhaarFiles(r).map(getFileViewUrl).join('; ');
+        return [r.receiptId, r.shopNumber, r.personName, r.phoneNumber, links, formatDateTime(r.submittedAt)].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+      })];
+      const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv' }));
+      triggerDataUrlDownload(url, `ramavaram-submissions-${new Date().toISOString().slice(0, 10)}.csv`);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
-    function exportAsExcel() {
-      const rows = getFilteredAdminSubmissions();
-      if (!rows.length) {
-        showToast('No records to export.', 'info');
-        return;
-      }
+    function exportAsExcel() { exportAsCSV(); }
+    function exportAsPDF() { window.print(); }
 
-      const tableRowsHtml = rows
-        .map((r) => {
-          const files = normalizeAadhaarFiles(r).map((f) => f.name).join(', ');
-          return `
-            <tr>
-              <td>${escapeHtml(r.receiptId || '')}</td>
-              <td>${escapeHtml(r.shopNumber || '')}</td>
-              <td>${escapeHtml(r.personName || '')}</td>
-              <td>${escapeHtml(r.phoneNumber || '')}</td>
-              <td>${escapeHtml(files)}</td>
-              <td>${escapeHtml(formatDateTime(r.submittedAt))}</td>
-            </tr>
-          `;
-        })
-        .join('');
-
-      const htmlDoc = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
-        <head><meta charset="UTF-8" /></head>
-        <body>
-          <table border="1">
-            <thead>
-              <tr>
-                <th>Receipt ID</th>
-                <th>Shop Number</th>
-                <th>Person Name</th>
-                <th>Phone Number</th>
-                <th>Aadhaar Files</th>
-                <th>Submitted At</th>
-              </tr>
-            </thead>
-            <tbody>${tableRowsHtml}</tbody>
-          </table>
-        </body>
-        </html>
-      `;
-
-      const blob = new Blob([htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      triggerUrlDownload(url, `ramavaram-site-submissions-${todayStamp()}.xls`);
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-      showToast(`Exported ${rows.length} record(s) for Excel.`, 'success');
+    function triggerDataUrlDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
 
-    function exportAsPDF() {
-      window.print();
+    function showFieldError(inputId, errId, msg) {
+      document.getElementById(inputId).classList.add('field-input-error');
+      const el = document.getElementById(errId);
+      el.textContent = msg;
+      el.classList.remove('hidden');
     }
 
-    /**
-     * Download Helpers
-     */
-    function triggerDataUrlDownload(dataUrl, filename) {
-      const link = document.createElement('a');
-      link.href = dataUrl;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    function clearFieldError(inputId, errId) {
+      document.getElementById(inputId).classList.remove('field-input-error');
+      const el = document.getElementById(errId);
+      el.textContent = '';
+      el.classList.add('hidden');
     }
 
-    function triggerUrlDownload(url, filename) {
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    /**
-     * Form Error & Toast Helpers
-     */
-    function showFieldError(inputId, errorId, message) {
-      const input = document.getElementById(inputId);
-      const errEl = document.getElementById(errorId);
-      if (input) input.classList.add('field-input-error');
-      if (errEl) {
-        errEl.textContent = message;
-        errEl.classList.remove('hidden');
-      }
-    }
-
-    function clearFieldError(inputId, errorId) {
-      const input = document.getElementById(inputId);
-      const errEl = document.getElementById(errorId);
-      if (input) input.classList.remove('field-input-error');
-      if (errEl) {
-        errEl.textContent = '';
-        errEl.classList.add('hidden');
-      }
-    }
-
-    function showToast(message, type = 'info') {
+    function showToast(msg, type = 'info') {
       const container = document.getElementById('toastContainer');
-      if (!container) return;
-
-      const styleMap = {
-        success: 'bg-emerald-900 text-white border-emerald-700',
-        error: 'bg-rose-900 text-white border-rose-700',
-        info: 'bg-slate-900 text-white border-slate-700',
-      };
-
-      const toast = document.createElement('div');
-      toast.className = `toast-enter pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium whitespace-normal break-words leading-relaxed shadow-lg ${styleMap[type] || styleMap.info}`;
-      toast.setAttribute('role', 'status');
-      toast.textContent = message;
-
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.2s ease';
-        setTimeout(() => toast.remove(), 220);
-      }, 3200);
+      const div = document.createElement('div');
+      div.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-lg ${type === 'error' ? 'bg-rose-900' : type === 'success' ? 'bg-emerald-900' : 'bg-slate-900'}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 3200);
     }
 
-    /**
-     * Formatting & Escaping Helpers
-     */
-    function formatDateTime(isoStr) {
-      if (!isoStr) return '';
-      const d = new Date(isoStr);
-      if (Number.isNaN(d.getTime())) return String(isoStr);
-      return d.toLocaleString(undefined, {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
+    function formatDateTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleString();
     }
 
-    function formatFileSize(bytes) {
-      const n = Number(bytes) || 0;
-      if (n < 1024) return `${n} B`;
-      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    function formatFileSize(b) {
+      const n = Number(b) || 0;
+      return n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`;
     }
 
-    function todayStamp() {
-      return new Date().toISOString().slice(0, 10);
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str);
-    }
-
-    function escapeCsvCell(val) {
-      const s = String(val ?? '').replace(/"/g, '""');
-      return `"${s}"`;
-    }
+    function escapeAttr(s) { return escapeHtml(s); }
   </script>
 </body>
 </html>
