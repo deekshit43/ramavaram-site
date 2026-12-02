@@ -301,7 +301,6 @@
             <div>
               <h2 class="text-lg sm:text-xl font-bold text-slate-900">Submissions Management</h2>
               <p class="telugu text-xs sm:text-sm text-slate-500 mt-0.5">సమర్పించిన దుకాణ వివరాల నిర్వహణ మరియు ఎగుమతి</p>
-              <p id="adminUserEmailLabel" class="text-xs text-indigo-700 font-medium mt-1"></p>
             </div>
             <div class="no-print flex flex-wrap items-center gap-2">
               <button type="button" onclick="refreshSubmissionsFromServer(true)" class="btn-secondary text-xs sm:text-sm cursor-pointer">Sync Server</button>
@@ -480,22 +479,10 @@
         updateConnectionBadge('Supabase Connected', 'emerald');
         document.getElementById('storageModeFooterLabel').textContent = 'Saved securely on Supabase Cloud';
 
-        supabaseClient.auth.getSession().then(async ({ data }) => {
-          currentAdminUser = data?.session?.user || null;
-          setAdminUnlockedUI(Boolean(currentAdminUser));
-          if (currentAdminUser) {
-            await refreshSubmissionsFromServer(false);
-          }
-        });
-
-        supabaseClient.auth.onAuthStateChange(async (_event, session) => {
-          const prevUserId = currentAdminUser?.id || null;
-          currentAdminUser = session?.user || null;
-          setAdminUnlockedUI(Boolean(currentAdminUser));
-          if ((currentAdminUser?.id || null) !== prevUserId) {
-            await refreshSubmissionsFromServer(false);
-          }
-        });
+        // Start locked on page load so switching or opening never leaks an active session
+        supabaseClient.auth.signOut().catch(() => {});
+        currentAdminUser = null;
+        setAdminUnlockedUI(false);
       } else {
         isSupabaseConfigured = false;
         updateConnectionBadge('Setup Needed', 'amber');
@@ -690,17 +677,32 @@
       `).join('');
     }
 
-    function switchTab(tab) {
-      const isAdmin = tab === 'admin';
-      document.getElementById('submitView').classList.toggle('hidden', isAdmin);
-      document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
-      document.getElementById('tabSubmitBtn').classList.toggle('tab-pill-active', !isAdmin);
-      document.getElementById('tabAdminBtn').classList.toggle('tab-pill-active', isAdmin);
-      if (isAdmin) {
-        setAdminUnlockedUI(Boolean(currentAdminUser));
-        if (currentAdminUser) refreshSubmissionsFromServer(false);
-      } else {
-        refreshSubmissionsFromServer(false);
+    let isSwitchingTabs = false;
+
+    async function switchTab(tab) {
+      if (isSwitchingTabs) return;
+      isSwitchingTabs = true;
+      try {
+        // Auto-logout whenever switching between Submit Entry and Admin Dashboard
+        if (currentAdminUser) {
+          if (isSupabaseConfigured && supabaseClient) {
+            try {
+              await supabaseClient.auth.signOut();
+            } catch (_) {}
+          }
+          currentAdminUser = null;
+        }
+        setAdminUnlockedUI(false);
+
+        const isAdmin = tab === 'admin';
+        document.getElementById('submitView').classList.toggle('hidden', isAdmin);
+        document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
+        document.getElementById('tabSubmitBtn').classList.toggle('tab-pill-active', !isAdmin);
+        document.getElementById('tabAdminBtn').classList.toggle('tab-pill-active', isAdmin);
+
+        await refreshSubmissionsFromServer(false);
+      } finally {
+        isSwitchingTabs = false;
       }
     }
 
@@ -708,10 +710,7 @@
       const isUnlocked = Boolean(unlocked);
       document.getElementById('adminLockScreen').classList.toggle('hidden', isUnlocked);
       document.getElementById('adminDashboardContent').classList.toggle('hidden', !isUnlocked);
-      const emailEl = document.getElementById('adminUserEmailLabel');
-      if (emailEl) {
-        emailEl.textContent = currentAdminUser?.email ? `Signed in as ${currentAdminUser.email}` : '';
-      }
+
     }
 
     function sanitizeFilename(name) {
