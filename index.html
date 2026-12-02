@@ -1,11 +1,10 @@
-<!DOCTYPE html>
+html_code = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ramavaram site | రామవరం సైట్</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (window.tailwind) {
@@ -22,7 +21,9 @@
     }
   </script>
 
-  <!-- Google Fonts: Inter & Noto Sans Telugu -->
+  <!-- Supabase JS v2 SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -53,70 +54,42 @@
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid #e2e8f0;
     }
-    .app-container {
-      width: 100%; max-width: 72rem;
-      margin-left: auto; margin-right: auto;
-      padding-left: 1rem; padding-right: 1rem;
-    }
-    .card-panel {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
+    .app-container { width: 100%; max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+    .card-panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
     .field-input {
       width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem;
       padding: 0.65rem 0.875rem; font-size: 0.95rem; color: #0f172a; background: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .field-input:focus {
-      outline: none; border-color: #4f46e5;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
-    }
-    .field-input-error {
-      border-color: #f43f5e !important;
-      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important;
-    }
+    .field-input:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .field-input-error { border-color: #f43f5e !important; box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12) !important; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
       background: #4f46e5; color: #ffffff; font-weight: 600; border: none;
       border-radius: 0.75rem; padding: 0.7rem 1.25rem; cursor: pointer;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
     }
-    .btn-primary:hover:not(:disabled) { background: #4338ca; }
-    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
       background: #ffffff; color: #334155; font-weight: 600; border: 1px solid #cbd5e1;
       border-radius: 0.75rem; padding: 0.65rem 1.1rem; cursor: pointer;
-      transition: background-color 0.15s ease;
     }
-    .btn-secondary:hover { background: #f8fafc; }
     .btn-whatsapp {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       background: #059669; color: #ffffff; font-weight: 600; border: none;
       border-radius: 0.75rem; padding: 0.65rem 1.1rem; cursor: pointer;
-      transition: background-color 0.15s ease;
     }
-    .btn-whatsapp:hover { background: #047857; }
     .tab-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
       padding: 0.55rem 0.95rem; border-radius: 0.65rem; font-size: 0.875rem; font-weight: 600;
       border: none; cursor: pointer; background: transparent; color: #475569;
-      transition: all 0.15s ease;
     }
-    .tab-pill-active {
-      background: #ffffff; color: #4f46e5;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
+    .tab-pill-active { background: #ffffff; color: #4f46e5; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
     .dropzone-box {
       border: 2px dashed #cbd5e1; border-radius: 0.875rem; background: #f8fafc;
-      padding: 1.35rem; text-align: center; cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      padding: 1.25rem; text-align: center; cursor: pointer;
     }
-    .dropzone-box:hover, .dropzone-box.drag-over {
-      border-color: #4f46e5; background: #eef2ff;
-    }
+    .dropzone-box:hover, .dropzone-box.drag-over { border-color: #4f46e5; background: #eef2ff; }
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center;
@@ -140,7 +113,6 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
   <div class="app-shell min-h-screen flex flex-col">
-    <!-- Sticky Header -->
     <header class="app-header no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
       <div class="app-container max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div class="flex items-center gap-3 min-w-0">
@@ -155,204 +127,107 @@
               <span class="telugu text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-2 py-0.5 rounded-full">
                 రామవరం సైట్
               </span>
+              <span id="connectionStatusPill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                Connecting...
+              </span>
             </div>
           </div>
         </div>
 
         <nav aria-label="Primary Navigation" class="grid grid-cols-2 sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80 w-full sm:w-auto shrink-0">
-          <button
-            id="tabSubmitBtn"
-            type="button"
-            onclick="switchTab('submit')"
-            class="tab-pill tab-pill-active w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-          >
+          <button id="tabSubmitBtn" type="button" onclick="switchTab('submit')" class="tab-pill tab-pill-active w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 bg-white text-indigo-600 shadow-xs cursor-pointer">
             <span>Submit Entry</span>
           </button>
-          <button
-            id="tabAdminBtn"
-            type="button"
-            onclick="switchTab('admin')"
-            class="tab-pill w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-          >
+          <button id="tabAdminBtn" type="button" onclick="switchTab('admin')" class="tab-pill w-full sm:w-auto px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
             <span>Admin Dashboard</span>
           </button>
         </nav>
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="app-container max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1 min-w-0">
-      <!-- Submit View -->
+      <!-- Setup Warning Banner (shown only if Supabase credentials are not configured yet) -->
+      <div id="supabaseSetupBanner" class="hidden mb-6 card-panel border-amber-300 bg-amber-50/90 p-4 sm:p-5 text-xs sm:text-sm text-amber-950 space-y-1.5">
+        <p class="font-bold">Supabase Configuration Required</p>
+        <p>Open <code>index.html</code> and paste your <strong>SUPABASE_URL</strong> and <strong>SUPABASE_ANON_KEY</strong> in the <code>SUPABASE_CONFIG</code> section at the top of the script. Until configured, the app runs in temporary browser fallback mode.</p>
+      </div>
+
       <section id="submitView" aria-labelledby="formHeading" class="space-y-6">
-        <!-- Thank You Banner (Shown after submission) -->
-        <div
-          id="submissionThankYouCard"
-          role="status"
-          aria-live="polite"
-          class="hidden card-panel bg-gradient-to-br from-emerald-50 via-white to-indigo-50/50 rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden"
-        >
+        <div id="submissionThankYouCard" role="status" aria-live="polite" class="hidden card-panel bg-gradient-to-br from-emerald-50 via-white to-indigo-50/50 rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden">
           <div class="p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2 flex-wrap">
                 <h3 id="thankYouEnHeading" class="text-base sm:text-lg font-extrabold text-emerald-950">Thank you!</h3>
                 <span id="thankYouReceiptBadge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200">—</span>
               </div>
-              <p id="thankYouEnMessage" class="text-xs sm:text-sm font-semibold text-slate-800">
-                Thank you for sharing your Aadhaar details to the Union Office.
-              </p>
+              <p id="thankYouEnMessage" class="text-xs sm:text-sm font-semibold text-slate-800">Thank you for sharing your Aadhaar details to the Union Office.</p>
               <p id="thankYouTeHeading" class="telugu text-sm sm:text-base font-bold text-emerald-900">ధన్యవాదాలు!</p>
-              <p id="thankYouTeMessage" class="telugu text-xs sm:text-sm font-semibold text-slate-700">
-                యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.
-              </p>
+              <p id="thankYouTeMessage" class="telugu text-xs sm:text-sm font-semibold text-slate-700">యూనియన్ ఆఫీస్‌కు మీ ఆధార్ వివరాలను పంచుకున్నందుకు ధన్యవాదాలు.</p>
               <p id="thankYouMetaLine" class="text-[11px] sm:text-xs text-slate-500 pt-0.5"></p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onclick="shareLatestThankYouReceipt()"
-                class="btn-whatsapp rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer"
-              >
-                Share Receipt on WhatsApp
-              </button>
-              <button
-                type="button"
-                onclick="downloadLatestThankYouPng()"
-                class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer"
-              >
-                Download Receipt PNG
-              </button>
-              <button
-                type="button"
-                onclick="dismissThankYouCard()"
-                class="rounded-xl border border-slate-200 bg-white/80 hover:bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-xs sm:text-sm cursor-pointer"
-              >
-                Dismiss
-              </button>
+              <button type="button" onclick="shareLatestThankYouReceipt()" class="btn-whatsapp rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Share Receipt on WhatsApp</button>
+              <button type="button" onclick="downloadLatestThankYouPng()" class="btn-secondary rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Download Receipt PNG</button>
+              <button type="button" onclick="dismissThankYouCard()" class="rounded-xl border border-slate-200 bg-white/80 hover:bg-slate-100 text-slate-600 font-semibold px-3 py-2 text-xs sm:text-sm cursor-pointer">Dismiss</button>
             </div>
           </div>
         </div>
 
-        <!-- Aadhaar Submission Form Card -->
         <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/40">
-            <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">
-              Aadhaar Submission for RAMAVARM SITE Registration
-            </h2>
+            <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900">Aadhaar Submission for RAMAVARAM SITE Registration</h2>
             <p class="telugu text-sm text-slate-600 mt-0.5">రామవరం సైట్ రిజిస్ట్రేషన్ కోసం ఆధార్ సమర్పణ</p>
           </div>
 
           <form id="shopSubmissionForm" onsubmit="handleFormSubmit(event)" novalidate class="p-4 sm:p-6 space-y-5">
-            <!-- Shop No -->
             <div>
               <label for="shopNumber" class="block text-sm font-semibold text-slate-800">
                 Shop No <span class="text-rose-600">*</span>
                 <span class="telugu font-normal text-slate-500 ml-1">(ప్రస్తుత షాప్ నెంబర్)</span>
               </label>
-              <input
-                id="shopNumber"
-                name="shopNumber"
-                type="text"
-                required
-                placeholder="e.g., SH-104 or 12-B"
-                class="field-input mt-1.5"
-              />
+              <input id="shopNumber" name="shopNumber" type="text" required placeholder="e.g., SH-104 or 12-B" class="field-input mt-1.5" />
               <p id="shopNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
-            <!-- Name -->
             <div>
               <label for="personName" class="block text-sm font-semibold text-slate-800">
                 Name <span class="text-rose-600">*</span>
                 <span class="telugu font-normal text-slate-500 ml-1">(రిజిస్ట్రేషన్ చేయాలి అనుకుంటున్నా వారి పేరు)</span>
               </label>
-              <input
-                id="personName"
-                name="personName"
-                type="text"
-                required
-                placeholder="Enter full name / పూర్తి పేరు నమోదు చేయండి"
-                class="field-input mt-1.5"
-              />
+              <input id="personName" name="personName" type="text" required placeholder="Enter full name / పూర్తి పేరు నమోదు చేయండి" class="field-input mt-1.5" />
               <p id="personNameError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
-            <!-- Phone -->
             <div>
               <label for="phoneNumber" class="block text-sm font-semibold text-slate-800">
                 Phone <span class="text-rose-600">*</span>
                 <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కు లింకు అయిన ఫోన్ నెంబర్)</span>
               </label>
-              <input
-                id="phoneNumber"
-                name="phoneNumber"
-                type="tel"
-                required
-                inputmode="numeric"
-                placeholder="10-digit mobile number (e.g., 9876543210)"
-                class="field-input mt-1.5"
-              />
+              <input id="phoneNumber" name="phoneNumber" type="tel" required inputmode="numeric" placeholder="10-digit mobile number (e.g., 9876543210)" class="field-input mt-1.5" />
               <p id="phoneNumberError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
-            <!-- Aadhaar Card Upload -->
             <div>
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <label for="aadhaarFile" class="block text-sm font-semibold text-slate-800">
                   Aadhaar Card Upload <span class="text-rose-600">*</span>
                   <span class="telugu font-normal text-slate-500 ml-1">(ఆధార్ కార్డ్ అప్‌లోడ్)</span>
                 </label>
-                <span class="text-[11px] font-medium text-slate-500">JPG, PNG, WEBP, PDF • Max 5 MB/file • 12 MB total</span>
+                <span class="text-[11px] font-medium text-slate-500">JPG, PNG, WEBP, PDF • Max 5 MB/file</span>
               </div>
 
-              <div
-                id="dropZone"
-                onclick="triggerFilePicker()"
-                ondragover="handleDragOver(event)"
-                ondragleave="handleDragLeave(event)"
-                ondrop="handleFileDrop(event)"
-                class="dropzone-box mt-1.5"
-              >
-                <!-- Note: 'required' omitted intentionally because custom validation checks selectedAadhaarFiles -->
-                <input
-                  id="aadhaarFile"
-                  name="aadhaarFile"
-                  type="file"
-                  multiple
-                  accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
-                  onchange="handleFileInputChange(event)"
-                  class="sr-only"
-                />
-
-                <div id="uploadPrompt" class="space-y-1.5 py-2">
-                  <div class="mx-auto w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mb-1">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                    </svg>
-                  </div>
-                  <p class="text-sm font-semibold text-slate-700">
-                    <span class="text-indigo-600 underline">Click to choose files</span> or drag and drop multiple files
-                  </p>
+              <div id="dropZone" onclick="triggerFilePicker()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)" class="dropzone-box mt-1.5">
+                <input id="aadhaarFile" name="aadhaarFile" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" onchange="handleFileInputChange(event)" class="sr-only" />
+                <div id="uploadPrompt" class="space-y-1.5">
+                  <p class="text-sm font-semibold text-slate-700"><span class="text-indigo-600 underline">Click to choose files</span> or drag and drop multiple files</p>
                   <p class="telugu text-xs text-slate-500">ఒకటి లేదా అంతకంటే ఎక్కువ ఫైళ్లను ఎంచుకోండి లేదా లాగండి</p>
                 </div>
-
                 <div id="selectedFilesContainer" onclick="event.stopPropagation()" class="hidden text-left space-y-2.5">
                   <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-slate-200/80">
                     <span id="selectedFilesSummary" class="text-xs font-semibold text-slate-700"></span>
                     <div class="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onclick="triggerFilePicker()"
-                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 cursor-pointer"
-                      >
-                        + Add More
-                      </button>
-                      <button
-                        type="button"
-                        onclick="clearSelectedFiles()"
-                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 cursor-pointer"
-                      >
-                        Clear All
-                      </button>
+                      <button type="button" onclick="triggerFilePicker()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">+ Add More</button>
+                      <button type="button" onclick="clearSelectedFiles()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-600 border border-rose-200 cursor-pointer">Clear All</button>
                     </div>
                   </div>
                   <ul id="selectedFilesList" class="space-y-2 max-h-56 overflow-y-auto pr-0.5"></ul>
@@ -361,10 +236,9 @@
               <p id="aadhaarFileError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
 
-            <!-- Action Buttons -->
             <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button type="submit" id="submitBtn" class="btn-primary flex-1 cursor-pointer">
-                <span>Save to Google Drive & Share</span>
+                <span>Save Entry & Generate Receipt</span>
               </button>
               <button type="button" onclick="resetForm(false)" class="btn-secondary cursor-pointer">
                 <span>Clear Form</span>
@@ -373,33 +247,25 @@
           </form>
         </div>
 
-        <!-- Submitted Person Details Till Now -->
         <div id="submittedTillNowSection" class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <div class="flex items-center gap-2.5 flex-wrap">
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">Submitted Person Details Till Now</h3>
-                <span id="submittedTillNowCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">
-                  0 Entries
-                </span>
+                <span id="submittedTillNowCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">0 Entries</span>
               </div>
               <p class="telugu text-xs sm:text-sm text-slate-500 mt-0.5">ఇప్పటివరకు సమర్పించిన వ్యక్తుల వివరాలు</p>
             </div>
-            <input
-              id="submittedTillNowSearch"
-              type="search"
-              oninput="renderSubmittedTillNowList()"
-              placeholder="Search shop, name, phone..."
-              class="field-input sm:w-72"
-            />
+            <div class="flex items-center gap-2">
+              <input id="submittedTillNowSearch" type="search" oninput="renderSubmittedTillNowList()" placeholder="Search shop, name, receipt..." class="field-input sm:w-64" />
+              <button type="button" onclick="refreshSubmissionsFromServer(true)" class="btn-secondary text-xs px-3 py-2.5 cursor-pointer" title="Refresh from server">Refresh</button>
+            </div>
           </div>
           <div id="submittedTillNowBody" class="p-4 sm:p-6"></div>
         </div>
       </section>
 
-      <!-- Admin View -->
       <section id="adminView" aria-labelledby="adminHeading" class="hidden space-y-6">
-        <!-- Admin Lock Screen -->
         <div id="adminLockScreen" class="max-w-md mx-auto card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           <div class="px-5 sm:px-6 py-5 bg-gradient-to-r from-slate-900 to-indigo-950 text-white">
             <h2 id="adminHeading" class="text-lg sm:text-xl font-bold">Admin Dashboard Access</h2>
@@ -407,44 +273,33 @@
           </div>
           <form id="adminUnlockForm" onsubmit="handleAdminUnlock(event)" class="p-5 sm:p-6 space-y-4">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <label for="adminPasscodeInput" class="block text-sm font-semibold text-slate-800">Admin Passcode *</label>
-                <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-semibold text-indigo-600 underline cursor-pointer">
-                  Forgot Passcode?
-                </button>
-              </div>
-              <input
-                id="adminPasscodeInput"
-                type="password"
-                required
-                autocomplete="new-password"
-                placeholder="Enter admin passcode"
-                class="field-input mt-1.5"
-              />
+              <label for="adminEmailInput" class="block text-sm font-semibold text-slate-800">Admin Email *</label>
+              <input id="adminEmailInput" type="email" required autocomplete="email" value="deekshit43@gmail.com" placeholder="admin@example.com" class="field-input mt-1.5" />
+            </div>
+            <div>
+              <label for="adminPasswordInput" class="block text-sm font-semibold text-slate-800">Admin Password *</label>
+              <input id="adminPasswordInput" type="password" required autocomplete="current-password" placeholder="Enter Supabase admin password" class="field-input mt-1.5" />
               <p id="adminPasscodeError" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
-            <button type="submit" class="btn-primary w-full cursor-pointer">Unlock Dashboard</button>
+            <button type="submit" id="adminUnlockBtn" class="btn-primary w-full cursor-pointer">Sign In to Dashboard</button>
           </form>
         </div>
 
-        <!-- Admin Dashboard Content -->
         <div id="adminDashboardContent" class="hidden space-y-6">
           <div class="card-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
               <h2 class="text-lg sm:text-xl font-bold text-slate-900">Submissions Management</h2>
               <p class="telugu text-xs sm:text-sm text-slate-500 mt-0.5">సమర్పించిన దుకాణ వివరాల నిర్వహణ మరియు ఎగుమతి</p>
+              <p id="adminUserEmailLabel" class="text-xs text-indigo-700 font-medium mt-1"></p>
             </div>
             <div class="no-print flex flex-wrap items-center gap-2">
-              <button type="button" onclick="syncFromServerNow()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Sync Sheet</button>
+              <button type="button" onclick="refreshSubmissionsFromServer(true)" class="btn-secondary text-xs sm:text-sm cursor-pointer">Sync Server</button>
               <button type="button" onclick="exportAsCSV()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Export CSV</button>
-              <button type="button" onclick="exportAsExcel()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Export Excel</button>
-              <button type="button" onclick="exportAsPDF()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Export PDF</button>
-              <button type="button" onclick="openForgotPasswordModal()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Reset Passcode</button>
-              <button type="button" onclick="lockAdminSession()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Lock</button>
+              <button type="button" onclick="exportAsPDF()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Print / PDF</button>
+              <button type="button" onclick="lockAdminSession()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Sign Out</button>
             </div>
           </div>
 
-          <!-- Stats Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="card-panel bg-white rounded-2xl p-4 sm:p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Submissions</p>
@@ -460,32 +315,17 @@
             </div>
           </div>
 
-          <!-- Search & Filter Bar -->
           <div class="no-print card-panel bg-white rounded-2xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
-              <input
-                id="adminSearchInput"
-                type="search"
-                oninput="renderAdminTable()"
-                placeholder="Search by shop number, name, phone, or file..."
-                class="field-input flex-1"
-              />
+              <input id="adminSearchInput" type="search" oninput="renderAdminTable()" placeholder="Search by shop number, name, phone, or file..." class="field-input flex-1" />
               <select id="adminFileFilter" onchange="renderAdminTable()" class="field-input sm:w-48">
                 <option value="all">All Submissions</option>
                 <option value="with-file">With Aadhaar File</option>
                 <option value="no-file">Without Aadhaar File</option>
               </select>
             </div>
-            <button
-              type="button"
-              onclick="openClearAllModal()"
-              class="btn-secondary text-rose-700 border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm cursor-pointer"
-            >
-              Clear Local Cache
-            </button>
           </div>
 
-          <!-- Admin Table -->
           <div class="card-panel print-only-card bg-white rounded-2xl overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -510,43 +350,13 @@
       </section>
     </main>
 
-    <!-- Footer -->
     <footer class="no-print border-t border-slate-200 bg-white mt-auto">
       <div class="app-container max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <p class="font-medium text-slate-600">ramavaram site <span class="telugu ml-1">• రామవరం సైట్</span></p>
         <p class="font-semibold text-slate-700 tracking-wide">designed by HARI HARA TRADERS SHOP NO 10</p>
-        <p id="storageModeFooterLabel">Google Sheet & Drive synced</p>
+        <p id="storageModeFooterLabel">Cloud Sync: Supabase</p>
       </div>
     </footer>
-  </div>
-
-  <!-- Forgot Passcode Modal -->
-  <div id="forgotPasswordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-bold text-slate-900">Reset Admin Passcode</h3>
-        <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-500 hover:text-slate-800 p-1 cursor-pointer">✕</button>
-      </div>
-      <form id="resetPasscodeForm" onsubmit="handleResetPasscodeSubmit(event)" class="space-y-3.5">
-        <div>
-          <label for="securityAnswerInput" class="block text-sm font-semibold text-slate-800">Security Answer *</label>
-          <input id="securityAnswerInput" type="text" required placeholder="Enter security answer" class="field-input mt-1" />
-        </div>
-        <div>
-          <label for="newPasscodeInput" class="block text-sm font-semibold text-slate-800">New Admin Passcode *</label>
-          <input id="newPasscodeInput" type="password" required minlength="6" placeholder="Minimum 6 characters" class="field-input mt-1" />
-        </div>
-        <div>
-          <label for="confirmNewPasscodeInput" class="block text-sm font-semibold text-slate-800">Confirm New Passcode *</label>
-          <input id="confirmNewPasscodeInput" type="password" required minlength="6" placeholder="Re-enter new passcode" class="field-input mt-1" />
-        </div>
-        <p id="resetPasscodeError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeForgotPasswordModal()" class="btn-secondary cursor-pointer">Cancel</button>
-          <button type="submit" class="btn-primary cursor-pointer">Update Passcode</button>
-        </div>
-      </form>
-    </div>
   </div>
 
   <!-- WhatsApp Share Modal -->
@@ -554,22 +364,20 @@
     <div class="modal-panel max-w-lg p-5 space-y-4 overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="text-base font-bold text-slate-900">Share Receipt on WhatsApp</h3>
-        <button type="button" onclick="closeShareModal()" class="text-slate-500 hover:text-slate-800 p-1 cursor-pointer">✕</button>
+        <button type="button" onclick="closeShareModal()" class="text-slate-500 hover:text-slate-800 cursor-pointer">✕</button>
       </div>
       <img id="shareModalReceiptPreview" alt="Receipt preview" class="w-full h-auto rounded-lg border border-slate-200 bg-white" />
       <div>
         <label for="whatsappTargetPhone" class="block text-xs font-semibold text-slate-700">Recipient WhatsApp Number</label>
-        <input id="whatsappTargetPhone" type="tel" oninput="updateWhatsAppFallbackLink()" class="field-input mt-1" />
+        <input id="whatsappTargetPhone" type="tel" class="field-input mt-1" />
       </div>
       <div>
         <label for="whatsappMessageText" class="block text-xs font-semibold text-slate-700">Message Preview</label>
-        <textarea id="whatsappMessageText" rows="6" oninput="updateWhatsAppFallbackLink()" class="field-input mt-1 text-xs sm:text-sm"></textarea>
+        <textarea id="whatsappMessageText" rows="7" class="field-input mt-1 text-xs sm:text-sm"></textarea>
       </div>
       <div id="whatsappDirectLinkBox" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
         <span>Open WhatsApp directly:</span>
-        <a id="whatsappFallbackAnchor" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline">
-          Open WhatsApp Link
-        </a>
+        <a id="whatsappFallbackAnchor" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline">Open WhatsApp Link</a>
       </div>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="downloadShareModalPng()" class="btn-secondary text-xs sm:text-sm cursor-pointer">Download PNG</button>
@@ -609,24 +417,32 @@
     </div>
   </div>
 
-  <!-- Toast Container, Print Overlay & Hidden Canvas -->
   <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-md w-[calc(100vw-2rem)] sm:w-auto pointer-events-none"></div>
   <div id="aadhaarPrintOverlay" aria-hidden="true"></div>
-  <canvas id="receiptCanvas" width="960" height="520" class="hidden"></canvas>
+  <canvas id="receiptCanvas" width="960" height="760" class="hidden"></canvas>
 
   <script>
-    const SERVER_API_URL = 'https://script.google.com/macros/s/AKfycbzI_azPnAOtv0YbXxHVKgBi46bbksb2xCrF5C1C_s83dgMW-JZ0_M-kbGjdOnRgqnrgPQ/exec';
-    const REQUIRE_SERVER_SAVE = true;
+    // =========================================================================
+    // 1. SUPABASE CONFIGURATION (Replace these two values from Project Settings -> API)
+    // =========================================================================
+    const SUPABASE_CONFIG = {
+      url: 'https://vqgjhoflfsbjupyhltky.supabase.co',
+      anonKey: 'sb_publishable_gNBE3WeiDyxZp8J1UKhl4g_gnyO6eUJ',
+      tableName: 'ramavaram_submissions',
+      storageBucket: 'aadhaar-documents',
+    };
 
-    const STORAGE_KEY = 'ramavaram_site_submissions_v1';
-    const ADMIN_PASSCODE_HASH_KEY = 'ramavaram_site_admin_hash_v1';
-    const DEFAULT_ADMIN_PASSCODE = 'Deekshit43@';
-    const SECURITY_ANSWER_EXPECTED = 'sarvani';
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const MAX_TOTAL_FILES_BYTES = 12 * 1024 * 1024;
     const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+    const FALLBACK_STORAGE_KEY = 'ramavaram_site_submissions_fallback_v1';
 
-    let isAdminUnlockedInMemory = false;
+    let supabaseClient = null;
+    let isSupabaseConfigured = false;
+    let currentAdminUser = null;
+    let cachedSubmissions = [];
+
+    // Holds { file: File, name, type, size, previewUrl }
     let selectedAadhaarFiles = [];
     let latestReceiptSubmission = null;
     let latestReceiptPngDataUrl = null;
@@ -634,135 +450,134 @@
     let activeSharePngDataUrl = null;
     let activePreviewSubmission = null;
     let activePreviewFileIndex = 0;
+    let activePreviewResolvedUrl = '';
     let pendingConfirmCallback = null;
 
-    function isServerConfigured() {
-      return Boolean(SERVER_API_URL && SERVER_API_URL.startsWith('https://script.google.com/'));
-    }
-
     document.addEventListener('DOMContentLoaded', async () => {
-      await ensureDefaultAdminPasscodeInitialized();
-      setAdminUnlockedUI(false);
-      await loadSubmissionsFromServer();
-      renderSubmittedTillNowList();
+      initSupabase();
       bindModalBackdropDismiss();
+      await refreshSubmissionsFromServer(false);
     });
 
-    async function ensureDefaultAdminPasscodeInitialized() {
-      if (!localStorage.getItem(ADMIN_PASSCODE_HASH_KEY)) {
-        localStorage.setItem(ADMIN_PASSCODE_HASH_KEY, await hashPasscode(DEFAULT_ADMIN_PASSCODE));
+    function initSupabase() {
+      const hasValidUrl = SUPABASE_CONFIG.url && !SUPABASE_CONFIG.url.includes('YOUR_PROJECT_ID');
+      const hasValidKey = SUPABASE_CONFIG.anonKey && !SUPABASE_CONFIG.anonKey.includes('YOUR_SUPABASE');
+
+      if (window.supabase && hasValidUrl && hasValidKey) {
+        supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        isSupabaseConfigured = true;
+        updateConnectionBadge('Supabase Connected', 'emerald');
+        document.getElementById('storageModeFooterLabel').textContent = 'Saved securely on Supabase Cloud';
+
+        supabaseClient.auth.getSession().then(({ data }) => {
+          currentAdminUser = data?.session?.user || null;
+          setAdminUnlockedUI(Boolean(currentAdminUser));
+          if (currentAdminUser) {
+            refreshSubmissionsFromServer(false);
+          }
+        });
+
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          currentAdminUser = session?.user || null;
+          setAdminUnlockedUI(Boolean(currentAdminUser));
+        });
+      } else {
+        isSupabaseConfigured = false;
+        updateConnectionBadge('Setup Needed', 'amber');
+        document.getElementById('supabaseSetupBanner').classList.remove('hidden');
+        document.getElementById('storageModeFooterLabel').textContent = 'Fallback: Browser Local Storage';
       }
     }
 
-    async function hashPasscode(passcode) {
-      const text = String(passcode || '');
-      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-        const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-        return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
-      }
-      return String(text.length);
+    function updateConnectionBadge(text, color) {
+      const el = document.getElementById('connectionStatusPill');
+      if (!el) return;
+      el.textContent = text;
+      el.className = color === 'emerald'
+        ? 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200'
+        : color === 'rose'
+          ? 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200'
+          : 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
     }
 
-    function getSubmissions() {
+    function getFallbackSubmissions() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const parsed = JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY) || '[]');
         return Array.isArray(parsed) ? parsed : [];
       } catch (_) {
         return [];
       }
     }
 
-    function saveSubmissions(list) {
+    function saveFallbackSubmissions(list) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        return true;
-      } catch (err) {
-        console.warn('Local cache save warning:', err);
-        return false;
+        localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Fallback storage full:', e);
       }
     }
 
-    async function saveSubmissionToServer(submission) {
-      if (!isServerConfigured()) return { ok: false, skipped: true };
-      const res = await fetch(SERVER_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(submission),
-      });
-      if (!res.ok) {
-        const msg = await res.text().catch(() => '');
-        throw new Error(msg || `Server error (${res.status})`);
-      }
-      const data = await res.json().catch(() => ({}));
-      if (data && data.ok === false) {
-        throw new Error(data.error || 'Apps Script rejected submission.');
-      }
-      return { ok: true, data };
-    }
-
-    async function loadSubmissionsFromServer() {
-      if (!isServerConfigured()) return getSubmissions();
-      try {
-        const res = await fetch(`${SERVER_API_URL}?action=submissions`, { method: 'GET' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const records = Array.isArray(data) ? data : Array.isArray(data.submissions) ? data.submissions : [];
-        saveSubmissions(records);
-        return records;
-      } catch (err) {
-        console.warn('Server fetch fallback to local cache:', err);
-        return getSubmissions();
-      }
-    }
-
-    async function deleteSubmissionOnServer(submission) {
-      if (!isServerConfigured()) return;
-      const res = await fetch(SERVER_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'delete',
-          id: submission.id,
-          rowIndex: submission.rowIndex,
-          shopNumber: submission.shopNumber,
-          phoneNumber: submission.phoneNumber,
-        }),
-      });
-      if (!res.ok) {
-        throw new Error(`Server delete failed (${res.status})`);
-      }
-      const data = await res.json().catch(() => ({}));
-      if (data && data.ok === false) {
-        throw new Error(data.error || 'Failed to delete row in Google Sheet.');
-      }
-    }
-
-    async function syncFromServerNow() {
-      if (!isServerConfigured()) {
-        showToast('Set SERVER_API_URL to sync with Google Sheets.', 'info');
+    async function refreshSubmissionsFromServer(showNotify = false) {
+      if (!isSupabaseConfigured) {
+        cachedSubmissions = getFallbackSubmissions();
+        renderSubmittedTillNowList();
+        if (currentAdminUser) renderAdminDashboard();
         return;
       }
-      await loadSubmissionsFromServer();
-      renderSubmittedTillNowList();
-      renderAdminDashboard();
-      showToast('Synced latest submissions from Google Sheet.', 'success');
+
+      try {
+        // Admins read full records from main table; public users read masked public summary view
+        if (currentAdminUser) {
+          const { data, error } = await supabaseClient
+            .from(SUPABASE_CONFIG.tableName)
+            .select('*')
+            .order('submitted_at', { ascending: false });
+
+          if (error) throw error;
+          cachedSubmissions = (data || []).map(mapDbRowToSubmission);
+        } else {
+          const { data, error } = await supabaseClient
+            .from('ramavaram_public_submissions')
+            .select('*')
+            .order('submitted_at', { ascending: false });
+
+          if (error) throw error;
+          cachedSubmissions = (data || []).map(mapDbRowToSubmission);
+        }
+
+        updateConnectionBadge('Supabase Connected', 'emerald');
+        renderSubmittedTillNowList();
+        if (currentAdminUser) renderAdminDashboard();
+        if (showNotify) showToast('Synced latest entries from Supabase.', 'success');
+      } catch (err) {
+        console.error('Supabase fetch error:', err);
+        updateConnectionBadge('Sync Error', 'rose');
+        if (showNotify) showToast(`Sync failed: ${err.message}`, 'error');
+      }
+    }
+
+    function mapDbRowToSubmission(row) {
+      return {
+        id: row.id,
+        receiptId: row.receipt_id,
+        shopNumber: row.shop_number,
+        personName: row.person_name,
+        phoneNumber: row.phone_number || row.masked_phone || '',
+        aadhaarFiles: Array.isArray(row.aadhaar_files) ? row.aadhaar_files : [],
+        submittedAt: row.submitted_at,
+      };
     }
 
     function normalizeAadhaarFiles(submission) {
       if (!submission) return [];
-      if (Array.isArray(submission.aadhaarFiles)) return submission.aadhaarFiles.filter((f) => f && (f.dataUrl || f.driveUrl));
-      if (submission.aadhaarFile && (submission.aadhaarFile.dataUrl || submission.aadhaarFile.driveUrl)) return [submission.aadhaarFile];
+      if (Array.isArray(submission.aadhaarFiles)) {
+        return submission.aadhaarFiles.filter((f) => f && (f.storagePath || f.dataUrl || f.publicUrl));
+      }
       return [];
-    }
-
-    function getFileViewUrl(file) {
-      if (!file) return '';
-      return file.driveUrl || file.dataUrl || '';
     }
 
     function bindModalBackdropDismiss() {
       [
-        ['forgotPasswordModal', closeForgotPasswordModal],
         ['shareReceiptModal', closeShareModal],
         ['filePreviewModal', closeFilePreviewModal],
         ['confirmActionModal', closeConfirmModal],
@@ -772,32 +587,18 @@
       });
     }
 
-    /* File Picker & Drag/Drop Handlers */
-    function triggerFilePicker() {
-      const input = document.getElementById('aadhaarFile');
-      if (input) input.click();
-    }
-
-    function handleDragOver(e) {
-      e.preventDefault();
-      document.getElementById('dropZone').classList.add('drag-over');
-    }
-
-    function handleDragLeave(e) {
-      e.preventDefault();
-      document.getElementById('dropZone').classList.remove('drag-over');
-    }
-
+    function triggerFilePicker() { document.getElementById('aadhaarFile').click(); }
+    function handleDragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
+    function handleDragLeave(e) { e.preventDefault(); document.getElementById('dropZone').classList.remove('drag-over'); }
     async function handleFileDrop(e) {
       e.preventDefault();
       document.getElementById('dropZone').classList.remove('drag-over');
-      if (e.dataTransfer && e.dataTransfer.files.length) {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
         await processSelectedAadhaarFiles(Array.from(e.dataTransfer.files));
       }
     }
-
     async function handleFileInputChange(e) {
-      if (e.target && e.target.files.length) {
+      if (e.target && e.target.files && e.target.files.length) {
         await processSelectedAadhaarFiles(Array.from(e.target.files));
       }
       if (e.target) e.target.value = '';
@@ -807,7 +608,7 @@
       return new Promise((resolve, reject) => {
         const r = new FileReader();
         r.onload = () => resolve(r.result);
-        r.onerror = () => reject(r.error);
+        r.onerror = () => reject(r.error || new Error('Failed to read file.'));
         r.readAsDataURL(file);
       });
     }
@@ -818,22 +619,22 @@
       for (const file of fileList) {
         const okType = ALLOWED_MIME_TYPES.includes(file.type) || /\.(jpe?g|png|webp|pdf)$/i.test(file.name || '');
         if (!okType) {
-          showFieldError('aadhaarFile', 'aadhaarFileError', `Unsupported file: ${file.name}`);
+          showFieldError('aadhaarFile', 'aadhaarFileError', `Unsupported file type: ${file.name}. Use JPG, PNG, WEBP, or PDF.`);
           continue;
         }
         if (file.size > MAX_FILE_BYTES) {
-          showFieldError('aadhaarFile', 'aadhaarFileError', `${file.name} exceeds 5 MB.`);
+          showFieldError('aadhaarFile', 'aadhaarFileError', `${file.name} exceeds the 5 MB limit.`);
           continue;
         }
         if (total + file.size > MAX_TOTAL_FILES_BYTES) {
-          showFieldError('aadhaarFile', 'aadhaarFileError', 'Total upload exceeds 12 MB.');
+          showFieldError('aadhaarFile', 'aadhaarFileError', 'Total selected files exceed 12 MB.');
           break;
         }
         selectedAadhaarFiles.push({
+          file, // Native File object for direct binary upload to Supabase Storage
           name: file.name,
           type: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'),
           size: file.size,
-          dataUrl: await readFileAsDataUrl(file),
         });
         total += file.size;
       }
@@ -848,6 +649,7 @@
     function clearSelectedFiles() {
       selectedAadhaarFiles = [];
       document.getElementById('aadhaarFile').value = '';
+      clearFieldError('aadhaarFile', 'aadhaarFileError');
       renderSelectedFilesUI();
     }
 
@@ -867,58 +669,47 @@
       const total = selectedAadhaarFiles.reduce((a, f) => a + (Number(f.size) || 0), 0);
       sumEl.textContent = `${selectedAadhaarFiles.length} file(s) selected (${formatFileSize(total)})`;
       listEl.innerHTML = selectedAadhaarFiles.map((f, i) => `
-        <li class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2.5">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 shrink-0">
-              ${(f.type || '').includes('pdf') ? 'PDF' : 'IMG'}
-            </span>
-            <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(f.name)}</span>
-            <span class="text-[11px] text-slate-400 shrink-0">(${formatFileSize(f.size)})</span>
-          </div>
-          <button
-            type="button"
-            onclick="removeSelectedFile(${i})"
-            class="px-2 py-1 rounded text-xs font-semibold text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer"
-          >
-            Remove
-          </button>
+        <li class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2">
+          <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(f.name)} (${formatFileSize(f.size)})</span>
+          <button type="button" onclick="removeSelectedFile(${i})" class="px-2 py-1 rounded text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer">Remove</button>
         </li>
       `).join('');
     }
 
-    /* Navigation Tabs */
-    async function switchTab(tab) {
+    function switchTab(tab) {
       const isAdmin = tab === 'admin';
-      if (!isAdmin && isAdminUnlockedInMemory) {
-        isAdminUnlockedInMemory = false;
-        setAdminUnlockedUI(false);
-      }
       document.getElementById('submitView').classList.toggle('hidden', isAdmin);
       document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
       document.getElementById('tabSubmitBtn').classList.toggle('tab-pill-active', !isAdmin);
       document.getElementById('tabAdminBtn').classList.toggle('tab-pill-active', isAdmin);
       if (isAdmin) {
-        setAdminUnlockedUI(isAdminUnlockedInMemory);
-        if (isAdminUnlockedInMemory) {
-          await loadSubmissionsFromServer();
-          renderAdminDashboard();
-        }
+        setAdminUnlockedUI(Boolean(currentAdminUser));
+        if (currentAdminUser) refreshSubmissionsFromServer(false);
       } else {
-        await loadSubmissionsFromServer();
-        renderSubmittedTillNowList();
+        refreshSubmissionsFromServer(false);
       }
     }
 
     function setAdminUnlockedUI(unlocked) {
-      isAdminUnlockedInMemory = Boolean(unlocked);
-      document.getElementById('adminLockScreen').classList.toggle('hidden', isAdminUnlockedInMemory);
-      document.getElementById('adminDashboardContent').classList.toggle('hidden', !isAdminUnlockedInMemory);
+      const isUnlocked = Boolean(unlocked);
+      document.getElementById('adminLockScreen').classList.toggle('hidden', isUnlocked);
+      document.getElementById('adminDashboardContent').classList.toggle('hidden', !isUnlocked);
+      const emailEl = document.getElementById('adminUserEmailLabel');
+      if (emailEl && currentAdminUser?.email) {
+        emailEl.textContent = `Signed in as ${currentAdminUser.email}`;
+      }
     }
 
-    /* Form Submission */
+    function sanitizeFilename(name) {
+      return String(name || 'document')
+        .replace(/[^a-zA-Z0-9._-]/g, '_')
+        .replace(/_+/g, '_');
+    }
+
     async function handleFormSubmit(event) {
       event.preventDefault();
       const submitBtn = document.getElementById('submitBtn');
+      const submitLabel = submitBtn.querySelector('span');
       const shopNumber = document.getElementById('shopNumber').value.trim();
       const personName = document.getElementById('personName').value.trim();
       const digitsOnlyPhone = document.getElementById('phoneNumber').value.replace(/\D/g, '');
@@ -929,88 +720,135 @@
       clearFieldError('aadhaarFile', 'aadhaarFileError');
 
       let valid = true;
-      if (!shopNumber) {
-        showFieldError('shopNumber', 'shopNumberError', 'Shop Number is required.');
-        valid = false;
-      }
-      if (!personName) {
-        showFieldError('personName', 'personNameError', 'Person Name is required.');
-        valid = false;
-      }
-      if (digitsOnlyPhone.length < 10 || digitsOnlyPhone.length > 15) {
-        showFieldError('phoneNumber', 'phoneNumberError', 'Enter a valid 10–15 digit phone number.');
-        valid = false;
-      }
-      if (!selectedAadhaarFiles.length) {
-        showFieldError('aadhaarFile', 'aadhaarFileError', 'Please upload at least one Aadhaar file.');
-        valid = false;
-      }
+      if (!shopNumber) { showFieldError('shopNumber', 'shopNumberError', 'Shop Number is required.'); valid = false; }
+      if (!personName) { showFieldError('personName', 'personNameError', 'Person Name is required.'); valid = false; }
+      if (digitsOnlyPhone.length < 10 || digitsOnlyPhone.length > 15) { showFieldError('phoneNumber', 'phoneNumberError', 'Enter a valid 10–15 digit phone number.'); valid = false; }
+      if (!selectedAadhaarFiles.length) { showFieldError('aadhaarFile', 'aadhaarFileError', 'Please upload at least one Aadhaar file.'); valid = false; }
       if (!valid) return;
 
       const now = new Date();
       const receiptId = `RVM-${now.getFullYear().toString().slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-      const newSubmission = {
-        id: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        receiptId,
-        shopNumber,
-        personName,
-        phoneNumber: digitsOnlyPhone,
-        aadhaarFiles: selectedAadhaarFiles.map((f) => ({ ...f })),
-        submittedAt: now.toISOString(),
-      };
+      const submittedAtIso = now.toISOString();
 
       submitBtn.disabled = true;
-      const originalBtnHtml = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<span>Saving to Google Drive...</span>';
+      submitLabel.textContent = 'Uploading Files & Saving...';
 
       try {
-        const serverResult = await saveSubmissionToServer(newSubmission);
-        if (!serverResult.ok && REQUIRE_SERVER_SAVE) {
-          throw new Error('Server URL is not configured.');
+        let savedSubmission = null;
+
+        if (isSupabaseConfigured) {
+          const uploadedMetadata = [];
+          const safeShopFolder = sanitizeFilename(shopNumber);
+
+          // 1. Upload each file directly to Supabase Storage
+          for (let i = 0; i < selectedAadhaarFiles.length; i++) {
+            const item = selectedAadhaarFiles[i];
+            const cleanName = sanitizeFilename(item.name);
+            const storagePath = `${safeShopFolder}/${receiptId}/${i + 1}_${Date.now()}_${cleanName}`;
+
+            const { error: uploadError } = await supabaseClient.storage
+              .from(SUPABASE_CONFIG.storageBucket)
+              .upload(storagePath, item.file, {
+                cacheControl: '3600',
+                contentType: item.type,
+                upsert: false,
+              });
+
+            if (uploadError) {
+              throw new Error(`File upload failed (${item.name}): ${uploadError.message}`);
+            }
+
+            uploadedMetadata.push({
+              name: item.name,
+              type: item.type,
+              size: item.size,
+              storagePath,
+            });
+          }
+
+          // 2. Insert record into PostgreSQL table
+          const { error: insertError } = await supabaseClient
+            .from(SUPABASE_CONFIG.tableName)
+            .insert({
+              receipt_id: receiptId,
+              shop_number: shopNumber,
+              person_name: personName,
+              phone_number: digitsOnlyPhone,
+              aadhaar_files: uploadedMetadata,
+              submitted_at: submittedAtIso,
+            });
+
+          if (insertError) {
+            throw new Error(`Database save failed: ${insertError.message}`);
+          }
+
+          savedSubmission = {
+            id: receiptId,
+            receiptId,
+            shopNumber,
+            personName,
+            phoneNumber: digitsOnlyPhone,
+            aadhaarFiles: uploadedMetadata,
+            submittedAt: submittedAtIso,
+          };
+        } else {
+          // Fallback local storage mode when Supabase URL/Key are not yet filled in
+          const fallbackFiles = [];
+          for (const item of selectedAadhaarFiles) {
+            fallbackFiles.push({
+              name: item.name,
+              type: item.type,
+              size: item.size,
+              dataUrl: await readFileAsDataUrl(item.file),
+            });
+          }
+          savedSubmission = {
+            id: `sub_${Date.now()}`,
+            receiptId,
+            shopNumber,
+            personName,
+            phoneNumber: digitsOnlyPhone,
+            aadhaarFiles: fallbackFiles,
+            submittedAt: submittedAtIso,
+          };
+          saveFallbackSubmissions([savedSubmission, ...getFallbackSubmissions()]);
         }
 
-        const savedRecord = serverResult.ok && serverResult.data && serverResult.data.submission
-          ? serverResult.data.submission
-          : newSubmission;
-
-        await loadSubmissionsFromServer();
-        const currentCache = getSubmissions();
-        if (!currentCache.some((r) => r.receiptId === savedRecord.receiptId || (r.rowIndex && r.rowIndex === savedRecord.rowIndex))) {
-          saveSubmissions([savedRecord, ...currentCache]);
-        }
-
-        const pngDataUrl = await generateReceiptPng(savedRecord);
-        latestReceiptSubmission = savedRecord;
+        const pngDataUrl = await generateReceiptPng(savedSubmission);
+        latestReceiptSubmission = savedSubmission;
         latestReceiptPngDataUrl = pngDataUrl;
 
-        renderSubmittedTillNowList();
-        renderAdminDashboard();
+        await refreshSubmissionsFromServer(false);
         resetForm(false);
-        renderThankYouBanner(savedRecord);
+        renderThankYouBanner(savedSubmission);
 
         if (pngDataUrl) triggerDataUrlDownload(pngDataUrl, `${receiptId}.png`);
-        showToast(
-          serverResult.ok ? `Saved to Google Sheet & Drive (${receiptId})!` : `Saved locally (${receiptId}).`,
-          'success'
-        );
-        await openShareModalForSubmission(savedRecord);
+        showToast(isSupabaseConfigured ? `Saved (${receiptId}) to Supabase Cloud!` : `Saved (${receiptId}) locally.`, 'success');
+        await openShareModalForSubmission(savedSubmission);
       } catch (err) {
         console.error('Submission error:', err);
-        showToast(`Failed to save: ${err.message}`, 'error');
+        showToast(err.message || 'Submission failed.', 'error');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnHtml;
+        submitLabel.textContent = 'Save Entry & Generate Receipt';
       }
+    }
+
+    function maskPhoneForPublic(phone) {
+      const str = String(phone || '');
+      if (str.includes('*')) return str;
+      const digits = str.replace(/\D/g, '');
+      if (digits.length < 4) return '******';
+      return `${digits.slice(0, 2)}******${digits.slice(-2)}`;
     }
 
     function renderSubmittedTillNowList() {
       const badge = document.getElementById('submittedTillNowCountBadge');
       const query = (document.getElementById('submittedTillNowSearch').value || '').trim().toLowerCase();
-      const all = getSubmissions();
+      const all = cachedSubmissions;
       badge.textContent = `${all.length} ${all.length === 1 ? 'Entry' : 'Entries'}`;
       const filtered = query
-        ? all.filter((i) => [i.shopNumber, i.personName, i.phoneNumber, i.receiptId].some((v) => String(v || '').toLowerCase().includes(query)))
+        ? all.filter((i) => [i.shopNumber, i.personName, i.receiptId].some((v) => String(v || '').toLowerCase().includes(query)))
         : all;
 
       const bodyEl = document.getElementById('submittedTillNowBody');
@@ -1024,7 +862,7 @@
             <span class="text-xs font-mono text-slate-400">#${idx + 1}</span>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">Shop: ${escapeHtml(item.shopNumber)}</span>
             <span class="text-sm font-bold text-slate-900">${escapeHtml(item.personName)}</span>
-            <span class="text-xs text-slate-600">• ${escapeHtml(item.phoneNumber)}</span>
+            <span class="text-xs text-slate-500">• ${escapeHtml(maskPhoneForPublic(item.phoneNumber))}</span>
             <span class="text-[11px] font-mono text-slate-500">• ${escapeHtml(item.receiptId || '—')}</span>
           </div>
           <span class="text-[11px] text-slate-400">${escapeHtml(formatDateTime(item.submittedAt))}</span>
@@ -1040,90 +878,53 @@
       document.getElementById('submissionThankYouCard').classList.remove('hidden');
     }
 
-    function dismissThankYouCard() {
-      document.getElementById('submissionThankYouCard').classList.add('hidden');
-    }
+    function dismissThankYouCard() { document.getElementById('submissionThankYouCard').classList.add('hidden'); }
+    async function shareLatestThankYouReceipt() { if (latestReceiptSubmission) await openShareModalForSubmission(latestReceiptSubmission); }
+    function downloadLatestThankYouPng() { if (latestReceiptPngDataUrl) triggerDataUrlDownload(latestReceiptPngDataUrl, `${latestReceiptSubmission?.receiptId || 'receipt'}.png`); }
 
-    async function shareLatestThankYouReceipt() {
-      if (latestReceiptSubmission) await openShareModalForSubmission(latestReceiptSubmission);
-    }
-
-    function downloadLatestThankYouPng() {
-      if (latestReceiptPngDataUrl) {
-        triggerDataUrlDownload(latestReceiptPngDataUrl, `${latestReceiptSubmission?.receiptId || 'receipt'}.png`);
-      }
-    }
-
-    /* Receipt PNG Generation */
     async function generateReceiptPng(submission) {
       const canvas = document.getElementById('receiptCanvas');
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Header Banner
       ctx.fillStyle = '#312e81';
       ctx.fillRect(36, 36, canvas.width - 72, 100);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 28px Inter, sans-serif';
-      ctx.fillText('ramavaram site • రామవరం సైట్', 64, 96);
-
-      // Receipt Details
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText('ramavaram site • రామవరం సైట్', 64, 94);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '600 22px Inter, sans-serif';
-      const lines = [
+      ctx.font = '600 20px Inter, sans-serif';
+      [
         `Receipt ID: ${submission.receiptId}`,
         `Shop No: ${submission.shopNumber}`,
         `Name: ${submission.personName}`,
         `Phone: ${submission.phoneNumber}`,
         `Submitted: ${formatDateTime(submission.submittedAt)}`,
-      ];
-      lines.forEach((line, idx) => ctx.fillText(line, 64, 195 + idx * 46));
-
-      // Footer Note
-      ctx.fillStyle = '#64748b';
-      ctx.font = '500 16px Inter, sans-serif';
-      ctx.fillText('designed by HARI HARA TRADERS SHOP NO 10', 64, 465);
-
+      ].forEach((line, idx) => ctx.fillText(line, 64, 190 + idx * 44));
       return canvas.toDataURL('image/png');
     }
 
-    /* WhatsApp Share Modal */
     async function openShareModalForSubmission(submission) {
       activeShareSubmission = submission;
       activeSharePngDataUrl = await generateReceiptPng(submission);
       document.getElementById('shareModalReceiptPreview').src = activeSharePngDataUrl;
       document.getElementById('whatsappTargetPhone').value = submission.phoneNumber || '';
-      const driveLinks = Array.isArray(submission.driveLinks)
-        ? submission.driveLinks
-        : normalizeAadhaarFiles(submission).map(getFileViewUrl).filter((u) => /^https?:\/\//i.test(u));
+      const files = normalizeAadhaarFiles(submission);
       document.getElementById('whatsappMessageText').value = [
         'ramavaram site • రామవరం సైట్',
         `Receipt ID: ${submission.receiptId}`,
         `Shop No: ${submission.shopNumber}`,
         `Name: ${submission.personName}`,
         `Phone: ${submission.phoneNumber}`,
-        driveLinks.length ? `Drive Files: ${driveLinks.join(', ')}` : '',
+        files.length ? `Files Attached: ${files.map((f) => f.name).join(', ')}` : '',
       ].filter(Boolean).join('\n');
       document.getElementById('shareReceiptModal').classList.remove('hidden');
-      updateWhatsAppFallbackLink();
+      document.getElementById('whatsappFallbackAnchor').href = buildWhatsAppShareUrl();
       document.getElementById('whatsappDirectLinkBox').classList.remove('hidden');
     }
 
-    function updateWhatsAppFallbackLink() {
-      const anchor = document.getElementById('whatsappFallbackAnchor');
-      if (anchor) anchor.href = buildWhatsAppShareUrl();
-    }
-
-    function closeShareModal() {
-      document.getElementById('shareReceiptModal').classList.add('hidden');
-    }
-
-    function downloadShareModalPng() {
-      if (activeSharePngDataUrl) {
-        triggerDataUrlDownload(activeSharePngDataUrl, `${activeShareSubmission?.receiptId || 'receipt'}.png`);
-      }
-    }
+    function closeShareModal() { document.getElementById('shareReceiptModal').classList.add('hidden'); }
+    function downloadShareModalPng() { if (activeSharePngDataUrl) triggerDataUrlDownload(activeSharePngDataUrl, `${activeShareSubmission?.receiptId || 'receipt'}.png`); }
 
     function buildWhatsAppShareUrl() {
       let digits = (document.getElementById('whatsappTargetPhone').value || '').replace(/\D/g, '');
@@ -1139,68 +940,55 @@
     function resetForm(clearReceipt) {
       document.getElementById('shopSubmissionForm').reset();
       clearSelectedFiles();
-      clearFieldError('shopNumber', 'shopNumberError');
-      clearFieldError('personName', 'personNameError');
-      clearFieldError('phoneNumber', 'phoneNumberError');
-      clearFieldError('aadhaarFile', 'aadhaarFileError');
       if (clearReceipt) dismissThankYouCard();
     }
 
-    /* Admin Authentication & Management */
     async function handleAdminUnlock(event) {
       event.preventDefault();
-      const input = document.getElementById('adminPasscodeInput');
+      const email = document.getElementById('adminEmailInput').value.trim();
+      const password = document.getElementById('adminPasswordInput').value;
       const err = document.getElementById('adminPasscodeError');
-      const hash = await hashPasscode(input.value || '');
-      input.value = '';
-      if (hash === localStorage.getItem(ADMIN_PASSCODE_HASH_KEY)) {
-        err.classList.add('hidden');
+      const btn = document.getElementById('adminUnlockBtn');
+
+      if (!isSupabaseConfigured) {
+        err.textContent = 'Configure Supabase URL & Anon Key first.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing In...';
+      err.classList.add('hidden');
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        currentAdminUser = data.user;
+        document.getElementById('adminPasswordInput').value = '';
         setAdminUnlockedUI(true);
-        await loadSubmissionsFromServer();
-        renderAdminDashboard();
-      } else {
-        err.textContent = 'Incorrect passcode.';
+        await refreshSubmissionsFromServer(false);
+        showToast('Signed in to Admin Dashboard.', 'success');
+      } catch (loginErr) {
+        err.textContent = loginErr.message || 'Invalid admin email or password.';
         err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Dashboard';
       }
     }
 
-    function lockAdminSession() {
+    async function lockAdminSession() {
+      if (isSupabaseConfigured && supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      currentAdminUser = null;
       setAdminUnlockedUI(false);
-    }
-
-    function openForgotPasswordModal() {
-      document.getElementById('resetPasscodeError').classList.add('hidden');
-      document.getElementById('resetPasscodeForm').reset();
-      document.getElementById('forgotPasswordModal').classList.remove('hidden');
-    }
-
-    function closeForgotPasswordModal() {
-      document.getElementById('forgotPasswordModal').classList.add('hidden');
-    }
-
-    async function handleResetPasscodeSubmit(e) {
-      e.preventDefault();
-      const ans = document.getElementById('securityAnswerInput').value.trim().toLowerCase();
-      const p1 = document.getElementById('newPasscodeInput').value;
-      const p2 = document.getElementById('confirmNewPasscodeInput').value;
-      const err = document.getElementById('resetPasscodeError');
-      if (ans !== SECURITY_ANSWER_EXPECTED) {
-        err.textContent = 'Incorrect security answer.';
-        err.classList.remove('hidden');
-        return;
-      }
-      if (p1.length < 6 || p1 !== p2) {
-        err.textContent = 'Passcodes must match (min 6 chars).';
-        err.classList.remove('hidden');
-        return;
-      }
-      localStorage.setItem(ADMIN_PASSCODE_HASH_KEY, await hashPasscode(p1));
-      closeForgotPasswordModal();
-      showToast('Passcode updated.', 'success');
+      await refreshSubmissionsFromServer(false);
     }
 
     function renderAdminDashboard() {
-      const all = getSubmissions();
+      const all = cachedSubmissions;
       document.getElementById('statTotalSubmissions').textContent = String(all.length);
       document.getElementById('statWithAadhaar').textContent = String(all.reduce((s, r) => s + normalizeAadhaarFiles(r).length, 0));
       const todayKey = new Date().toISOString().slice(0, 10);
@@ -1214,7 +1002,7 @@
     function getFilteredAdminSubmissions() {
       const q = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
       const f = document.getElementById('adminFileFilter').value;
-      return getSubmissions().filter((item) => {
+      return cachedSubmissions.filter((item) => {
         const files = normalizeAadhaarFiles(item);
         if (f === 'with-file' && !files.length) return false;
         if (f === 'no-file' && files.length) return false;
@@ -1235,16 +1023,12 @@
             <td class="py-3.5 px-4 font-bold">${escapeHtml(item.shopNumber)}</td>
             <td class="py-3.5 px-4">${escapeHtml(item.personName)}</td>
             <td class="py-3.5 px-4">${escapeHtml(item.phoneNumber)}</td>
-            <td class="py-3.5 px-4">${files.map((file, i) => {
-              const viewUrl = getFileViewUrl(file);
-              if (/^https?:\/\//i.test(viewUrl)) {
-                return `<a href="${escapeAttr(viewUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 underline mr-1 mb-1">${escapeHtml(file.name)}</a>`;
-              }
-              return `<button type="button" onclick="openFilePreviewModal('${escapeAttr(item.id)}', ${i})" class="px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 mr-1 mb-1 cursor-pointer">${escapeHtml(file.name)}</button>`;
-            }).join('') || 'No file'}</td>
+            <td class="py-3.5 px-4">${files.map((file, i) => `
+              <button type="button" onclick="openFilePreviewModal('${escapeAttr(item.id)}', ${i})" class="px-2 py-1 rounded text-xs bg-indigo-50 text-indigo-700 underline mr-1 mb-1 cursor-pointer">${escapeHtml(file.name)}</button>
+            `).join('') || 'No file'}</td>
             <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(formatDateTime(item.submittedAt))}</td>
             <td class="py-3.5 px-4 text-right no-print">
-              <button type="button" onclick="confirmDeleteSubmission('${escapeAttr(item.id)}', '${escapeAttr(item.shopNumber)}')" class="px-2.5 py-1 rounded text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer">Delete</button>
+              <button type="button" onclick="confirmDeleteSubmission('${escapeAttr(item.id)}', '${escapeAttr(item.shopNumber)}')" class="px-2.5 py-1 rounded text-xs font-semibold bg-rose-50 text-rose-700 cursor-pointer">Delete</button>
             </td>
           </tr>
         `;
@@ -1252,30 +1036,35 @@
     }
 
     function confirmDeleteSubmission(id, shopNo) {
-      openConfirmModal('Delete Submission?', `Delete record for Shop "${shopNo}" from Google Sheet?`, async () => {
-        const current = getSubmissions();
-        const target = current.find((x) => x.id === id);
-        if (target) {
-          try {
-            await deleteSubmissionOnServer(target);
-          } catch (err) {
-            showToast(`Server delete failed: ${err.message}`, 'error');
-            return;
-          }
-        }
-        await loadSubmissionsFromServer();
-        renderSubmittedTillNowList();
-        renderAdminDashboard();
-        showToast(`Deleted Shop ${shopNo}.`, 'info');
-      });
-    }
+      openConfirmModal('Delete Submission?', `Permanently delete record and uploaded files for Shop "${shopNo}" from Supabase?`, async () => {
+        const rec = cachedSubmissions.find((x) => String(x.id) === String(id));
+        if (!rec) return;
 
-    function openClearAllModal() {
-      openConfirmModal('Clear Local Cache?', 'Clear cached records in this browser (Google Sheet remains untouched)?', () => {
-        saveSubmissions([]);
-        renderSubmittedTillNowList();
-        renderAdminDashboard();
-        showToast('Local cache cleared.', 'info');
+        try {
+          if (isSupabaseConfigured) {
+            const paths = normalizeAadhaarFiles(rec)
+              .map((f) => f.storagePath)
+              .filter(Boolean);
+
+            if (paths.length) {
+              await supabaseClient.storage.from(SUPABASE_CONFIG.storageBucket).remove(paths);
+            }
+
+            const { error } = await supabaseClient
+              .from(SUPABASE_CONFIG.tableName)
+              .delete()
+              .eq('id', rec.id);
+
+            if (error) throw error;
+          } else {
+            saveFallbackSubmissions(getFallbackSubmissions().filter((x) => String(x.id) !== String(id)));
+          }
+
+          await refreshSubmissionsFromServer(false);
+          showToast(`Deleted Shop ${shopNo}.`, 'info');
+        } catch (err) {
+          showToast(`Delete failed: ${err.message}`, 'error');
+        }
       });
     }
 
@@ -1297,54 +1086,102 @@
       if (typeof fn === 'function') await fn();
     });
 
-    /* File Preview Modal */
-    function openFilePreviewModal(submissionId, idx = 0) {
-      const rec = getSubmissions().find((s) => s.id === submissionId);
+    async function resolveFileSignedUrl(fileObj) {
+      if (!fileObj) return '';
+      if (fileObj.dataUrl) return fileObj.dataUrl;
+      if (fileObj.storagePath && isSupabaseConfigured) {
+        const { data, error } = await supabaseClient.storage
+          .from(SUPABASE_CONFIG.storageBucket)
+          .createSignedUrl(fileObj.storagePath, 300); // 5-minute temporary secure URL
+        if (error) throw error;
+        return data.signedUrl;
+      }
+      return '';
+    }
+
+    async function openFilePreviewModal(submissionId, idx = 0) {
+      const rec = cachedSubmissions.find((s) => String(s.id) === String(submissionId));
       const files = normalizeAadhaarFiles(rec);
       if (!rec || !files.length) return;
+
       activePreviewSubmission = rec;
       activePreviewFileIndex = idx;
       const f = files[idx];
-      const viewUrl = getFileViewUrl(f);
+
       document.getElementById('filePreviewTitle').textContent = f.name;
       document.getElementById('filePreviewMeta').textContent = `Shop ${rec.shopNumber} • ${rec.personName}`;
-      document.getElementById('filePreviewBody').innerHTML = (f.type || '').includes('pdf')
-        ? `<iframe src="${escapeAttr(viewUrl)}" class="w-full h-[60vh] bg-white"></iframe>`
-        : `<img src="${escapeAttr(viewUrl)}" alt="${escapeAttr(f.name)}" class="max-h-[62vh] object-contain" />`;
+      document.getElementById('filePreviewBody').innerHTML = `<p class="text-sm text-slate-500">Loading secure document...</p>`;
       document.getElementById('filePreviewModal').classList.remove('hidden');
-    }
 
-    function downloadPreviewedFile() {
-      const files = normalizeAadhaarFiles(activePreviewSubmission);
-      if (files[activePreviewFileIndex]) {
-        triggerDataUrlDownload(getFileViewUrl(files[activePreviewFileIndex]), files[activePreviewFileIndex].name);
+      try {
+        const viewUrl = await resolveFileSignedUrl(f);
+        activePreviewResolvedUrl = viewUrl;
+
+        const isPdf = (f.type || '').includes('pdf') || /\.pdf$/i.test(f.name || '');
+        document.getElementById('filePreviewBody').innerHTML = isPdf
+          ? `<iframe src="${escapeAttr(viewUrl)}" class="w-full h-[60vh] bg-white rounded-lg border border-slate-200"></iframe>`
+          : `<img src="${escapeAttr(viewUrl)}" alt="${escapeAttr(f.name)}" class="max-h-[62vh] object-contain rounded-lg" />`;
+      } catch (err) {
+        document.getElementById('filePreviewBody').innerHTML = `<p class="text-sm text-rose-600 font-medium">Could not load file: ${escapeHtml(err.message)}</p>`;
       }
     }
 
-    function printPreviewedFile() { window.print(); }
-    function closeFilePreviewModal() { document.getElementById('filePreviewModal').classList.add('hidden'); }
+    async function downloadPreviewedFile() {
+      const files = normalizeAadhaarFiles(activePreviewSubmission);
+      const fileObj = files[activePreviewFileIndex];
+      if (!fileObj) return;
 
-    /* Exports */
+      try {
+        const url = activePreviewResolvedUrl || await resolveFileSignedUrl(fileObj);
+        const resp = await fetch(url);
+        const blob = await resp.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        triggerDataUrlDownload(blobUrl, fileObj.name);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      } catch (err) {
+        showToast(`Download failed: ${err.message}`, 'error');
+      }
+    }
+
+    function printPreviewedFile() {
+      const files = normalizeAadhaarFiles(activePreviewSubmission);
+      const fileObj = files[activePreviewFileIndex];
+      if (!fileObj || !activePreviewResolvedUrl) return;
+
+      const isPdf = (fileObj.type || '').includes('pdf') || /\.pdf$/i.test(fileObj.name || '');
+      if (isPdf) {
+        window.open(activePreviewResolvedUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const overlay = document.getElementById('aadhaarPrintOverlay');
+      overlay.innerHTML = `<div style="padding:20px;text-align:center;"><img src="${escapeAttr(activePreviewResolvedUrl)}" style="max-width:100%;max-height:95vh;" /></div>`;
+      document.body.classList.add('printing-aadhaar-file');
+      setTimeout(() => {
+        window.print();
+        document.body.classList.remove('printing-aadhaar-file');
+        overlay.innerHTML = '';
+      }, 150);
+    }
+
+    function closeFilePreviewModal() {
+      activePreviewResolvedUrl = '';
+      document.getElementById('filePreviewModal').classList.add('hidden');
+    }
+
     function exportAsCSV() {
       const rows = getFilteredAdminSubmissions();
-      const lines = [
-        ['Receipt ID', 'Shop No', 'Name', 'Phone', 'Drive Links', 'Submitted At'].join(','),
-        ...rows.map((r) => {
-          const links = normalizeAadhaarFiles(r).map(getFileViewUrl).join('; ');
-          return [r.receiptId, r.shopNumber, r.personName, r.phoneNumber, links, formatDateTime(r.submittedAt)]
-            .map((v) => `"${String(v || '').replace(/"/g, '""')}"`)
-            .join(',');
-        }),
-      ];
+      const lines = [['Receipt ID', 'Shop No', 'Name', 'Phone', 'Files', 'Submitted At'].join(','), ...rows.map((r) => {
+        const names = normalizeAadhaarFiles(r).map((f) => f.name).join('; ');
+        return [r.receiptId, r.shopNumber, r.personName, r.phoneNumber, names, formatDateTime(r.submittedAt)].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+      })];
       const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv' }));
       triggerDataUrlDownload(url, `ramavaram-submissions-${new Date().toISOString().slice(0, 10)}.csv`);
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
-    function exportAsExcel() { exportAsCSV(); }
     function exportAsPDF() { window.print(); }
 
-    /* Helpers */
     function triggerDataUrlDownload(url, filename) {
       const a = document.createElement('a');
       a.href = url;
@@ -1371,12 +1208,10 @@
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toastContainer');
       const div = document.createElement('div');
-      div.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-lg ${
-        type === 'error' ? 'bg-rose-900' : type === 'success' ? 'bg-emerald-900' : 'bg-slate-900'
-      }`;
+      div.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-lg ${type === 'error' ? 'bg-rose-900' : type === 'success' ? 'bg-emerald-900' : 'bg-slate-900'}`;
       div.textContent = msg;
       container.appendChild(div);
-      setTimeout(() => div.remove(), 3200);
+      setTimeout(() => div.remove(), 3500);
     }
 
     function formatDateTime(iso) {
@@ -1392,16 +1227,19 @@
 
     function escapeHtml(s) {
       return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
-    function escapeAttr(s) {
-      return escapeHtml(s);
-    }
+    function escapeAttr(s) { return escapeHtml(s); }
   </script>
 </body>
-</html>
+</html>'''
+
+with open('/mnt/data/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("Generated /mnt/data/index.html")
